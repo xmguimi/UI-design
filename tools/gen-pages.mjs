@@ -129,6 +129,7 @@ fs.writeFileSync(path.join(ROOT, 'index.html'), indexHtml, 'utf8');
 const lastPick = picks[picks.length - 1] || null;
 
 refs.forEach((s, i) => {
+  if (s.gallery) return;
   const prev = i === 0 ? lastPick : refs[i - 1];
   const next = i === refs.length - 1 ? null : refs[i + 1];
   const depth = '../';
