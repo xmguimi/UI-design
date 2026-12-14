@@ -131,6 +131,56 @@ const html = `<!DOCTYPE html>
     .map((c) => '<button type="button" data-cat="' + c.key + '" aria-pressed="' + (c.key === 'all') + '">' + esc(c.cn) + '<b>' + c.n + '</b></button>')
     .join('');
 
+  const LIVE_MAX = 12;
+
+  function mount(stage, it) {
+    if (!it || stage.querySelector('iframe')) return;
+    if (grid.querySelectorAll('.stage iframe').length >= LIVE_MAX) return;
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    f.setAttribute('scrolling', 'no');
+    f.setAttribute('title', it.name);
+    f.srcdoc = it.html;
+    stage.appendChild(f);
+  }
+
+  function unmount(stage) {
+    const f = stage.querySelector('iframe');
+    if (f) f.remove();
+  }
+
+  let syncPending = 0;
+
+  function syncLive() {
+    const vh = window.innerHeight || 800;
+    const stages = grid.querySelectorAll('.stage');
+    stages.forEach((st) => {
+      const r = st.getBoundingClientRect();
+      st.__vis = r.bottom > -160 && r.top < vh + 160;
+      if (!st.__vis && !st.__hover) unmount(st);
+    });
+    let mounted = grid.querySelectorAll('.stage iframe').length;
+    for (const st of stages) {
+      if (mounted >= LIVE_MAX) break;
+      const r = st.getBoundingClientRect();
+      if (r.bottom > -160 && r.top < vh + 160 && !st.querySelector('iframe')) {
+        mount(st, st.__item);
+        mounted += 1;
+      }
+    }
+  }
+
+  function queueSync() {
+    if (syncPending) return;
+    syncPending = requestAnimationFrame(() => {
+      syncPending = 0;
+      syncLive();
+    });
+  }
+
+  window.addEventListener('scroll', queueSync, { passive: true });
+  window.addEventListener('resize', queueSync);
+
   function render(list) {
     grid.innerHTML = list
       .map((it, i) => {
@@ -147,26 +197,21 @@ const html = `<!DOCTYPE html>
       const idx = Number(tile.dataset.idx);
       const it = G.items[idx];
       const stage = tile.querySelector('.stage');
+      stage.__item = it;
       let timer = 0;
       tile.addEventListener('mouseenter', () => {
-        timer = setTimeout(() => {
-          if (stage.querySelector('iframe')) return;
-          const f = document.createElement('iframe');
-          f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-          f.setAttribute('scrolling', 'no');
-          f.setAttribute('title', it.name);
-          f.srcdoc = it.html;
-          stage.appendChild(f);
-        }, 160);
+        stage.__hover = true;
+        timer = setTimeout(() => mount(stage, it), 120);
       });
       tile.addEventListener('mouseleave', () => {
         clearTimeout(timer);
-        const f = stage.querySelector('iframe');
-        if (f) f.remove();
+        stage.__hover = false;
+        if (!stage.__vis) unmount(stage);
       });
       tile.addEventListener('click', () => open(idx, tile));
     });
     empty.hidden = list.length > 0;
+    queueSync();
   }
 
   function filter() {
