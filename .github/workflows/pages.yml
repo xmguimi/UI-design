@@ -1,10 +1,11 @@
-name: Deploy UI component library 01
+name: Deploy UI design archive
 
 on:
   push:
     branches: [main]
     paths:
       - 'UI component library/01/**'
+      - 'UI component library/02/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -30,10 +31,19 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      # 拼一个站点：01 留在根目录（原地址不变），02 的静态画廊放到 /02/
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -a "UI component library/01/." _site/
+          mkdir -p _site/02
+          cp -a "UI component library/02/site/." _site/02/
+          cp "UI component library/02/tokens.css" _site/tokens.css
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'UI component library/01'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
