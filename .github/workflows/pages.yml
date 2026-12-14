@@ -9,9 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: pages
@@ -20,17 +18,11 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      # 站点结构：根 = 索引页，/01/ = DawnUI，/02/ = Bencho 画廊，/03/–/26/ = 动效参考介绍页
+      # 站点结构：根 = 索引页，/01/ = DawnUI，/02/ = Bencho 画廊，/03/–/26/ = 动效参考
       - name: Assemble site
         run: |
           mkdir -p _site
@@ -42,12 +34,14 @@ jobs:
             mkdir -p "_site/$g"
             cp -a "UI component library/$g/site/." "_site/$g/"
           done
+          touch _site/.nojekyll
 
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+      # 发布到 gh-pages 分支（分支部署比 artifact 部署稳定，不受 Pages artifact 服务波动影响）
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: '_site'
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          publish_branch: gh-pages
+          force_orphan: true
+          commit_message: 'deploy: ${{ github.sha }}'
