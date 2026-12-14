@@ -288,7 +288,7 @@ const html = `<!DOCTYPE html>
     mFrame.srcdoc = '';
     mFrame.src = '../playground.html?c=' + encodeURIComponent(it.key);
     mCode.textContent =
-      '// 示例：' + it.key + '.tsx\n' + it.src + (it.compSrc ? '\n\n// 组件源码：components/core/' + it.comp + '.tsx\n' + it.compSrc : '');
+      '// 示例：' + it.key + '.tsx\\n' + it.src + (it.compSrc ? '\\n\\n// 组件源码：components/core/' + it.comp + '.tsx\\n' + it.compSrc : '');
     mOpen.href = '../playground.html?c=' + encodeURIComponent(it.key);
     veil.hidden = false;
     requestAnimationFrame(() => veil.classList.add('on'));
@@ -309,7 +309,7 @@ const html = `<!DOCTYPE html>
   mCopy.addEventListener('click', async () => {
     if (!curItem) return;
     const text =
-      '// ' + curItem.key + '.tsx\n' + curItem.src + (curItem.compSrc ? '\n\n// components/core/' + curItem.comp + '.tsx\n' + curItem.compSrc : '');
+      '// ' + curItem.key + '.tsx\\n' + curItem.src + (curItem.compSrc ? '\\n\\n// components/core/' + curItem.comp + '.tsx\\n' + curItem.compSrc : '');
     try {
       await navigator.clipboard.writeText(text);
       mCopy.textContent = '已复制';
