@@ -16,7 +16,12 @@
 
 ## 在线预览
 
-`01` 通过 GitHub Actions 部署到 GitHub Pages，推送到 `main` 后自动重建。以后新增的资料若要在线预览，可在 `.github/workflows/pages.yml` 里加一份部署任务，指向对应编号目录。
+一个 GitHub 仓库的 GitHub Pages 只有一个站点、一个地址，所以这里由 `.github/workflows/pages.yml` 单独把 `UI component library/01` 打包发布到 https://xmguimi.github.io/UI-design/ ，推送到 `main` 后自动重建。
+
+以后新增的资料想也在线，有两种做法：
+
+- 合并进同一个站点：改 workflow，把要发布的编号目录一起复制进一个 staging 目录再上传，例如 `01` 放在站点根、`02` 放在 `/02/` 子路径
+- 独立托管：编号目录保持不动，另外用 Vercel 或 Cloudflare Pages 指向该子目录，得到各自的地址
 
 ## 许可
 
