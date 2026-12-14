@@ -342,7 +342,8 @@
     ],
     "cat": "资源库",
     "mark": "L",
-    "thumb": "assets/thumbs/25.jpg"
+    "thumb": "assets/thumbs/25.jpg",
+    "gallery": true
   },
   {
     "id": "26",

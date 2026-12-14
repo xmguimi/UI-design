@@ -63,7 +63,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${id} · ${site.title} — 组件画廊</title>
 <meta name="description" content="${site.desc.replace(/"/g, '&quot;')}">
-<link rel="stylesheet" href="./gallery.css">
+<link rel="stylesheet" href="../assets/gallery.css">
 </head>
 <body>
 <header class="bar">
@@ -76,7 +76,7 @@ const html = `<!DOCTYPE html>
   <aside class="side">
     <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="search" placeholder="搜组件名 / 作者" autocomplete="off"></label>
     <nav class="cats" id="cats"></nav>
-    <p class="note">源码来自 MIT 许可的 uiverse-io/galaxy，原文件按分类归档在 <code>components/</code>，卡片里直接运行的就是这份代码。</p>
+    <p class="note">卡片里直接运行的就是归档在 <code>components/</code> 里的原始代码，悬停预览、点开看全尺寸与源码。</p>
   </aside>
 
   <main class="board">
@@ -96,7 +96,7 @@ const html = `<!DOCTYPE html>
       </div>
     </div>
     <div class="sheet-body">
-      <div class="stage"><iframe id="mFrame" sandbox="allow-scripts" scrolling="no" title="组件预览"></iframe></div>
+      <div class="stage"><iframe id="mFrame" sandbox="allow-scripts allow-same-origin" scrolling="no" title="组件预览"></iframe></div>
       <div class="code"><pre><code id="mCode"></code></pre></div>
     </div>
   </div>
@@ -151,7 +151,7 @@ const html = `<!DOCTYPE html>
         timer = setTimeout(() => {
           if (stage.querySelector('iframe')) return;
           const f = document.createElement('iframe');
-          f.setAttribute('sandbox', 'allow-scripts');
+          f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
           f.setAttribute('scrolling', 'no');
           f.setAttribute('title', it.name);
           f.srcdoc = it.html;

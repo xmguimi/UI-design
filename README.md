@@ -21,7 +21,7 @@
 - `11` [Magic UI](https://magicui.design) — shadcn 配套高级动效组件
 - `12` [Codrops](https://codrops.com) — 老牌前端创意实验站，WebGL/Shader 实验
 - `13` [Rive Community](https://rive.app/community) — 矢量交互动画，骨骼与状态机
-- `14` [Uiverse](https://uiverse.io) — 社区组件库，上万款按钮卡片加载动画
+- `14` [Uiverse](https://uiverse.io) — 社区组件库；已归档 66 个组件（11 类），页面内实时运行 + 源码可复制
 - `15` [Unicorn Studio](https://unicorn.studio/inspiration) — 网页交互动效灵感画廊
 - `16` [Lottielab](https://lottielab.com/templates) — Lottie 动画模板库
 - `17` [Design Spells](https://designspells.com) — 微交互灵感站，hover 与过渡细节
@@ -32,7 +32,7 @@
 - `22` [Lightswind UI](https://lightswindui.com) — 轻量 Tailwind 组件，低性能消耗
 - `23` [UI Beats](https://uibeats.com) — 微交互灵感合集，小元素动态反馈
 - `24` [Vanta.js](https://www.vantajs.com) — WebGL 背景特效，一行接入 3D 背景
-- `25` [LDRS](https://uiball.com/ldrs) — 开源加载动画集合，SVG/CSS Spinner
+- `25` [LDRS](https://uiball.com/ldrs) — 开源加载动画集合；已归档全部 44 个 loader 与 npm 包源码，页面内实时运行
 - `26` [ThreeUI](https://threeui.com) — Three.js 封装的 3D 网页 UI 组件
 
 ## 归档规则
