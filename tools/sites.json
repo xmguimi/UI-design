@@ -1,0 +1,360 @@
+[
+  {
+    "id": "01",
+    "title": "DawnUI",
+    "url": "./01/",
+    "external": false,
+    "desc": "187 个网页微交互，纯 HTML、CSS 与 JavaScript，零依赖、无构建。每个组件都是一份完整文件，复制即可使用。",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JS",
+      "187 组件"
+    ],
+    "cat": "组件库",
+    "mark": "D",
+    "thumb": "assets/thumbs/01.jpg"
+  },
+  {
+    "id": "02",
+    "title": "Bencho Free Blocks",
+    "url": "./02/",
+    "external": false,
+    "desc": "43 个可交互 React 区块 + 30 个界面音效，MIT。画廊里卡片直接运行组件，点开看全尺寸与对应 .tsx / .css 源码，可复制。",
+    "tags": [
+      "React",
+      "43 区块",
+      "音效",
+      "MIT"
+    ],
+    "cat": "组件库",
+    "mark": "B",
+    "thumb": "assets/thumbs/02.jpg"
+  },
+  {
+    "id": "03",
+    "title": "Motion",
+    "url": "https://motion.dev",
+    "desc": "原 Framer Motion，React 主流弹簧动画库。layoutId 元素穿梭、手势、滚动动画齐全，MIT 开源。",
+    "tags": [
+      "React",
+      "弹簧动画",
+      "MIT"
+    ],
+    "cat": "动画引擎",
+    "mark": "M",
+    "thumb": "assets/thumbs/03.jpg"
+  },
+  {
+    "id": "04",
+    "title": "Aceternity UI",
+    "url": "https://ui.aceternity.com",
+    "desc": "Tailwind + Motion 的高级 React 组件库。星光、聚光、卡片、文字动效，代码可直接复制进项目。",
+    "tags": [
+      "React",
+      "Tailwind",
+      "复制即用"
+    ],
+    "cat": "组件库",
+    "mark": "A",
+    "thumb": "assets/thumbs/04.jpg"
+  },
+  {
+    "id": "05",
+    "title": "Animate UI",
+    "url": "https://animateui.dev",
+    "desc": "CSS/JS 轻量动画组件集合，大量 hover、入场、滚动动画，不依赖重型库，上手简单。",
+    "tags": [
+      "CSS",
+      "JS",
+      "轻量"
+    ],
+    "cat": "组件库",
+    "mark": "A"
+  },
+  {
+    "id": "06",
+    "title": "21st.dev",
+    "url": "https://21st.dev",
+    "desc": "AI 驱动的 React 组件社区，海量 shadcn 风格组件，内置 MCP 服务，可让 AI 直接拉取组件代码。",
+    "tags": [
+      "React",
+      "shadcn",
+      "MCP"
+    ],
+    "cat": "组件库",
+    "mark": "21",
+    "thumb": "assets/thumbs/06.jpg"
+  },
+  {
+    "id": "07",
+    "title": "Motion Primitives",
+    "url": "https://motion-primitives.com",
+    "desc": "基于 Motion 封装的轻量化原生组件，时间线、滚动视差、文字打散，代码干净易二次修改。",
+    "tags": [
+      "React",
+      "Motion",
+      "可改造"
+    ],
+    "cat": "组件库",
+    "mark": "M"
+  },
+  {
+    "id": "08",
+    "title": "GSAP Demos",
+    "url": "https://gsap.com/demos",
+    "desc": "GSAP 官方案例库。业界最强 JS 时间线动画引擎，复杂长序列、路径动画、SVG 动画首选。",
+    "tags": [
+      "JS",
+      "时间线",
+      "SVG"
+    ],
+    "cat": "动画引擎",
+    "mark": "G",
+    "thumb": "assets/thumbs/08.jpg"
+  },
+  {
+    "id": "09",
+    "title": "Animista",
+    "url": "https://animista.net",
+    "desc": "在线 CSS 动画生成工具，可视化调参，一键导出入场、晃动、弹跳等纯 CSS 动画代码。",
+    "tags": [
+      "CSS",
+      "生成器",
+      "可视化"
+    ],
+    "cat": "生成工具",
+    "mark": "A",
+    "thumb": "assets/thumbs/09.jpg"
+  },
+  {
+    "id": "10",
+    "title": "React Bits",
+    "url": "https://reactbits.dev",
+    "desc": "React 视觉动效组件库，WebGL、流体、粒子、文字特效，拿到手是完整源码，无第三方包锁定。",
+    "tags": [
+      "React",
+      "WebGL",
+      "源码完整"
+    ],
+    "cat": "组件库",
+    "mark": "R",
+    "thumb": "assets/thumbs/10.jpg"
+  },
+  {
+    "id": "11",
+    "title": "Magic UI",
+    "url": "https://magicui.design",
+    "desc": "shadcn 配套高级动效组件，滚动文字、光晕、渐变卡片，Next.js / Tailwind 生态。",
+    "tags": [
+      "React",
+      "shadcn",
+      "Next.js"
+    ],
+    "cat": "组件库",
+    "mark": "M"
+  },
+  {
+    "id": "12",
+    "title": "Codrops",
+    "url": "https://codrops.com",
+    "desc": "老牌前端创意实验站，大量前沿 WebGL、SVG、Shader 视觉实验，是动效灵感源头。",
+    "tags": [
+      "WebGL",
+      "Shader",
+      "灵感"
+    ],
+    "cat": "灵感案例",
+    "mark": "C",
+    "thumb": "assets/thumbs/12.jpg"
+  },
+  {
+    "id": "13",
+    "title": "Rive Community",
+    "url": "https://rive.app/community",
+    "desc": "矢量交互动画工具，制作骨骼、状态机动画，导出文件嵌入网页，适合图标与角色交互。",
+    "tags": [
+      "状态机",
+      "矢量",
+      "可交互"
+    ],
+    "cat": "生成工具",
+    "mark": "R"
+  },
+  {
+    "id": "14",
+    "title": "Uiverse",
+    "url": "https://uiverse.io",
+    "desc": "社区开源 UI 组件库，上万款按钮、卡片、加载动画，支持 HTML/CSS/Tailwind/React 一键复制。",
+    "tags": [
+      "社区",
+      "多框架",
+      "复制即用"
+    ],
+    "cat": "组件库",
+    "mark": "U"
+  },
+  {
+    "id": "15",
+    "title": "Unicorn Studio",
+    "url": "https://unicorn.studio/inspiration",
+    "desc": "网页交互动效灵感画廊，收集全球高质量 Landing Page 滚动、悬停交互案例。",
+    "tags": [
+      "灵感",
+      "Landing Page",
+      "案例"
+    ],
+    "cat": "灵感案例",
+    "mark": "U"
+  },
+  {
+    "id": "16",
+    "title": "Lottielab",
+    "url": "https://lottielab.com/templates",
+    "desc": "Lottie 动画模板库，轻量 JSON 矢量动画，适合加载图标、小装饰动画，体积远小于视频。",
+    "tags": [
+      "Lottie",
+      "模板",
+      "轻量"
+    ],
+    "cat": "生成工具",
+    "mark": "L"
+  },
+  {
+    "id": "17",
+    "title": "Design Spells",
+    "url": "https://designspells.com",
+    "desc": "网页微交互灵感站，聚焦 hover、点击、过渡这类细节小动作，提升页面细腻度。",
+    "tags": [
+      "微交互",
+      "灵感",
+      "细节"
+    ],
+    "cat": "灵感案例",
+    "mark": "D"
+  },
+  {
+    "id": "18",
+    "title": "Transitions.dev",
+    "url": "https://transitions.dev",
+    "desc": "网页页面转场动画专题网站，页面切换、路由过渡效果参考。",
+    "tags": [
+      "转场",
+      "路由",
+      "参考"
+    ],
+    "cat": "灵感案例",
+    "mark": "T",
+    "thumb": "assets/thumbs/18.jpg"
+  },
+  {
+    "id": "19",
+    "title": "Originkit",
+    "url": "https://originkit.dev",
+    "desc": "AI 友好动效组件库，支持 MCP 调用，大量可定制背景、文字、画廊动画，适配 Vibe Coding。",
+    "tags": [
+      "MCP",
+      "AI 友好",
+      "可定制"
+    ],
+    "cat": "组件库",
+    "mark": "O",
+    "thumb": "assets/thumbs/19.jpg"
+  },
+  {
+    "id": "20",
+    "title": "Pixel Perfect UI",
+    "url": "https://pixelperfectui.com",
+    "desc": "高精度 UI 组件库，带细腻过渡动画，强调像素级还原，适合落地精致官网。",
+    "tags": [
+      "组件库",
+      "过渡",
+      "像素级"
+    ],
+    "cat": "组件库",
+    "mark": "P"
+  },
+  {
+    "id": "21",
+    "title": "Inspira UI",
+    "url": "https://inspira-ui.com",
+    "desc": "Tailwind CSS 组件库，自带平滑入场动画，偏向简洁现代的 B 端与作品集页面。",
+    "tags": [
+      "Tailwind",
+      "入场动画",
+      "Vue/React"
+    ],
+    "cat": "组件库",
+    "mark": "I",
+    "thumb": "assets/thumbs/21.jpg"
+  },
+  {
+    "id": "22",
+    "title": "Lightswind UI",
+    "url": "https://lightswindui.com",
+    "desc": "轻量 Tailwind 组件，主打轻量化动效，低性能消耗，移动端兼容性好。",
+    "tags": [
+      "Tailwind",
+      "轻量",
+      "移动端"
+    ],
+    "cat": "组件库",
+    "mark": "L"
+  },
+  {
+    "id": "23",
+    "title": "UI Beats",
+    "url": "https://uibeats.com",
+    "desc": "微交互灵感合集，聚焦小元素的动态反馈，按钮、输入框、开关动画参考。",
+    "tags": [
+      "微交互",
+      "反馈",
+      "灵感"
+    ],
+    "cat": "灵感案例",
+    "mark": "U",
+    "thumb": "assets/thumbs/23.jpg"
+  },
+  {
+    "id": "24",
+    "title": "Vanta.js",
+    "url": "https://www.vantajs.com",
+    "desc": "WebGL 背景特效库，粒子、云海、波浪、鸟群背景，一行代码给网页加 3D 动态背景。",
+    "tags": [
+      "WebGL",
+      "背景",
+      "一行接入"
+    ],
+    "cat": "动画引擎",
+    "mark": "V",
+    "thumb": "assets/thumbs/24.jpg"
+  },
+  {
+    "id": "25",
+    "title": "LDRS",
+    "url": "https://uiball.com/ldrs",
+    "desc": "开源加载动画集合，SVG/HTML/CSS 编写的 Spinner，几十种风格，可直接复制。",
+    "tags": [
+      "加载动画",
+      "SVG",
+      "CSS"
+    ],
+    "cat": "资源库",
+    "mark": "L",
+    "thumb": "assets/thumbs/25.jpg"
+  },
+  {
+    "id": "26",
+    "title": "ThreeUI",
+    "url": "https://threeui.com",
+    "desc": "Three.js 封装的 3D 网页 UI 组件，3D 模型、空间交互、WebGL 场景快速落地，做 3D Landing 首选。",
+    "tags": [
+      "Three.js",
+      "3D",
+      "WebGL"
+    ],
+    "cat": "组件库",
+    "mark": "T",
+    "thumb": "assets/thumbs/26.jpg"
+  }
+]

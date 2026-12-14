@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'UI component library/01/**'
-      - 'UI component library/02/**'
+      - 'UI component library/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -31,11 +30,11 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      # 拼一个站点：01 留在根目录（原地址不变），02 的静态画廊放到 /02/
+      # 站点结构：根 = 索引页，/01/ = DawnUI，/02/ = Bencho 画廊，/03/–/26/ = 动效参考介绍页
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -a "UI component library/01/." _site/
+          cp -a "UI component library/." _site/
           mkdir -p _site/02
           cp -a "UI component library/02/site/." _site/02/
           cp "UI component library/02/tokens.css" _site/tokens.css
