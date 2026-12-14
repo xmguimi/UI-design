@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心跳 · heartbeat</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .box{width:56px;height:56px;border-radius:14px;background:#111;}
+  @keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.18); } 28% { transform: scale(1); } 42% { transform: scale(1.18); } 70% { transform: scale(1); } }
+  .box { animation: heartbeat 1.4s cubic-bezier(.25,.8,.25,1) infinite both; }
+</style>
+</head>
+<body>
+<div class="box"></div>
+</body>
+</html>

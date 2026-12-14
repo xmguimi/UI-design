@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数字滚动 · number-counter</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+.n{font:600 46px/1 system-ui,sans-serif;color:#111;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="n">0%</div>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+</script>
+<script>
+const el = document.querySelector('.n');
+const obj = { v: 0 };
+gsap.to(obj, {
+  v: 100, duration: 1.5, ease: 'power1.out', repeat: -1, repeatDelay: .5,
+  onUpdate: function () { el.textContent = Math.round(obj.v) + '%'; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>果冻摇摆 · jello-horizontal</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .box{width:56px;height:56px;border-radius:14px;background:#111;}
+  @keyframes jello-horizontal { 0%,100% { transform: scale3d(1,1,1); } 30% { transform: scale3d(1.25,.75,1); } 40% { transform: scale3d(.75,1.25,1); } 50% { transform: scale3d(1.15,.85,1); } 65% { transform: scale3d(.95,1.05,1); } 75% { transform: scale3d(1.05,.95,1); } }
+  .box { animation: jello-horizontal 1.1s cubic-bezier(.25,.8,.25,1) infinite both; }
+</style>
+</head>
+<body>
+<div class="box"></div>
+</body>
+</html>

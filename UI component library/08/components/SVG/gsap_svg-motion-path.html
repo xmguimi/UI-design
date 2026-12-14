@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沿路径运动 · svg-motion-path</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+.orb{fill:#111}
+</style>
+</head>
+<body>
+<svg width="190" height="130" viewBox="0 0 190 130" fill="none">
+  <path id="mp" d="M14 102 C46 18 92 18 106 66 C120 114 158 112 176 46" stroke="#e2e2e2" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle class="orb" cx="14" cy="102" r="7"/>
+</svg>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+  document.write('<script src="' + V + 'MotionPathPlugin.min.js"><\/script>');
+</script>
+<script>
+gsap.registerPlugin(MotionPathPlugin);
+gsap.to('.orb', {
+  duration: 2.2, ease: 'none', repeat: -1,
+  motionPath: { path: '#mp', align: '#mp', alignOrigin: [.5, .5] }
+});
+</script>
+</body>
+</html>

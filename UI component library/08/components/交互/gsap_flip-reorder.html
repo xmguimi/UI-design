@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布局翻转 · flip-reorder</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,30px);grid-auto-rows:30px;gap:6px;width:138px}
+.grid i{display:block;border-radius:7px;background:#111}
+.grid i:nth-child(3n){background:#bbb}
+</style>
+</head>
+<body>
+<div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+  document.write('<script src="' + V + 'Flip.min.js"><\/script>');
+</script>
+<script>
+gsap.registerPlugin(Flip);
+const grid = document.querySelector('.grid');
+function shuffle() {
+  const state = Flip.getState('.grid i');
+  const items = Array.prototype.slice.call(grid.children);
+  items.sort(function () { return Math.random() - .5; })
+       .forEach(function (el) { grid.appendChild(el); });
+  Flip.from(state, { duration: .6, ease: 'power2.inOut', absolute: true, stagger: .02 });
+}
+setInterval(shuffle, 1800);
+</script>
+</body>
+</html>
