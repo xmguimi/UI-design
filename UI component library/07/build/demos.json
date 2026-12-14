@@ -1,0 +1,660 @@
+[
+  {
+    "cat": "accordion",
+    "file": "accordion-basic.tsx",
+    "key": "accordion/accordion-basic",
+    "name": "AccordionBasic",
+    "default": false
+  },
+  {
+    "cat": "accordion",
+    "file": "accordion-icons.tsx",
+    "key": "accordion/accordion-icons",
+    "name": "AccordionIcons",
+    "default": false
+  },
+  {
+    "cat": "accordion",
+    "file": "accordion-variant.tsx",
+    "key": "accordion/accordion-variant",
+    "name": "AccordionVariant",
+    "default": false
+  },
+  {
+    "cat": "animated-background",
+    "file": "animated-card-background-hover.tsx",
+    "key": "animated-background/animated-card-background-hover",
+    "name": "AnimatedCardBackgroundHover",
+    "default": false
+  },
+  {
+    "cat": "animated-background",
+    "file": "animated-tabs-hover.tsx",
+    "key": "animated-background/animated-tabs-hover",
+    "name": "AnimatedTabsHover",
+    "default": false
+  },
+  {
+    "cat": "animated-background",
+    "file": "animated-tabs.tsx",
+    "key": "animated-background/animated-tabs",
+    "name": "AnimatedTabs",
+    "default": false
+  },
+  {
+    "cat": "animated-background",
+    "file": "segmented-control.tsx",
+    "key": "animated-background/segmented-control",
+    "name": "SegmentedControl",
+    "default": false
+  },
+  {
+    "cat": "animated-group",
+    "file": "animated-group-custom-variants-2.tsx",
+    "key": "animated-group/animated-group-custom-variants-2",
+    "name": "AnimatedGroupCustomVariants2",
+    "default": false
+  },
+  {
+    "cat": "animated-group",
+    "file": "animated-group-custom-variants.tsx",
+    "key": "animated-group/animated-group-custom-variants",
+    "name": "AnimatedGroupCustomVariants",
+    "default": false
+  },
+  {
+    "cat": "animated-group",
+    "file": "animated-group-preset.tsx",
+    "key": "animated-group/animated-group-preset",
+    "name": "AnimatedGroupPreset",
+    "default": false
+  },
+  {
+    "cat": "animated-number",
+    "file": "animated-number-basic.tsx",
+    "key": "animated-number/animated-number-basic",
+    "name": "AnimatedNumberBasic",
+    "default": false
+  },
+  {
+    "cat": "animated-number",
+    "file": "animated-number-counter.tsx",
+    "key": "animated-number/animated-number-counter",
+    "name": "AnimatedNumberCounter",
+    "default": false
+  },
+  {
+    "cat": "animated-number",
+    "file": "animated-number-in-view.tsx",
+    "key": "animated-number/animated-number-in-view",
+    "name": "AnimatedNumberInView",
+    "default": false
+  },
+  {
+    "cat": "border-trail",
+    "file": "border-trail-card-1.tsx",
+    "key": "border-trail/border-trail-card-1",
+    "name": "BorderTrailCard1",
+    "default": false
+  },
+  {
+    "cat": "border-trail",
+    "file": "border-trail-card-2.tsx",
+    "key": "border-trail/border-trail-card-2",
+    "name": "BorderTrailCard2",
+    "default": false
+  },
+  {
+    "cat": "border-trail",
+    "file": "border-trail-textarea.tsx",
+    "key": "border-trail/border-trail-textarea",
+    "name": "BorderTrailTextarea",
+    "default": false
+  },
+  {
+    "cat": "carousel",
+    "file": "carousel-basic.tsx",
+    "key": "carousel/carousel-basic",
+    "name": "CarouselBasic",
+    "default": false
+  },
+  {
+    "cat": "carousel",
+    "file": "carousel-custom-indicator.tsx",
+    "key": "carousel/carousel-custom-indicator",
+    "name": "CarouselCustomIndicator",
+    "default": false
+  },
+  {
+    "cat": "carousel",
+    "file": "carousel-custom-sizes.tsx",
+    "key": "carousel/carousel-custom-sizes",
+    "name": "CarouselCustomSizes",
+    "default": false
+  },
+  {
+    "cat": "carousel",
+    "file": "carousel-spacing.tsx",
+    "key": "carousel/carousel-spacing",
+    "name": "CarouselSpacing",
+    "default": false
+  },
+  {
+    "cat": "cursor",
+    "file": "cursor-1.tsx",
+    "key": "cursor/cursor-1",
+    "name": "Cursor1",
+    "default": false
+  },
+  {
+    "cat": "cursor",
+    "file": "cursor-2.tsx",
+    "key": "cursor/cursor-2",
+    "name": "Cursor2",
+    "default": false
+  },
+  {
+    "cat": "cursor",
+    "file": "cursor-3.tsx",
+    "key": "cursor/cursor-3",
+    "name": "Cursor3",
+    "default": false
+  },
+  {
+    "cat": "dialog",
+    "file": "dialog-basic.tsx",
+    "key": "dialog/dialog-basic",
+    "name": "DialogBasic",
+    "default": false
+  },
+  {
+    "cat": "dialog",
+    "file": "dialog-controlled.tsx",
+    "key": "dialog/dialog-controlled",
+    "name": "DialogControlled",
+    "default": false
+  },
+  {
+    "cat": "dialog",
+    "file": "dialog-custom-backdrop.tsx",
+    "key": "dialog/dialog-custom-backdrop",
+    "name": "DialogCustomBackdrop",
+    "default": false
+  },
+  {
+    "cat": "dialog",
+    "file": "dialog-custom-exit.tsx",
+    "key": "dialog/dialog-custom-exit",
+    "name": "DialogCustomExit",
+    "default": false
+  },
+  {
+    "cat": "dialog",
+    "file": "dialog-custom-variants-transtion.tsx",
+    "key": "dialog/dialog-custom-variants-transtion",
+    "name": "DialogCustomVariantsTransition",
+    "default": false
+  },
+  {
+    "cat": "disclosure",
+    "file": "disclosure-basic.tsx",
+    "key": "disclosure/disclosure-basic",
+    "name": "DisclosureBasic",
+    "default": false
+  },
+  {
+    "cat": "disclosure",
+    "file": "disclosure-card.tsx",
+    "key": "disclosure/disclosure-card",
+    "name": "DisclosureCard",
+    "default": false
+  },
+  {
+    "cat": "dock",
+    "file": "apple-style-dock.tsx",
+    "key": "dock/apple-style-dock",
+    "name": "AppleStyleDock",
+    "default": false
+  },
+  {
+    "cat": "glow-effect",
+    "file": "glow-effect-button.tsx",
+    "key": "glow-effect/glow-effect-button",
+    "name": "GlowEffectButton",
+    "default": false
+  },
+  {
+    "cat": "glow-effect",
+    "file": "glow-effect-card-background.tsx",
+    "key": "glow-effect/glow-effect-card-background",
+    "name": "GlowEffectCardBackground",
+    "default": false
+  },
+  {
+    "cat": "glow-effect",
+    "file": "glow-effect-card-mode.tsx",
+    "key": "glow-effect/glow-effect-card-mode",
+    "name": "GlowEffectCardMode",
+    "default": false
+  },
+  {
+    "cat": "image-comparison",
+    "file": "image-comparison-basic.tsx",
+    "key": "image-comparison/image-comparison-basic",
+    "name": "ImageComparisonBasic",
+    "default": false
+  },
+  {
+    "cat": "image-comparison",
+    "file": "image-comparison-custom-slider.tsx",
+    "key": "image-comparison/image-comparison-custom-slider",
+    "name": "ImageComparisonCustomSlider",
+    "default": false
+  },
+  {
+    "cat": "image-comparison",
+    "file": "image-comparison-hover.tsx",
+    "key": "image-comparison/image-comparison-hover",
+    "name": "ImageComparisonHover",
+    "default": false
+  },
+  {
+    "cat": "image-comparison",
+    "file": "image-comparison-spring.tsx",
+    "key": "image-comparison/image-comparison-spring",
+    "name": "ImageComparisonSpring",
+    "default": false
+  },
+  {
+    "cat": "in-view",
+    "file": "in-view-basic-multiple.tsx",
+    "key": "in-view/in-view-basic-multiple",
+    "name": "InViewBasicMultiple",
+    "default": false
+  },
+  {
+    "cat": "in-view",
+    "file": "in-view-basic.tsx",
+    "key": "in-view/in-view-basic",
+    "name": "InViewBasic",
+    "default": false
+  },
+  {
+    "cat": "in-view",
+    "file": "in-view-images-grid.tsx",
+    "key": "in-view/in-view-images-grid",
+    "name": "InViewImagesGrid",
+    "default": false
+  },
+  {
+    "cat": "infinite-slider",
+    "file": "infinite-slider-basic.tsx",
+    "key": "infinite-slider/infinite-slider-basic",
+    "name": "InfiniteSliderBasic",
+    "default": false
+  },
+  {
+    "cat": "infinite-slider",
+    "file": "infinite-slider-hover-speed.tsx",
+    "key": "infinite-slider/infinite-slider-hover-speed",
+    "name": "InfiniteSliderHoverSpeed",
+    "default": false
+  },
+  {
+    "cat": "infinite-slider",
+    "file": "infinite-slider-vertical.tsx",
+    "key": "infinite-slider/infinite-slider-vertical",
+    "name": "InfiniteSliderVertical",
+    "default": false
+  },
+  {
+    "cat": "magnetic",
+    "file": "magnetic-basic.tsx",
+    "key": "magnetic/magnetic-basic",
+    "name": "MagneticBasic",
+    "default": false
+  },
+  {
+    "cat": "magnetic",
+    "file": "magnetic-nested.tsx",
+    "key": "magnetic/magnetic-nested",
+    "name": "MagneticNested",
+    "default": false
+  },
+  {
+    "cat": "morphing-dialog",
+    "file": "morphing-dialog-basic-1.tsx",
+    "key": "morphing-dialog/morphing-dialog-basic-1",
+    "name": "MorphingDialogBasicOne",
+    "default": false
+  },
+  {
+    "cat": "morphing-dialog",
+    "file": "morphing-dialog-basic-2.tsx",
+    "key": "morphing-dialog/morphing-dialog-basic-2",
+    "name": "MorphingDialogBasicTwo",
+    "default": false
+  },
+  {
+    "cat": "morphing-dialog",
+    "file": "morphing-dialog-image.tsx",
+    "key": "morphing-dialog/morphing-dialog-image",
+    "name": "MorphingDialogBasicImage",
+    "default": false
+  },
+  {
+    "cat": "morphing-popover",
+    "file": "morphing-popover-basic.tsx",
+    "key": "morphing-popover/morphing-popover-basic",
+    "name": "MorphingPopoverBasic",
+    "default": false
+  },
+  {
+    "cat": "morphing-popover",
+    "file": "morphing-popover-custom-transition-variants.tsx",
+    "key": "morphing-popover/morphing-popover-custom-transition-variants",
+    "name": "MorphingPopoverCustomTransitionVariants",
+    "default": false
+  },
+  {
+    "cat": "morphing-popover",
+    "file": "morphing-popover-textarea.tsx",
+    "key": "morphing-popover/morphing-popover-textarea",
+    "name": "MorphingPopoverTextarea",
+    "default": false
+  },
+  {
+    "cat": "progressive-blur",
+    "file": "progressive-blur-basic.tsx",
+    "key": "progressive-blur/progressive-blur-basic",
+    "name": "ProgressiveBlurBasic",
+    "default": false
+  },
+  {
+    "cat": "progressive-blur",
+    "file": "progressive-blur-hover.tsx",
+    "key": "progressive-blur/progressive-blur-hover",
+    "name": "ProgressiveBlurHover",
+    "default": false
+  },
+  {
+    "cat": "progressive-blur",
+    "file": "progressive-blur-slider.tsx",
+    "key": "progressive-blur/progressive-blur-slider",
+    "name": "ProgressiveBlurSlider",
+    "default": false
+  },
+  {
+    "cat": "scroll-progress",
+    "file": "scroll-progress-basic-1.tsx",
+    "key": "scroll-progress/scroll-progress-basic-1",
+    "name": "ScrollProgressBasic1",
+    "default": false
+  },
+  {
+    "cat": "scroll-progress",
+    "file": "scroll-progress-basic-2.tsx",
+    "key": "scroll-progress/scroll-progress-basic-2",
+    "name": "ScrollProgressBasic2",
+    "default": false
+  },
+  {
+    "cat": "scroll-progress",
+    "file": "scroll-progress-basic-3.tsx",
+    "key": "scroll-progress/scroll-progress-basic-3",
+    "name": "ScrollProgressBasic3",
+    "default": false
+  },
+  {
+    "cat": "sliding-number",
+    "file": "clock.tsx",
+    "key": "sliding-number/clock",
+    "name": "Clock",
+    "default": false
+  },
+  {
+    "cat": "sliding-number",
+    "file": "sliding-basic.tsx",
+    "key": "sliding-number/sliding-basic",
+    "name": "SlidingNumberBasic",
+    "default": false
+  },
+  {
+    "cat": "sliding-number",
+    "file": "sliding-slider.tsx",
+    "key": "sliding-number/sliding-slider",
+    "name": "SlidingNumberWithSlider",
+    "default": false
+  },
+  {
+    "cat": "spinning-text",
+    "file": "spinning-text-basic.tsx",
+    "key": "spinning-text/spinning-text-basic",
+    "name": "SpinningTextBasic",
+    "default": false
+  },
+  {
+    "cat": "spinning-text",
+    "file": "spinning-text-custom-transition.tsx",
+    "key": "spinning-text/spinning-text-custom-transition",
+    "name": "SpinningTextCustomTransition",
+    "default": false
+  },
+  {
+    "cat": "spinning-text",
+    "file": "spinning-text-custom-variants.tsx",
+    "key": "spinning-text/spinning-text-custom-variants",
+    "name": "SpinningTextCustomVariants",
+    "default": false
+  },
+  {
+    "cat": "spotlight",
+    "file": "spotlight-basic.tsx",
+    "key": "spotlight/spotlight-basic",
+    "name": "SpotlightBasic",
+    "default": false
+  },
+  {
+    "cat": "spotlight",
+    "file": "spotlight-border.tsx",
+    "key": "spotlight/spotlight-border",
+    "name": "SpotlightBorder",
+    "default": false
+  },
+  {
+    "cat": "spotlight",
+    "file": "spotlight-custom-color.tsx",
+    "key": "spotlight/spotlight-custom-color",
+    "name": "SpotlightCustomColor",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-custom-delay.tsx",
+    "key": "text-effect/text-effect-custom-delay",
+    "name": "TextEffectWithCustomDelay",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-exit.tsx",
+    "key": "text-effect/text-effect-exit",
+    "name": "TextEffectWithExit",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-line.tsx",
+    "key": "text-effect/text-effect-line",
+    "name": "TextEffectPerLine",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-per-char.tsx",
+    "key": "text-effect/text-effect-per-char",
+    "name": "TextEffectPerChar",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-per-word.tsx",
+    "key": "text-effect/text-effect-per-word",
+    "name": "TextEffectPerWord",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-preset.tsx",
+    "key": "text-effect/text-effect-preset",
+    "name": "TextEffectWithPreset",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-speed.tsx",
+    "key": "text-effect/text-effect-speed",
+    "name": "TextEffectSpeed",
+    "default": false
+  },
+  {
+    "cat": "text-effect",
+    "file": "text-effect-variants.tsx",
+    "key": "text-effect/text-effect-variants",
+    "name": "TextEffectWithCustomVariants",
+    "default": false
+  },
+  {
+    "cat": "text-loop",
+    "file": "text-loop-basic.tsx",
+    "key": "text-loop/text-loop-basic",
+    "name": "TextLoopBasic",
+    "default": false
+  },
+  {
+    "cat": "text-loop",
+    "file": "text-loop-custom-variants-transition.tsx",
+    "key": "text-loop/text-loop-custom-variants-transition",
+    "name": "TextLoopCustomVariantsTransition",
+    "default": false
+  },
+  {
+    "cat": "text-loop",
+    "file": "text-loop-on-index.tsx",
+    "key": "text-loop/text-loop-on-index",
+    "name": "TextLoopOnIndexChange",
+    "default": false
+  },
+  {
+    "cat": "text-morph",
+    "file": "text-morph-button.tsx",
+    "key": "text-morph/text-morph-button",
+    "name": "TextMorphButton",
+    "default": false
+  },
+  {
+    "cat": "text-morph",
+    "file": "text-morph-input.tsx",
+    "key": "text-morph/text-morph-input",
+    "name": "TextMorphInput",
+    "default": false
+  },
+  {
+    "cat": "text-roll",
+    "file": "text-roll-basic.tsx",
+    "key": "text-roll/text-roll-basic",
+    "name": "TextRollBasic",
+    "default": false
+  },
+  {
+    "cat": "text-roll",
+    "file": "text-roll-custom-transition-delay.tsx",
+    "key": "text-roll/text-roll-custom-transition-delay",
+    "name": "TextRollCustomTransitionDelay",
+    "default": false
+  },
+  {
+    "cat": "text-roll",
+    "file": "text-roll-custom-variants.tsx",
+    "key": "text-roll/text-roll-custom-variants",
+    "name": "TextRollCustomVariants",
+    "default": false
+  },
+  {
+    "cat": "text-scramble",
+    "file": "text-scramble-basic.tsx",
+    "key": "text-scramble/text-scramble-basic",
+    "name": "TextScrambleBasic",
+    "default": false
+  },
+  {
+    "cat": "text-scramble",
+    "file": "text-scramble-custom-char-duration.tsx",
+    "key": "text-scramble/text-scramble-custom-char-duration",
+    "name": "TextScrambleCustomCharacterDuration",
+    "default": false
+  },
+  {
+    "cat": "text-scramble",
+    "file": "text-scramble-custom-trigger.tsx",
+    "key": "text-scramble/text-scramble-custom-trigger",
+    "name": "TextScrambleCustomTrigger",
+    "default": false
+  },
+  {
+    "cat": "text-shimmer",
+    "file": "text-shimmer-basic.tsx",
+    "key": "text-shimmer/text-shimmer-basic",
+    "name": "TextShimmerBasic",
+    "default": false
+  },
+  {
+    "cat": "text-shimmer",
+    "file": "text-shimmer-color.tsx",
+    "key": "text-shimmer/text-shimmer-color",
+    "name": "TextShimmerColor",
+    "default": false
+  },
+  {
+    "cat": "text-shimmer-wave",
+    "file": "text-shimmer-wave-basic.tsx",
+    "key": "text-shimmer-wave/text-shimmer-wave-basic",
+    "name": "TextShimmerWaveBasic",
+    "default": false
+  },
+  {
+    "cat": "text-shimmer-wave",
+    "file": "text-shimmer-wave-color.tsx",
+    "key": "text-shimmer-wave/text-shimmer-wave-color",
+    "name": "TextShimmerWaveColor",
+    "default": false
+  },
+  {
+    "cat": "tilt",
+    "file": "tilt-card-1.tsx",
+    "key": "tilt/tilt-card-1",
+    "name": "TiltCard1",
+    "default": false
+  },
+  {
+    "cat": "tilt",
+    "file": "tilt-spotlight.tsx",
+    "key": "tilt/tilt-spotlight",
+    "name": "TiltSpotlight",
+    "default": false
+  },
+  {
+    "cat": "transition-panel",
+    "file": "transition-panel-card.tsx",
+    "key": "transition-panel/transition-panel-card",
+    "name": "TransitionPanelCard",
+    "default": false
+  },
+  {
+    "cat": "transition-panel",
+    "file": "transition-panel-tabs.tsx",
+    "key": "transition-panel/transition-panel-tabs",
+    "name": "TabsTransitionPanel",
+    "default": false
+  }
+]
