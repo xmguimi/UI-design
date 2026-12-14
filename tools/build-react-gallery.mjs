@@ -184,7 +184,7 @@ const html = `<!DOCTYPE html>
     f.setAttribute('scrolling', 'no');
     f.setAttribute('loading', 'lazy');
     f.setAttribute('title', it.name);
-    f.src = '../playground.html?c=' + encodeURIComponent(it.key);
+    f.src = './playground.html?c=' + encodeURIComponent(it.key);
     stage.appendChild(f);
   }
 
@@ -286,10 +286,10 @@ const html = `<!DOCTYPE html>
     mName.textContent = it.compCn + ' · ' + it.name;
     mMeta.textContent = it.catCn + ' · ' + it.author;
     mFrame.srcdoc = '';
-    mFrame.src = '../playground.html?c=' + encodeURIComponent(it.key);
+    mFrame.src = './playground.html?c=' + encodeURIComponent(it.key);
     mCode.textContent =
       '// 示例：' + it.key + '.tsx\\n' + it.src + (it.compSrc ? '\\n\\n// 组件源码：components/core/' + it.comp + '.tsx\\n' + it.compSrc : '');
-    mOpen.href = '../playground.html?c=' + encodeURIComponent(it.key);
+    mOpen.href = './playground.html?c=' + encodeURIComponent(it.key);
     veil.hidden = false;
     requestAnimationFrame(() => veil.classList.add('on'));
     document.body.style.overflow = 'hidden';
@@ -335,3 +335,4 @@ const html = `<!DOCTYPE html>
 
 fs.writeFileSync(path.join(root, 'site', 'index.html'), html, 'utf8');
 console.log(`${id} react gallery: ${items.length} demos across ${catKeys.length} groups`);
+
