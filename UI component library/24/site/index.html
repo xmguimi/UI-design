@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 · Vanta.js — 组件画廊</title>
+<meta name="description" content="WebGL 背景特效库，粒子、云海、波浪、鸟群背景，一行代码给网页加 3D 动态背景。">
+<link rel="stylesheet" href="../assets/gallery.css?v=4">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../"><i></i>UI Design Archive</a>
+  <div class="crumb"><span>24</span><b>Vanta.js</b><em>14 components</em></div>
+  <a class="out" href="https://www.vantajs.com" target="_blank" rel="noopener">官方站 →</a>
+</header>
+
+<div class="shell">
+  <aside class="side">
+    <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="search" placeholder="搜组件名 / 作者" autocomplete="off"></label>
+    <nav class="cats" id="cats"></nav>
+    <p class="note">卡片里直接运行的就是归档在 <code>components/</code> 里的原始代码，悬停预览、点开看全尺寸与源码。</p>
+  </aside>
+
+  <main class="board">
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>没有匹配的组件</p>
+  </main>
+</div>
+
+<div class="veil" id="veil" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div><b id="mName"></b><span id="mMeta"></span></div>
+      <div class="acts">
+        <button id="mCopy" type="button">复制源码</button>
+        <a id="mOpen" target="_blank" rel="noopener">新窗口打开</a>
+        <button id="mClose" type="button" aria-label="关闭">✕</button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="stage"><iframe id="mFrame" sandbox="allow-scripts allow-same-origin" scrolling="no" title="组件预览"></iframe></div>
+      <div class="code"><pre><code id="mCode"></code></pre></div>
+    </div>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script>
+  const G = window.GALLERY;
+  const grid = document.getElementById('grid');
+  const catsEl = document.getElementById('cats');
+  const q = document.getElementById('q');
+  const empty = document.getElementById('empty');
+  const veil = document.getElementById('veil');
+  const mFrame = document.getElementById('mFrame');
+  const mCode = document.getElementById('mCode');
+  const mName = document.getElementById('mName');
+  const mMeta = document.getElementById('mMeta');
+  const mCopy = document.getElementById('mCopy');
+  const mOpen = document.getElementById('mOpen');
+  let curCat = 'all';
+  let curItem = null;
+  let lastFocus = null;
+
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  const counts = G.items.reduce((m, it) => ((m[it.cat] = (m[it.cat] || 0) + 1), m), {});
+  const catButtons = [{ key: 'all', cn: '全部', n: G.items.length }].concat(
+    G.cats.map((c) => ({ key: c.key, cn: c.cn, n: counts[c.key] || 0 }))
+  );
+  catsEl.innerHTML = catButtons
+    .map((c) => '<button type="button" data-cat="' + c.key + '" aria-pressed="' + (c.key === 'all') + '">' + esc(c.cn) + '<b>' + c.n + '</b></button>')
+    .join('');
+
+  const LIVE_MAX = 12;
+
+  function mount(stage, it) {
+    if (!it || stage.querySelector('iframe')) return;
+    if (grid.querySelectorAll('.stage iframe').length >= LIVE_MAX) return;
+    const f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    f.setAttribute('scrolling', 'no');
+    f.setAttribute('title', it.name);
+    f.srcdoc = it.html;
+    stage.appendChild(f);
+  }
+
+  function unmount(stage) {
+    const f = stage.querySelector('iframe');
+    if (f) f.remove();
+  }
+
+  let syncPending = 0;
+
+  function syncLive() {
+    const vh = window.innerHeight || 800;
+    const stages = grid.querySelectorAll('.stage');
+    stages.forEach((st) => {
+      const r = st.getBoundingClientRect();
+      st.__vis = r.bottom > -160 && r.top < vh + 160;
+      if (!st.__vis && !st.__hover) unmount(st);
+    });
+    let mounted = grid.querySelectorAll('.stage iframe').length;
+    for (const st of stages) {
+      if (mounted >= LIVE_MAX) break;
+      const r = st.getBoundingClientRect();
+      if (r.bottom > -160 && r.top < vh + 160 && !st.querySelector('iframe')) {
+        mount(st, st.__item);
+        mounted += 1;
+      }
+    }
+  }
+
+  function queueSync() {
+    if (syncPending) return;
+    syncPending = requestAnimationFrame(() => {
+      syncPending = 0;
+      syncLive();
+    });
+  }
+
+  window.addEventListener('scroll', queueSync, { passive: true });
+  window.addEventListener('resize', queueSync);
+
+  function render(list) {
+    grid.innerHTML = list
+      .map((it, i) => {
+        const idx = G.items.indexOf(it);
+        return (
+          '<article class="tile" data-idx="' + idx + '" style="--i:' + Math.min(i, 24) + '">' +
+          '<div class="stage"><span class="ph">' + esc(it.catCn) + '</span></div>' +
+          '<div class="cap"><b>' + esc(it.name) + '</b><span>' + esc(it.catCn) + '</span></div>' +
+          '</article>'
+        );
+      })
+      .join('');
+    grid.querySelectorAll('.tile').forEach((tile) => {
+      const idx = Number(tile.dataset.idx);
+      const it = G.items[idx];
+      const stage = tile.querySelector('.stage');
+      stage.__item = it;
+      let timer = 0;
+      tile.addEventListener('mouseenter', () => {
+        stage.__hover = true;
+        timer = setTimeout(() => mount(stage, it), 120);
+      });
+      tile.addEventListener('mouseleave', () => {
+        clearTimeout(timer);
+        stage.__hover = false;
+        if (!stage.__vis) unmount(stage);
+      });
+      tile.addEventListener('click', () => open(idx, tile));
+    });
+    empty.hidden = list.length > 0;
+    syncLive();
+  }
+
+  function filter() {
+    const term = q.value.trim().toLowerCase();
+    render(
+      G.items.filter(
+        (it) =>
+          (curCat === 'all' || it.cat === curCat) &&
+          (!term || it.name.toLowerCase().includes(term) || it.author.toLowerCase().includes(term) || it.catCn.includes(term))
+      )
+    );
+  }
+
+  catsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    curCat = b.dataset.cat;
+    catsEl.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    filter();
+  });
+  q.addEventListener('input', filter);
+
+  function open(idx, tile) {
+    const it = G.items[idx];
+    curItem = it;
+    lastFocus = tile || null;
+    mName.textContent = it.name;
+    mMeta.textContent = it.catCn + ' · ' + it.author;
+    mFrame.srcdoc = it.html;
+    mCode.textContent = it.html;
+    mOpen.href = './components/' + encodeURIComponent(it.cat) + '/' + encodeURIComponent(it.file);
+    veil.hidden = false;
+    requestAnimationFrame(() => veil.classList.add('on'));
+    document.body.style.overflow = 'hidden';
+    document.getElementById('mClose').focus();
+  }
+
+  function close() {
+    veil.classList.remove('on');
+    setTimeout(() => {
+      veil.hidden = true;
+      mFrame.srcdoc = '';
+    }, 180);
+    document.body.style.overflow = '';
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.getElementById('mClose').addEventListener('click', close);
+  veil.addEventListener('click', (e) => {
+    if (e.target === veil) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !veil.hidden) close();
+  });
+  mCopy.addEventListener('click', async () => {
+    if (!curItem) return;
+    try {
+      await navigator.clipboard.writeText(curItem.html);
+      mCopy.textContent = '已复制';
+      setTimeout(() => (mCopy.textContent = '复制源码'), 1400);
+    } catch {
+      mCopy.textContent = '复制失败';
+      setTimeout(() => (mCopy.textContent = '复制源码'), 1400);
+    }
+  });
+
+  filter();
+</script>
+</body>
+</html>
