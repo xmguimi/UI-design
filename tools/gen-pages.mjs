@@ -7,6 +7,16 @@ const sites = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'tools', 'sites.j
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const coverOf = (s) => {
+  const svg = path.join(ROOT, 'assets', 'thumbs', s.id + '.svg');
+  if (fs.existsSync(svg)) return 'assets/thumbs/' + s.id + '.svg';
+  if (s.thumb && fs.existsSync(path.join(ROOT, s.thumb))) return s.thumb;
+  return '';
+};
+sites.forEach((s) => {
+  s.thumb = coverOf(s);
+});
+
 const num = (s) => Number(s.id);
 const picks = sites.filter((s) => num(s) < 3);
 const refs = sites.filter((s) => num(s) >= 3);
