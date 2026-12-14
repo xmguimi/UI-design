@@ -1,33 +1,38 @@
 # Bencho 免费区块库 · 本地镜像
 
-[Bencho](https://bencho.dev) 免费区的完整镜像：**43 个可交互 React 区块 + 30 个合成界面音效**，加一层中文化的浏览画廊。`npm install && npm run dev` 就能跑起来，挑中哪个直接把文件夹拷走。
+[Bencho](https://bencho.dev) 免费区的完整镜像：**43 个可交互 React 区块 + 30 个合成界面音效**，外加一个中文化的静态画廊。画廊是纯 HTML，双击就开，每个区块在卡片里直接跑，点开看全尺寸、旁边就是对得上的 `.tsx` / `.css` 源码。
 
 原项目 MIT，作者 Lorenzo Cabra。本仓库只做整理、索引和本地化说明，组件源码保持原样。
 
-## 快速开始
+## 先看东西
+
+双击 **`site/index.html`**。不装依赖、不起服务、不用命令行，浏览器里就是全部 43 个区块：左边按交互方式分组，卡片里实时运行，点开是详情（左边试用、右边源码与复制按钮），右上角切明暗，左下角试听 30 个音效。
+
+## 改了区块之后
 
 ```bash
 npm install
-npm run dev        # 打开 http://localhost:5173
-npm run build      # 类型检查 + 打包到 playground/dist
+npm run site       # 扫 blocks/ → 重生成 site/ 的清单与源码，再打包成 site/blocks.js
+npm run dev        # 起个本地服务看 site/（不是必须，双击也能看）
 npm run check      # 只做类型检查
-npm run registry   # blocks/ 有变动后，重建画廊索引
-npm run preview    # 把画廊编译成单个 HTML，见下
 ```
 
-**不想装依赖？** 直接打开 `preview/index.html`（1.4 MB，脚本和样式全内联）就能浏览全部 43 个区块，双击即用，不用起服务。改了源码后跑 `npm run preview` 重新生成。
+`site/` 里除了 `index.html`、`gallery.css`、`app.js` 是手写的，其余都是生成物：`manifest.js`（43 条元信息）、`sources.js`（源码，首次打开详情才加载）、`blocks.css`（43 份样式拼合）、`blocks.js`（React + framer-motion + 43 个区块打成一个 IIFE，离线可跑）。生成脚本在 `scripts/build-site.mjs` 与 `scripts/site.config.mjs`。
 
 ## 目录
 
 ```
+site/              静态画廊（双击 index.html）—— 页面外壳 + 生成出来的清单、源码、打包脚本
 blocks/            43 个区块，一个文件夹一个组件（tsx + css + README，原样保留）
 sounds/            sounds.ts —— 30 个音效，Web Audio 合成，没有音频文件
-playground/        画廊外壳：main.tsx（界面）、registry.tsx（自动生成的索引）、gallery.css
+site-src/          自动生成的打包入口（把 43 个区块挂到 window.__BENCHO）
+scripts/           build-site.mjs（生成清单/源码/样式）、site.config.mjs（打包配置）
 tokens.css         全库共用的 CSS 变量，接到自己主题就改这一个文件
 assets/            上游 README 用的图
-scripts/           build-registry.mjs（生成索引）、preview.config.mjs（单文件预览）
-preview/           编译好的单文件画廊，双击可看
 ```
+
+画廊里少数区块要用图片（`card-swap`、`image-compare`、`sound`、`huddle`），上游源码写的是站点绝对路径（`/lab/mount.jpg` 之类），本地没有那些文件。打包时把它们换成了 `site/media/` 下的示例图，**只影响预览**；`blocks/` 里的源码和详情面板里显示的代码都还是上游原样，换成自己的图就行。
+
 
 ## 拿一个区块走
 
@@ -124,7 +129,7 @@ npm install framer-motion lucide-react
 - **浮动标签输入** `label-input` —— label 在你聚焦时抬到上边框里。
 - **验证码输入** `one-time-code` —— 六个格子当一个输入框：粘贴、自动填充、退格都对。
 
-> 分类取自各区块 README 的 `· Hover / Press / Drag …` 标记，索引由 `scripts/build-registry.mjs` 扫描 `blocks/` 生成。新增或删除区块后跑 `npm run registry`，画廊会自动更新。
+> 分类取自各区块 README 的 `· Hover / Press / Drag …` 标记，索引由 `scripts/build-site.mjs` 扫描 `blocks/` 生成。新增或删除区块后跑 `npm run site`，画廊和清单会一起更新。
 
 ## 主题变量
 

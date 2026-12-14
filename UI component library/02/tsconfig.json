@@ -20,6 +20,7 @@
   "include": [
     "blocks",
     "sounds",
-    "playground"
+    "site-src"
   ]
 }
+

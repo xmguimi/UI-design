@@ -2,16 +2,14 @@
   "name": "bencho-free-blocks",
   "private": true,
   "version": "1.0.0",
-  "description": "Bencho 免费区的本地镜像：43 个可交互 React 区块 + 30 个合成界面音效，带可浏览的画廊。",
+  "description": "Bencho 免费区的本地镜像：43 个可交互 React 区块 + 30 个合成界面音效，带一个双击即开的静态画廊。",
   "license": "MIT",
   "type": "module",
   "homepage": "https://bencho.dev",
   "scripts": {
-    "dev": "vite playground",
-    "build": "tsc --noEmit -p tsconfig.json && vite build playground",
-    "check": "tsc --noEmit -p tsconfig.json",
-    "preview": "vite build --config scripts/preview.config.mjs",
-    "registry": "node scripts/build-registry.mjs ."
+    "site": "node scripts/build-site.mjs . && vite build --config scripts/site.config.mjs",
+    "dev": "vite site",
+    "check": "tsc --noEmit"
   },
   "dependencies": {
     "@outpacelabs/avatars": "^0.6.0",
@@ -27,9 +25,7 @@
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@types/three": "^0.169.0",
-    "@vitejs/plugin-react": "^6.0.4",
     "typescript": "~6.0.2",
-    "vite": "^8.2.0",
-    "vite-plugin-singlefile": "^2.3.4"
+    "vite": "^8.2.0"
   }
 }
