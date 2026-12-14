@@ -38,6 +38,10 @@ jobs:
           mkdir -p _site/02
           cp -a "UI component library/02/site/." _site/02/
           cp "UI component library/02/tokens.css" _site/tokens.css
+          for g in 14 25; do
+            mkdir -p "_site/$g"
+            cp -a "UI component library/$g/site/." "_site/$g/"
+          done
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

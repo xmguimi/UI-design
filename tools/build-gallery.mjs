@@ -54,7 +54,8 @@ for (const cat of cats) {
 
 const payload = { id, title: site.title, url: site.url, count: items.length, cats: cats.map((c) => ({ key: c, cn: CAT_CN[c] || c })), items };
 const json = JSON.stringify(payload).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-fs.writeFileSync(path.join(root, 'data.js'), `window.GALLERY=${json};\n`, 'utf8');
+fs.mkdirSync(path.join(root, 'site'), { recursive: true });
+fs.writeFileSync(path.join(root, 'site', 'data.js'), `window.GALLERY=${json};\n`, 'utf8');
 
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -238,5 +239,5 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 
-fs.writeFileSync(path.join(root, 'index.html'), html, 'utf8');
+fs.writeFileSync(path.join(root, 'site', 'index.html'), html, 'utf8');
 console.log(`${id} gallery: ${items.length} components across ${cats.length} categories`);
