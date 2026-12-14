@@ -64,7 +64,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${id} · ${site.title} — 组件画廊</title>
 <meta name="description" content="${site.desc.replace(/"/g, '&quot;')}">
-<link rel="stylesheet" href="../assets/gallery.css">
+<link rel="stylesheet" href="../assets/gallery.css?v=3">
 </head>
 <body>
 <header class="bar">
