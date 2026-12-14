@@ -288,6 +288,8 @@ a { color: inherit; text-decoration: none; }
 
 .tile:hover .ph { opacity: 0; }
 
+.tile .stage:has(iframe) .ph { display: none; }
+
 .tile iframe {
   position: absolute;
   inset: 0;
