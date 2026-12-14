@@ -1,0 +1,249 @@
+/* ── 画廊外壳 ─────────────────────────────────────────────
+   只负责浏览和挑件，不参与组件本身的样式。
+   颜色全部走 tokens.css 的变量，跟着明暗一起翻。 */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); }
+.sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.g {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui), "Noto Sans SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 顶栏 ─────────────────────────────────────────────── */
+.g-top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 14px;
+  padding: 11px 20px;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid var(--pane-edge);
+}
+.g-brand { display: flex; align-items: center; gap: 9px; }
+.g-mark {
+  display: grid; place-items: center; width: 26px; height: 26px;
+  border-radius: 8px; background: var(--ink); color: var(--bg);
+}
+.g-title { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+.g-pill {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--ink-3); border: 1px solid var(--pane-edge);
+  border-radius: 999px; padding: 3px 8px;
+}
+
+.g-search {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1; max-width: 380px; margin-left: 8px;
+  padding: 0 10px; height: 34px;
+  border-radius: 999px; border: 1px solid var(--pane-edge);
+  background: var(--surface-2); color: var(--ink-4);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.g-search:focus-within {
+  border-color: var(--focus);
+  background: var(--bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 14%, transparent);
+}
+.g-search input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 13px; color: var(--ink);
+}
+.g-search input::placeholder { color: var(--ink-5); }
+
+.g-tools { display: flex; gap: 6px; margin-left: auto; }
+.g-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 13px; border: 0; border-radius: 999px;
+  background: var(--surface-2); color: var(--ink); font: inherit; font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.22s ease, transform 0.22s cubic-bezier(.33,.55,.2,1);
+}
+.g-btn:hover { background: var(--surface-3); transform: translateY(-1px); }
+.g-btn:active { transform: scale(0.97); }
+.g-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.g-icon { width: 34px; padding: 0; justify-content: center; }
+.g-clear {
+  display: grid; place-items: center; width: 20px; height: 20px;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ink-4);
+  cursor: pointer; transition: background 0.2s ease, color 0.2s ease;
+}
+.g-clear:hover { background: var(--surface-3); color: var(--ink); }
+
+/* ── 主体 ─────────────────────────────────────────────── */
+.g-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+
+.g-side {
+  position: sticky; top: 57px; align-self: start;
+  height: calc(100vh - 57px); overflow-y: auto;
+  padding: 12px 10px 48px;
+  border-right: 1px solid var(--pane-edge);
+  scrollbar-width: thin;
+}
+.g-count {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 10px 12px; font-size: 11.5px; color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+.g-dim { color: var(--ink-5); font-size: 11px; }
+
+.g-group { margin-bottom: 6px; }
+.g-group-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 10px 6px; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-4);
+}
+.g-item {
+  display: block; width: 100%; text-align: left;
+  padding: 7px 10px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--ink-2); font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.g-item:hover { background: var(--surface-2); color: var(--ink); transform: translateX(2px); }
+.g-item.on { background: var(--ink); color: var(--bg); }
+.g-item.on .g-item-slug { color: color-mix(in srgb, var(--bg) 62%, var(--ink)); }
+.g-item-title { display: block; font-size: 13px; font-weight: 500; letter-spacing: -0.01em; }
+.g-item-slug {
+  display: block; margin-top: 1px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10.5px; color: var(--ink-5);
+}
+.g-empty { padding: 16px 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink-4); }
+
+/* ── 右侧舞台 ─────────────────────────────────────────── */
+.g-main { padding: 20px 24px 56px; min-width: 0; }
+
+.g-stage {
+  display: grid; place-items: center;
+  min-height: 460px; padding: 44px 28px;
+  border: 1px solid var(--pane-edge);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 110% at 50% -10%, color-mix(in srgb, var(--bg) 70%, transparent), transparent 62%),
+    var(--card);
+  overflow: auto;
+  animation: stageIn 0.42s cubic-bezier(.33,.55,.2,1) both;
+}
+@keyframes stageIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.995); }
+  to { opacity: 1; transform: none; }
+}
+
+.g-info {
+  margin-top: 16px; padding: 18px 20px 20px;
+  border: 1px solid var(--pane-edge); border-radius: 20px;
+  background: var(--surface);
+  animation: infoIn 0.42s cubic-bezier(.33,.55,.2,1) both;
+  animation-delay: 0.04s;
+}
+@keyframes infoIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.g-info-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.g-info-head h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
+.g-cat {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px;
+  color: var(--signal); background: color-mix(in srgb, var(--signal) 12%, transparent);
+}
+.g-slug {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11.5px; color: var(--ink-4);
+}
+.g-desc { margin: 10px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); max-width: 70ch; }
+
+.g-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.g-chip {
+  font-size: 11.5px; padding: 4px 8px; border-radius: 7px;
+  background: var(--surface-2); color: var(--ink-3);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.g-file { color: var(--ink-2); }
+
+.g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.g-act {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 13px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--bg); font: inherit; font-size: 12.5px;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(.33,.55,.2,1), opacity 0.22s ease;
+}
+.g-act:hover { transform: translateY(-1px); opacity: 0.92; }
+.g-act:active { transform: scale(0.97); }
+.g-ghost {
+  background: transparent; color: var(--ink-2);
+  border: 1px solid var(--pane-edge);
+}
+.g-ghost:hover { background: var(--surface-2); }
+.g-arrows { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.g-pos {
+  font-size: 11.5px; color: var(--ink-4);
+  font-variant-numeric: tabular-nums; min-width: 44px; text-align: center;
+}
+
+.g-foot {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 22px;
+  font-size: 11.5px; color: var(--ink-4);
+}
+.g-foot code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+}
+
+/* ── 音效抽屉 ─────────────────────────────────────────── */
+.g-drawer {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40;
+  width: min(420px, calc(100vw - 36px)); max-height: 54vh;
+  padding: 14px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--pane-edge);
+  box-shadow: 0 24px 60px -28px rgba(var(--shadow-rgb), 0.55);
+  animation: drawerUp 0.32s cubic-bezier(.33,.55,.2,1) both;
+  display: flex; flex-direction: column; gap: 10px;
+}
+@keyframes drawerUp {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.g-drawer-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--ink-3);
+}
+.g-sounds {
+  display: flex; flex-wrap: wrap; gap: 6px; overflow-y: auto;
+  padding-right: 2px;
+}
+.g-sounds button {
+  padding: 6px 10px; border: 0; border-radius: 8px;
+  background: var(--surface-2); color: var(--ink-2);
+  font: inherit; font-size: 11.5px; cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.g-sounds button:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
+
+/* ── 窄屏 ─────────────────────────────────────────────── */
+@media (max-width: 880px) {
+  .g-top { flex-wrap: wrap; gap: 10px; }
+  .g-search { order: 3; flex-basis: 100%; max-width: none; margin-left: 0; }
+  .g-body { grid-template-columns: 1fr; }
+  .g-side {
+    position: static; height: auto; max-height: 34vh;
+    border-right: 0; border-bottom: 1px solid var(--pane-edge);
+    padding-bottom: 12px;
+  }
+  .g-main { padding: 16px 14px 48px; }
+  .g-stage { min-height: 340px; padding: 32px 16px; border-radius: 22px; }
+  .g-arrows { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-stage, .g-info, .g-drawer { animation: none; }
+}

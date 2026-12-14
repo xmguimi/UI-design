@@ -5,6 +5,7 @@
 ## 目录
 
 - `01` — **DawnUI**：187 个网页微交互组件，纯 HTML/CSS/JS，零依赖、无构建。在线预览：https://xmguimi.github.io/UI-design/
+- `02` — **Bencho free blocks**：43 个可交互 React 区块 + 30 个合成界面音效（MIT），带中文画廊。`npm install && npm run dev` 起开发预览，或直接双击 `preview/index.html` 浏览全部区块。
 
 ## 归档规则
 
