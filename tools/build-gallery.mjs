@@ -211,7 +211,7 @@ const html = `<!DOCTYPE html>
       tile.addEventListener('click', () => open(idx, tile));
     });
     empty.hidden = list.length > 0;
-    queueSync();
+    syncLive();
   }
 
   function filter() {
