@@ -6,6 +6,15 @@
 <title>07 · Motion Primitives — 组件画廊</title>
 <meta name="description" content="基于 Motion 封装的轻量化原生组件，时间线、滚动视差、文字打散，代码干净易二次修改。">
 <link rel="stylesheet" href="../assets/gallery.css?v=5">
+<style>
+  /* React 示例按桌面尺寸排版，卡片里整体缩小显示 */
+  .tile .stage iframe {
+    width: 250%;
+    height: 250%;
+    transform: scale(.4);
+    transform-origin: top left;
+  }
+</style>
 </head>
 <body>
 <header class="bar">
@@ -77,9 +86,8 @@
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.setAttribute('scrolling', 'no');
-    f.setAttribute('loading', 'lazy');
     f.setAttribute('title', it.name);
-    f.src = './playground.html?c=' + encodeURIComponent(it.key);
+    f.src = new URL('playground.html?c=' + encodeURIComponent(it.key), location.href).href;
     stage.appendChild(f);
   }
 

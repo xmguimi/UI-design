@@ -111,6 +111,15 @@ const html = `<!DOCTYPE html>
 <title>${id} · ${site.title} — 组件画廊</title>
 <meta name="description" content="${site.desc.replace(/"/g, '&quot;')}">
 <link rel="stylesheet" href="../assets/gallery.css?v=5">
+<style>
+  /* React 示例按桌面尺寸排版，卡片里整体缩小显示 */
+  .tile .stage iframe {
+    width: 250%;
+    height: 250%;
+    transform: scale(.4);
+    transform-origin: top left;
+  }
+</style>
 </head>
 <body>
 <header class="bar">
@@ -182,9 +191,8 @@ const html = `<!DOCTYPE html>
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.setAttribute('scrolling', 'no');
-    f.setAttribute('loading', 'lazy');
     f.setAttribute('title', it.name);
-    f.src = './playground.html?c=' + encodeURIComponent(it.key);
+    f.src = new URL('playground.html?c=' + encodeURIComponent(it.key), location.href).href;
     stage.appendChild(f);
   }
 
@@ -335,4 +343,6 @@ const html = `<!DOCTYPE html>
 
 fs.writeFileSync(path.join(root, 'site', 'index.html'), html, 'utf8');
 console.log(`${id} react gallery: ${items.length} demos across ${catKeys.length} groups`);
+
+
 
