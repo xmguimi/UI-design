@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>21 · Inspira UI — 组件画廊</title>
 <meta name="description" content="Tailwind CSS 组件库，自带平滑入场动画，偏向简洁现代的 B 端与作品集页面。">
-<link rel="stylesheet" href="../assets/gallery.css?v=5">
+<link rel="stylesheet" href="../assets/gallery.css?v=6">
 <style>
   .tile .stage iframe { width: 250%; height: 250%; transform: scale(.4); transform-origin: top left; }
 </style>
@@ -21,7 +21,7 @@
   <aside class="side">
     <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="search" placeholder="搜组件 / 示例" autocomplete="off"></label>
     <nav class="cats" id="cats"></nav>
-    <p class="note">每个格子运行的是官网 <code>components/inspira</code> 下的 Vue 单文件组件（原样拷贝），经 @vue/compiler-sfc + esbuild 编译，点开看示例与组件源码。</p>
+    <p class="note"></p>
   </aside>
 
   <main class="board">
@@ -117,7 +117,7 @@
         return (
           '<article class="tile" data-idx="' + idx + '" style="--i:' + Math.min(i, 24) + '">' +
           '<div class="stage"><span class="ph">' + esc(it.compCn) + '</span></div>' +
-          '<div class="cap"><b>' + esc(it.compCn) + '</b><span>' + esc(it.name) + '</span></div>' +
+          '<div class="cap"><b>' + esc(it.compCn) + '</b><span>' + esc(it.descCn || it.desc || it.name) + '</span></div>' +
           '</article>'
         );
       })
@@ -171,9 +171,9 @@
     curItem = it;
     lastFocus = tile || null;
     mName.textContent = it.compCn + ' · ' + it.name;
-    mMeta.textContent = it.catCn + ' · ' + it.key;
+    mMeta.textContent = it.catCn + ' · ' + (it.descCn || it.desc || it.key);
     mFrame.src = './playground.html?c=' + encodeURIComponent(it.key);
-    mCode.textContent = '// ' + it.key + '.vue\n' + it.src + (it.compSrc ? '\n\n' + it.compSrc : '');
+    mCode.textContent = it.src + (it.compSrc ? '\n\n/* ------ 组件源码 ------ */\n\n' + it.compSrc : '');
     mOpen.href = './playground.html?c=' + encodeURIComponent(it.key);
     veil.hidden = false;
     requestAnimationFrame(() => veil.classList.add('on'));
@@ -193,7 +193,7 @@
 
   mCopy.addEventListener('click', async () => {
     if (!curItem) return;
-    const text = '// ' + curItem.key + '.vue\n' + curItem.src + (curItem.compSrc ? '\n\n' + curItem.compSrc : '');
+    const text = curItem.src + (curItem.compSrc ? '\n\n/* ------ 组件源码 ------ */\n\n' + curItem.compSrc : '');
     try {
       await navigator.clipboard.writeText(text);
       mCopy.textContent = '已复制';

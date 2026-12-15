@@ -5,25 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>08 · GSAP Demos — 组件画廊</title>
 <meta name="description" content="GSAP 官方案例库。业界最强 JS 时间线动画引擎，复杂长序列、路径动画、SVG 动画首选。">
-<link rel="stylesheet" href="../assets/gallery.css?v=4">
+<link rel="stylesheet" href="../assets/gallery.css?v=6">
+<style>
+  .tile .stage iframe { width: 250%; height: 250%; transform: scale(.4); transform-origin: top left; }
+</style>
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="../"><i></i>UI Design Archive</a>
-  <div class="crumb"><span>08</span><b>GSAP Demos</b><em>14 components</em></div>
+  <div class="crumb"><span>08</span><b>GSAP Demos</b><em>14 examples</em></div>
   <a class="out" href="https://gsap.com/demos" target="_blank" rel="noopener">官方站 →</a>
 </header>
 
 <div class="shell">
   <aside class="side">
-    <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="search" placeholder="搜组件名 / 作者" autocomplete="off"></label>
+    <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="search" placeholder="搜组件 / 示例" autocomplete="off"></label>
     <nav class="cats" id="cats"></nav>
-    <p class="note">卡片里直接运行的就是归档在 <code>components/</code> 里的原始代码，悬停预览、点开看全尺寸与源码。</p>
+    <p class="note"></p>
   </aside>
 
   <main class="board">
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>没有匹配的组件</p>
+    <p class="empty" id="empty" hidden>没有匹配的示例</p>
   </main>
 </div>
 
@@ -61,36 +64,26 @@
   let curCat = 'all';
   let curItem = null;
   let lastFocus = null;
+  const LIVE_MAX = 6;
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
   const counts = G.items.reduce((m, it) => ((m[it.cat] = (m[it.cat] || 0) + 1), m), {});
   const catButtons = [{ key: 'all', cn: '全部', n: G.items.length }].concat(
-    G.cats.map((c) => ({ key: c.key, cn: c.cn, n: counts[c.key] || 0 }))
+    G.cats.filter((c) => counts[c.key]).map((c) => ({ key: c.key, cn: c.cn, n: counts[c.key] }))
   );
   catsEl.innerHTML = catButtons
     .map((c) => '<button type="button" data-cat="' + c.key + '" aria-pressed="' + (c.key === 'all') + '">' + esc(c.cn) + '<b>' + c.n + '</b></button>')
     .join('');
 
-  const LIVE_MAX = 12;
-
-  function mount(stage, it) {
+  function makeFrame(stage, it) {
     if (!it || stage.querySelector('iframe')) return;
-    if (grid.querySelectorAll('.stage iframe').length >= LIVE_MAX) return;
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.setAttribute('scrolling', 'no');
     f.setAttribute('title', it.name);
-    f.srcdoc = it.html;
+    f.src = new URL('playground.html?c=' + encodeURIComponent(it.key), location.href).href;
     stage.appendChild(f);
   }
-
-  function unmount(stage) {
-    const f = stage.querySelector('iframe');
-    if (f) f.remove();
-  }
-
-  let syncPending = 0;
 
   function syncLive() {
     const vh = window.innerHeight || 800;
@@ -98,29 +91,24 @@
     stages.forEach((st) => {
       const r = st.getBoundingClientRect();
       st.__vis = r.bottom > -160 && r.top < vh + 160;
-      if (!st.__vis && !st.__hover) unmount(st);
+      if (!st.__vis && !st.__hover) {
+        const f = st.querySelector('iframe');
+        if (f) f.remove();
+      }
     });
     let mounted = grid.querySelectorAll('.stage iframe').length;
     for (const st of stages) {
       if (mounted >= LIVE_MAX) break;
       const r = st.getBoundingClientRect();
       if (r.bottom > -160 && r.top < vh + 160 && !st.querySelector('iframe')) {
-        mount(st, st.__item);
+        makeFrame(st, st.__item);
         mounted += 1;
       }
     }
   }
 
-  function queueSync() {
-    if (syncPending) return;
-    syncPending = requestAnimationFrame(() => {
-      syncPending = 0;
-      syncLive();
-    });
-  }
-
-  window.addEventListener('scroll', queueSync, { passive: true });
-  window.addEventListener('resize', queueSync);
+  window.addEventListener('scroll', () => requestAnimationFrame(syncLive), { passive: true });
+  window.addEventListener('resize', syncLive);
 
   function render(list) {
     grid.innerHTML = list
@@ -128,8 +116,8 @@
         const idx = G.items.indexOf(it);
         return (
           '<article class="tile" data-idx="' + idx + '" style="--i:' + Math.min(i, 24) + '">' +
-          '<div class="stage"><span class="ph">' + esc(it.catCn) + '</span></div>' +
-          '<div class="cap"><b>' + esc(it.name) + '</b><span>' + esc(it.catCn) + '</span></div>' +
+          '<div class="stage"><span class="ph">' + esc(it.compCn) + '</span></div>' +
+          '<div class="cap"><b>' + esc(it.compCn) + '</b><span>' + esc(it.descCn || it.desc || it.name) + '</span></div>' +
           '</article>'
         );
       })
@@ -142,12 +130,15 @@
       let timer = 0;
       tile.addEventListener('mouseenter', () => {
         stage.__hover = true;
-        timer = setTimeout(() => mount(stage, it), 120);
+        timer = setTimeout(() => makeFrame(stage, it), 120);
       });
       tile.addEventListener('mouseleave', () => {
         clearTimeout(timer);
         stage.__hover = false;
-        if (!stage.__vis) unmount(stage);
+        if (!stage.__vis) {
+          const f = stage.querySelector('iframe');
+          if (f) f.remove();
+        }
       });
       tile.addEventListener('click', () => open(idx, tile));
     });
@@ -161,7 +152,7 @@
       G.items.filter(
         (it) =>
           (curCat === 'all' || it.cat === curCat) &&
-          (!term || it.name.toLowerCase().includes(term) || it.author.toLowerCase().includes(term) || it.catCn.includes(term))
+          (!term || it.key.toLowerCase().includes(term) || it.compCn.toLowerCase().includes(term) || it.comp.includes(term))
       )
     );
   }
@@ -179,11 +170,11 @@
     const it = G.items[idx];
     curItem = it;
     lastFocus = tile || null;
-    mName.textContent = it.name;
-    mMeta.textContent = it.catCn + ' · ' + it.author;
-    mFrame.srcdoc = it.html;
-    mCode.textContent = it.html;
-    mOpen.href = './components/' + encodeURIComponent(it.cat) + '/' + encodeURIComponent(it.file);
+    mName.textContent = it.compCn + ' · ' + it.name;
+    mMeta.textContent = it.catCn + ' · ' + (it.descCn || it.desc || it.key);
+    mFrame.src = './playground.html?c=' + encodeURIComponent(it.key);
+    mCode.textContent = it.src + (it.compSrc ? '\n\n/* ------ 组件源码 ------ */\n\n' + it.compSrc : '');
+    mOpen.href = './playground.html?c=' + encodeURIComponent(it.key);
     veil.hidden = false;
     requestAnimationFrame(() => veil.classList.add('on'));
     document.body.style.overflow = 'hidden';
@@ -194,11 +185,23 @@
     veil.classList.remove('on');
     setTimeout(() => {
       veil.hidden = true;
-      mFrame.srcdoc = '';
+      mFrame.src = 'about:blank';
     }, 180);
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }
+
+  mCopy.addEventListener('click', async () => {
+    if (!curItem) return;
+    const text = curItem.src + (curItem.compSrc ? '\n\n/* ------ 组件源码 ------ */\n\n' + curItem.compSrc : '');
+    try {
+      await navigator.clipboard.writeText(text);
+      mCopy.textContent = '已复制';
+      setTimeout(() => (mCopy.textContent = '复制源码'), 1400);
+    } catch (e) {
+      mCopy.textContent = '复制失败';
+    }
+  });
 
   document.getElementById('mClose').addEventListener('click', close);
   veil.addEventListener('click', (e) => {
@@ -206,17 +209,6 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !veil.hidden) close();
-  });
-  mCopy.addEventListener('click', async () => {
-    if (!curItem) return;
-    try {
-      await navigator.clipboard.writeText(curItem.html);
-      mCopy.textContent = '已复制';
-      setTimeout(() => (mCopy.textContent = '复制源码'), 1400);
-    } catch {
-      mCopy.textContent = '复制失败';
-      setTimeout(() => (mCopy.textContent = '复制源码'), 1400);
-    }
   });
 
   filter();

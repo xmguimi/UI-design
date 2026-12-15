@@ -42,7 +42,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${id} · ${site.title} — 组件画廊</title>
 <meta name="description" content="${site.desc.replace(/"/g, '&quot;')}">
-<link rel="stylesheet" href="../assets/gallery.css?v=5">
+<link rel="stylesheet" href="../assets/gallery.css?v=6">
 <style>
   .tile .stage iframe { width: 250%; height: 250%; transform: scale(.4); transform-origin: top left; }
 </style>
@@ -154,7 +154,7 @@ const html = `<!DOCTYPE html>
         return (
           '<article class="tile" data-idx="' + idx + '" style="--i:' + Math.min(i, 24) + '">' +
           '<div class="stage"><span class="ph">' + esc(it.compCn) + '</span></div>' +
-          '<div class="cap"><b>' + esc(it.compCn) + '</b><span>' + esc(it.name) + '</span></div>' +
+          '<div class="cap"><b>' + esc(it.compCn) + '</b><span>' + esc(it.descCn || it.desc || it.name) + '</span></div>' +
           '</article>'
         );
       })
@@ -208,7 +208,7 @@ const html = `<!DOCTYPE html>
     curItem = it;
     lastFocus = tile || null;
     mName.textContent = it.compCn + ' · ' + it.name;
-    mMeta.textContent = it.catCn + ' · ' + it.key;
+    mMeta.textContent = it.catCn + ' · ' + (it.descCn || it.desc || it.key);
     mFrame.src = './playground.html?c=' + encodeURIComponent(it.key);
     mCode.textContent = it.src + (it.compSrc ? '\\n\\n/* ------ 组件源码 ------ */\\n\\n' + it.compSrc : '');
     mOpen.href = './playground.html?c=' + encodeURIComponent(it.key);

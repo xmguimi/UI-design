@@ -5,15 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>07 · Motion Primitives — 组件画廊</title>
 <meta name="description" content="基于 Motion 封装的轻量化原生组件，时间线、滚动视差、文字打散，代码干净易二次修改。">
-<link rel="stylesheet" href="../assets/gallery.css?v=5">
+<link rel="stylesheet" href="../assets/gallery.css?v=6">
 <style>
-  /* React 示例按桌面尺寸排版，卡片里整体缩小显示 */
-  .tile .stage iframe {
-    width: 250%;
-    height: 250%;
-    transform: scale(.4);
-    transform-origin: top left;
-  }
+  .tile .stage iframe { width: 250%; height: 250%; transform: scale(.4); transform-origin: top left; }
 </style>
 </head>
 <body>
@@ -27,7 +21,7 @@
   <aside class="side">
     <label class="search"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="q" type="search" placeholder="搜组件 / 示例" autocomplete="off"></label>
     <nav class="cats" id="cats"></nav>
-    <p class="note">每个格子运行的都是归档在本仓库里的 React 源码（原样拷贝，未改写），点开可看示例与组件源码。</p>
+    <p class="note"></p>
   </aside>
 
   <main class="board">
@@ -70,19 +64,19 @@
   let curCat = 'all';
   let curItem = null;
   let lastFocus = null;
-  const LIVE_MAX = 9;
+  const LIVE_MAX = 6;
 
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const counts = G.items.reduce((m, it) => ((m[it.cat] = (m[it.cat] || 0) + 1), m), {});
   const catButtons = [{ key: 'all', cn: '全部', n: G.items.length }].concat(
-    G.cats.map((c) => ({ key: c.key, cn: c.cn, n: counts[c.key] || 0 }))
+    G.cats.filter((c) => counts[c.key]).map((c) => ({ key: c.key, cn: c.cn, n: counts[c.key] }))
   );
   catsEl.innerHTML = catButtons
     .map((c) => '<button type="button" data-cat="' + c.key + '" aria-pressed="' + (c.key === 'all') + '">' + esc(c.cn) + '<b>' + c.n + '</b></button>')
     .join('');
 
   function makeFrame(stage, it) {
-    if (stage.querySelector('iframe')) return;
+    if (!it || stage.querySelector('iframe')) return;
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.setAttribute('scrolling', 'no');
@@ -113,14 +107,7 @@
     }
   }
 
-  let raf = 0;
-  window.addEventListener('scroll', () => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      syncLive();
-    });
-  }, { passive: true });
+  window.addEventListener('scroll', () => requestAnimationFrame(syncLive), { passive: true });
   window.addEventListener('resize', syncLive);
 
   function render(list) {
@@ -130,7 +117,7 @@
         return (
           '<article class="tile" data-idx="' + idx + '" style="--i:' + Math.min(i, 24) + '">' +
           '<div class="stage"><span class="ph">' + esc(it.compCn) + '</span></div>' +
-          '<div class="cap"><b>' + esc(it.compCn) + '</b><span>' + esc(it.name) + '</span></div>' +
+          '<div class="cap"><b>' + esc(it.compCn) + '</b><span>' + esc(it.descCn || it.desc || it.name) + '</span></div>' +
           '</article>'
         );
       })
@@ -165,10 +152,7 @@
       G.items.filter(
         (it) =>
           (curCat === 'all' || it.cat === curCat) &&
-          (!term ||
-            it.name.toLowerCase().includes(term) ||
-            it.compCn.toLowerCase().includes(term) ||
-            it.comp.includes(term))
+          (!term || it.key.toLowerCase().includes(term) || it.compCn.toLowerCase().includes(term) || it.comp.includes(term))
       )
     );
   }
@@ -187,11 +171,9 @@
     curItem = it;
     lastFocus = tile || null;
     mName.textContent = it.compCn + ' · ' + it.name;
-    mMeta.textContent = it.catCn + ' · ' + it.author;
-    mFrame.srcdoc = '';
+    mMeta.textContent = it.catCn + ' · ' + (it.descCn || it.desc || it.key);
     mFrame.src = './playground.html?c=' + encodeURIComponent(it.key);
-    mCode.textContent =
-      '// 示例：' + it.key + '.tsx\n' + it.src + (it.compSrc ? '\n\n// 组件源码：components/core/' + it.comp + '.tsx\n' + it.compSrc : '');
+    mCode.textContent = it.src + (it.compSrc ? '\n\n/* ------ 组件源码 ------ */\n\n' + it.compSrc : '');
     mOpen.href = './playground.html?c=' + encodeURIComponent(it.key);
     veil.hidden = false;
     requestAnimationFrame(() => veil.classList.add('on'));
@@ -211,8 +193,7 @@
 
   mCopy.addEventListener('click', async () => {
     if (!curItem) return;
-    const text =
-      '// ' + curItem.key + '.tsx\n' + curItem.src + (curItem.compSrc ? '\n\n// components/core/' + curItem.comp + '.tsx\n' + curItem.compSrc : '');
+    const text = curItem.src + (curItem.compSrc ? '\n\n/* ------ 组件源码 ------ */\n\n' + curItem.compSrc : '');
     try {
       await navigator.clipboard.writeText(text);
       mCopy.textContent = '已复制';
