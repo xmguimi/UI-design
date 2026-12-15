@@ -35,6 +35,7 @@ const json = JSON.stringify(payload)
 fs.mkdirSync(path.join(root, 'site'), { recursive: true });
 fs.writeFileSync(path.join(root, 'site', 'data.js'), `window.GALLERY=${json};\n`, 'utf8');
 
+const STAMP = Date.now().toString(36);
 const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -84,7 +85,7 @@ const html = `<!DOCTYPE html>
   </div>
 </div>
 
-<script src="./data.js"></script>
+<script src="./data.js?v=${STAMP}"></script>
 <script>
   const G = window.GALLERY;
   const grid = document.getElementById('grid');
