@@ -1,22 +1,86 @@
 [
  [
-  "compare",
+  "compare__v1",
   "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
  ],
  [
-  "glowing-effect",
+  "compare__v2",
   "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
  ],
  [
-  "sparkles",
+  "compare__v3",
   "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
  ],
  [
-  "tailwindcss-buttons",
+  "compare__v4",
   "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
  ],
  [
-  "tracing-beam",
+  "compare__v5",
   "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "compare__v6",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "sparkles__v1",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "sparkles__v2",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "sparkles__v3",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "sparkles__v4",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "glowing-effect__v1",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "glowing-effect__v2",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "glowing-effect__v3",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tailwindcss-buttons__v1",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tailwindcss-buttons__v2",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tailwindcss-buttons__v3",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tracing-beam__v1",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tracing-beam__v2",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tracing-beam__v3",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "ascii-art__v3",
+  "Expected identifier but found \":\""
+ ],
+ [
+  "text-flipping-board__v3",
+  "Unexpected \",\""
  ]
 ]

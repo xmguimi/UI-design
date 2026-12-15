@@ -1,1390 +1,2606 @@
 [
  {
-  "key": "3d-globe",
-  "file": "3d-globeDemo.tsx",
-  "exportName": "Globe3DDemo",
-  "title": "3d Globe",
-  "desc": "",
-  "deps": [
-   "three",
-   "@react-three/fiber",
-   "@react-three/drei"
-  ],
-  "files": [
-   "ui/3d-globe.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "3d-marquee",
-  "file": "3d-marqueeDemo.tsx",
-  "exportName": "ThreeDMarqueeDemo",
-  "title": "3d Marquee",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/3d-marquee.tsx"
-  ],
-  "cat": "text"
- },
- {
-  "key": "3d-pin",
-  "file": "3d-pinDemo.tsx",
-  "exportName": "AnimatedPinDemo",
-  "title": "3d Pin",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/3d-pin.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "animated-modal",
-  "file": "animated-modalDemo.tsx",
-  "exportName": "AnimatedModalDemo",
-  "title": "Animated Modal",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/animated-modal.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "animated-testimonials",
-  "file": "animated-testimonialsDemo.tsx",
-  "exportName": "AnimatedTestimonialsDemo",
-  "title": "Animated Testimonials",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion"
-  ],
-  "files": [
-   "ui/animated-testimonials.tsx"
-  ],
-  "cat": "sections"
- },
- {
-  "key": "animated-tooltip",
-  "file": "animated-tooltipDemo.tsx",
-  "exportName": "AnimatedTooltipPreview",
-  "title": "Animated Tooltip",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/animated-tooltip.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "apple-cards-carousel",
-  "file": "apple-cards-carouselDemo.tsx",
-  "exportName": "AppleCardsCarouselDemo",
-  "title": "Apple Cards Carousel",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion"
-  ],
-  "files": [
-   "ui/apple-cards-carousel.tsx",
-   "hooks/use-outside-click.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "ascii-art",
-  "file": "ascii-artDemo.tsx",
+  "key": "ascii-art__v1",
+  "base": "ascii-art",
+  "file": "ascii-art__v1.tsx",
   "exportName": "AsciiArtDemo",
-  "title": "Ascii Art",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/ascii-art.tsx"
-  ],
-  "cat": "misc"
+  "label": "默认"
  },
  {
-  "key": "aurora-background",
-  "file": "aurora-backgroundDemo.tsx",
-  "exportName": "AuroraBackgroundDemo",
-  "title": "Aurora Background",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/aurora-background.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v2",
+  "base": "ascii-art",
+  "file": "ascii-art__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  },
  {
-  "key": "background-beams-with-collision",
-  "file": "background-beams-with-collisionDemo.tsx",
-  "exportName": "BackgroundBeamsWithCollisionDemo",
-  "title": "Background Beams With Collision",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/background-beams-with-collision.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v3",
+  "base": "ascii-art",
+  "file": "ascii-art__v3.tsx",
+  "exportName": "AsciiArt",
+  "label": "变体 3"
  },
  {
-  "key": "background-beams",
-  "file": "background-beamsDemo.tsx",
-  "exportName": "BackgroundBeamsDemo",
-  "title": "Background Beams",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/background-beams.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v4",
+  "base": "ascii-art",
+  "file": "ascii-art__v4.tsx",
+  "exportName": "AsciiArtMatrixDemo",
+  "label": "变体 4"
  },
  {
-  "key": "background-boxes",
-  "file": "background-boxesDemo.tsx",
-  "exportName": "BackgroundBoxesDemo",
-  "title": "Background Boxes",
-  "desc": "",
-  "deps": [
-   "mini-svg-data-uri",
-   "motion"
-  ],
-  "files": [
-   "ui/background-boxes.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v5",
+  "base": "ascii-art",
+  "file": "ascii-art__v5.tsx",
+  "exportName": "AsciiArtTypewriterDemo",
+  "label": "变体 5"
  },
  {
-  "key": "background-cubes-grid",
-  "file": "background-cubes-gridDemo.tsx",
-  "exportName": "BackgroundCubesGridDemo",
-  "title": "Background Cubes Grid",
-  "desc": "",
-  "deps": [
-   "three",
-   "motion"
-  ],
-  "files": [
-   "ui/background-cubes-grid.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v6",
+  "base": "ascii-art",
+  "file": "ascii-art__v6.tsx",
+  "exportName": "AsciiArtBlocksDemo",
+  "label": "变体 6"
  },
  {
-  "key": "background-gradient-animation",
-  "file": "background-gradient-animationDemo.tsx",
-  "exportName": "BackgroundGradientAnimationDemo",
-  "title": "Background Gradient Animation",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/background-gradient-animation.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v7",
+  "base": "ascii-art",
+  "file": "ascii-art__v7.tsx",
+  "exportName": "AsciiArtBinaryDemo",
+  "label": "变体 7"
  },
  {
-  "key": "background-gradient",
-  "file": "background-gradientDemo.tsx",
-  "exportName": "BackgroundGradientDemo",
-  "title": "Background Gradient",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/background-gradient.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v8",
+  "base": "ascii-art",
+  "file": "ascii-art__v8.tsx",
+  "exportName": "AsciiArtDotsDemo",
+  "label": "变体 8"
  },
  {
-  "key": "background-lines",
-  "file": "background-linesDemo.tsx",
-  "exportName": "BackgroundLinesDemo",
-  "title": "Background Lines",
-  "desc": "Background Lines",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/background-lines.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v9",
+  "base": "ascii-art",
+  "file": "ascii-art__v9.tsx",
+  "exportName": "AsciiArtBrailleDemo",
+  "label": "变体 9"
  },
  {
-  "key": "background-ripple-effect",
-  "file": "background-ripple-effectDemo.tsx",
-  "exportName": "BackgroundRippleEffectDemo",
-  "title": "Background Ripple Effect",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/background-ripple-effect.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v10",
+  "base": "ascii-art",
+  "file": "ascii-art__v10.tsx",
+  "exportName": "AsciiArtDenseDemo",
+  "label": "变体 10"
  },
  {
-  "key": "bento-grid",
-  "file": "bento-gridDemo.tsx",
-  "exportName": "BentoGridDemo",
-  "title": "Bento Grid",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react"
-  ],
-  "files": [
-   "ui/bento-grid.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "ascii-art__v11",
+  "base": "ascii-art",
+  "file": "ascii-art__v11.tsx",
+  "exportName": "AsciiArtCirclesDemo",
+  "label": "变体 11"
  },
  {
-  "key": "canvas-reveal-effect",
-  "file": "canvas-reveal-effectDemo.tsx",
-  "exportName": "CanvasRevealEffectDemo",
-  "title": "Canvas Reveal Effect",
-  "desc": "",
-  "deps": [
-   "three",
-   "@react-three/fiber"
-  ],
-  "files": [
-   "ui/canvas-reveal-effect.tsx"
-  ],
-  "cat": "misc"
+  "key": "ascii-art__v12",
+  "base": "ascii-art",
+  "file": "ascii-art__v12.tsx",
+  "exportName": "AsciiArtStarsDemo",
+  "label": "变体 12"
  },
  {
-  "key": "canvas-text",
-  "file": "canvas-textDemo.tsx",
-  "exportName": "CanvasTextDemo",
-  "title": "Canvas Text",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/canvas-text.tsx"
-  ],
-  "cat": "text"
+  "key": "ascii-art__v13",
+  "base": "ascii-art",
+  "file": "ascii-art__v13.tsx",
+  "exportName": "AsciiArtCssVarsDemo",
+  "label": "变体 13"
  },
  {
-  "key": "card-hover-effect",
-  "file": "card-hover-effectDemo.tsx",
-  "exportName": "CardHoverEffectDemo",
-  "title": "Card Hover Effect",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/card-hover-effect.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "card-spotlight",
-  "file": "card-spotlightDemo.tsx",
-  "exportName": "CardSpotlightDemo",
-  "title": "Card Spotlight",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/card-spotlight.tsx",
-   "ui/canvas-reveal-effect.tsx"
-  ],
-  "cat": "backgrounds"
- },
- {
-  "key": "card-stack",
-  "file": "card-stackDemo.tsx",
-  "exportName": "CardStackDemo",
-  "title": "Card Stack",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/card-stack.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "carousel",
-  "file": "carouselDemo.tsx",
-  "exportName": "CarouselDemo",
-  "title": "Carousel",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react"
-  ],
-  "files": [
-   "ui/carousel.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "chromatic-image",
-  "file": "chromatic-imageDemo.tsx",
-  "exportName": "ChromaticImageDemo",
-  "title": "Chromatic Image",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/chromatic-image.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "cloud-shader",
-  "file": "cloud-shaderDemo.tsx",
-  "exportName": "CloudShaderDemo",
-  "title": "Cloud Shader",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/cloud-shader.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "code-block",
-  "file": "code-blockDemo.tsx",
-  "exportName": "CodeBlockDemo",
-  "title": "Code Block",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "react-syntax-highlighter"
-  ],
-  "files": [
-   "ui/code-block.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "colourful-text",
-  "file": "colourful-textDemo.tsx",
-  "exportName": "ColourfulTextDemo",
-  "title": "Colourful Text",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/colourful-text.tsx"
-  ],
-  "cat": "text"
- },
- {
-  "key": "comet-card",
-  "file": "comet-cardDemo.tsx",
-  "exportName": "CometCardDemo",
-  "title": "Comet Card",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/comet-card.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "compare",
-  "file": "compareDemo.tsx",
-  "exportName": "CompareDemo",
-  "title": "Compare",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion"
-  ],
-  "files": [
-   "ui/compare.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "container-scroll-animation",
-  "file": "container-scroll-animationDemo.tsx",
-  "exportName": "HeroScrollDemo",
-  "title": "Container Scroll Animation",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/container-scroll-animation.tsx"
-  ],
-  "cat": "sections"
- },
- {
-  "key": "container-text-flip",
-  "file": "container-text-flipDemo.tsx",
-  "exportName": "ContainerTextFlipDemo",
-  "title": "Container Text Flip",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/container-text-flip.tsx"
-  ],
-  "cat": "text"
- },
- {
-  "key": "direction-aware-hover",
-  "file": "direction-aware-hoverDemo.tsx",
-  "exportName": "DirectionAwareHoverDemo",
-  "title": "Direction Aware Hover",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/direction-aware-hover.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "dither-shader",
-  "file": "dither-shaderDemo.tsx",
-  "exportName": "DitherShaderDemo",
-  "title": "Dither Shader",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/dither-shader.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "dotted-glow-background",
-  "file": "dotted-glow-backgroundDemo.tsx",
-  "exportName": "DottedGlowBackgroundDemo",
-  "title": "Dotted Glow Background",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/dotted-glow-background.tsx"
-  ],
-  "cat": "backgrounds"
- },
- {
-  "key": "draggable-card",
-  "file": "draggable-cardDemo.tsx",
-  "exportName": "DraggableCardDemo",
-  "title": "Draggable Card",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/draggable-card.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "encrypted-text",
-  "file": "encrypted-textDemo.tsx",
-  "exportName": "EncryptedTextDemoSecond",
-  "title": "Encrypted Text",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/encrypted-text.tsx"
-  ],
-  "cat": "text"
- },
- {
-  "key": "evervault-card",
-  "file": "evervault-cardDemo.tsx",
-  "exportName": "EvervaultCardDemo",
-  "title": "Evervault Card",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/evervault-card.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "file-upload",
-  "file": "file-uploadDemo.tsx",
-  "exportName": "FileUploadDemo",
-  "title": "File Upload",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "react-dropzone",
-   "motion"
-  ],
-  "files": [
-   "ui/file-upload.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "flip-words",
-  "file": "flip-wordsDemo.tsx",
-  "exportName": "FlipWordsDemo",
-  "title": "Flip Words",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/flip-words.tsx"
-  ],
-  "cat": "text"
- },
- {
-  "key": "floating-dock",
-  "file": "floating-dockDemo.tsx",
-  "exportName": "FloatingDockDemo",
-  "title": "Floating Dock",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion"
-  ],
-  "files": [
-   "ui/floating-dock.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "floating-navbar",
-  "file": "floating-navbarDemo.tsx",
-  "exportName": "FloatingNavDemo",
-  "title": "Floating Navbar",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/floating-navbar.tsx"
-  ],
-  "cat": "buttons"
- },
- {
-  "key": "focus-cards",
-  "file": "focus-cardsDemo.tsx",
-  "exportName": "FocusCardsDemo",
-  "title": "Focus Cards",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/focus-cards.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "following-pointer",
-  "file": "following-pointerDemo.tsx",
-  "exportName": "FollowingPointerDemo",
-  "title": "Following Pointer",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/following-pointer.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "glare-card",
-  "file": "glare-cardDemo.tsx",
-  "exportName": "GlareCardDemo",
-  "title": "Glare Card",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/glare-card.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "glowing-effect",
-  "file": "glowing-effectDemo.tsx",
-  "exportName": "GlowingEffectDemo",
-  "title": "Glowing Effect",
-  "desc": "",
-  "deps": [
-   "lucide-react"
-  ],
-  "files": [
-   "ui/glowing-effect.tsx"
-  ],
-  "cat": "backgrounds"
- },
- {
-  "key": "gooey-input",
-  "file": "gooey-inputDemo.tsx",
-  "exportName": "GooeyInputDemo",
-  "title": "Gooey Input",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/gooey-input.tsx"
-  ],
-  "cat": "forms"
- },
- {
-  "key": "google-gemini-effect",
-  "file": "google-gemini-effectDemo.tsx",
-  "exportName": "GoogleGeminiEffectDemo",
-  "title": "Google Gemini Effect",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/google-gemini-effect.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "hero-highlight",
-  "file": "hero-highlightDemo.tsx",
-  "exportName": "HeroHighlightDemo",
-  "title": "Hero Highlight",
-  "desc": "",
-  "deps": [
-   "mini-svg-data-uri",
-   "motion"
-  ],
-  "files": [
-   "ui/hero-highlight.tsx"
-  ],
-  "cat": "backgrounds"
- },
- {
-  "key": "hero-parallax",
-  "file": "hero-parallaxDemo.tsx",
-  "exportName": "HeroParallaxDemo",
-  "title": "Hero Parallax",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/hero-parallax.tsx"
-  ],
-  "cat": "sections"
- },
- {
-  "key": "hover-border-gradient",
-  "file": "hover-border-gradientDemo.tsx",
-  "exportName": "HoverBorderGradientDemo",
-  "title": "Hover Border Gradient",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/hover-border-gradient.tsx"
-  ],
-  "cat": "backgrounds"
- },
- {
-  "key": "image-generation-loader",
-  "file": "image-generation-loaderDemo.tsx",
-  "exportName": "ImageGenerationLoaderDemo",
-  "title": "Image Generation Loader",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/image-generation-loader.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "images-badge",
-  "file": "images-badgeDemo.tsx",
-  "exportName": "ImagesBadgeDemo",
-  "title": "Images Badge",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/images-badge.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "images-slider",
-  "file": "images-sliderDemo.tsx",
-  "exportName": "ImagesSliderDemo",
-  "title": "Images Slider",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/images-slider.tsx"
-  ],
-  "cat": "forms"
- },
- {
-  "key": "infinite-moving-cards",
-  "file": "infinite-moving-cardsDemo.tsx",
-  "exportName": "InfiniteMovingCardsDemo",
-  "title": "Infinite Moving Cards",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/infinite-moving-cards.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "keyboard",
-  "file": "keyboardDemo.tsx",
-  "exportName": "KeyboardDemo",
-  "title": "Keyboard",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion/react"
-  ],
-  "files": [
-   "ui/keyboard.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "layout-grid",
-  "file": "layout-gridDemo.tsx",
-  "exportName": "LayoutGridDemo",
-  "title": "Layout Grid",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/layout-grid.tsx"
-  ],
-  "cat": "backgrounds"
- },
- {
-  "key": "layout-text-flip",
-  "file": "layout-text-flipDemo.tsx",
-  "exportName": "LayoutTextFlipDemo",
-  "title": "Layout Text Flip",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/layout-text-flip.tsx"
-  ],
-  "cat": "text"
- },
- {
-  "key": "lens",
-  "file": "lensDemo.tsx",
-  "exportName": "LensDemo",
-  "title": "Lens",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/lens.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "link-preview",
-  "file": "link-previewDemo.tsx",
-  "exportName": "LinkPreviewDemo",
-  "title": "Link Preview",
-  "desc": "",
-  "deps": [
-   "@radix-ui/react-hover-card",
-   "qss",
-   "motion"
-  ],
-  "files": [
-   "ui/link-preview.tsx"
-  ],
-  "cat": "buttons"
- },
- {
-  "key": "liquid-glass",
-  "file": "liquid-glassDemo.tsx",
-  "exportName": "LiquidGlassDemo",
-  "title": "Liquid Glass",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/liquid-glass.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "loader",
-  "file": "loaderDemo.tsx",
+  "key": "loader__v1",
+  "base": "loader",
+  "file": "loader__v1.tsx",
   "exportName": "LoaderOneDemo",
-  "title": "Loader",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/loader.tsx"
-  ],
-  "cat": "misc"
+  "label": "默认"
  },
  {
-  "key": "macbook-scroll",
-  "file": "macbook-scrollDemo.tsx",
-  "exportName": "MacbookScrollDemo",
-  "title": "Macbook Scroll",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion"
-  ],
-  "files": [
-   "ui/macbook-scroll.tsx"
-  ],
-  "cat": "sections"
+  "key": "loader__v2",
+  "base": "loader",
+  "file": "loader__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  },
  {
-  "key": "magnetic-button",
-  "file": "magnetic-buttonDemo.tsx",
-  "exportName": "MagneticButtonDemo",
-  "title": "Magnetic Button",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/magnetic-button.tsx"
-  ],
-  "cat": "buttons"
+  "key": "loader__v3",
+  "base": "loader",
+  "file": "loader__v3.tsx",
+  "exportName": "LoaderOne",
+  "label": "变体 3"
  },
  {
-  "key": "meteors",
-  "file": "meteorsDemo.tsx",
-  "exportName": "MeteorsDemo",
-  "title": "Meteors",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/meteors.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "loader__v4",
+  "base": "loader",
+  "file": "loader__v4.tsx",
+  "exportName": "LoaderFiveDemo",
+  "label": "变体 4"
  },
  {
-  "key": "moving-border",
-  "file": "moving-borderDemo.tsx",
-  "exportName": "MovingBorderDemo",
-  "title": "Moving Border",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/moving-border.tsx"
-  ],
-  "cat": "misc"
+  "key": "loader__v5",
+  "base": "loader",
+  "file": "loader__v5.tsx",
+  "exportName": "LoaderTwoDemo",
+  "label": "变体 5"
  },
  {
-  "key": "multi-step-loader",
-  "file": "multi-step-loaderDemo.tsx",
-  "exportName": "MultiStepLoaderDemo",
-  "title": "Multi Step Loader",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion"
-  ],
-  "files": [
-   "ui/multi-step-loader.tsx"
-  ],
-  "cat": "misc"
+  "key": "loader__v6",
+  "base": "loader",
+  "file": "loader__v6.tsx",
+  "exportName": "LoaderThreeDemo",
+  "label": "变体 6"
  },
  {
-  "key": "navbar-menu",
-  "file": "navbar-menuDemo.tsx",
-  "exportName": "NavbarDemo",
-  "title": "Navbar Menu",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/navbar-menu.tsx"
-  ],
-  "cat": "buttons"
+  "key": "loader__v7",
+  "base": "loader",
+  "file": "loader__v7.tsx",
+  "exportName": "LoaderFourDemo",
+  "label": "变体 7"
  },
  {
-  "key": "noise-background",
-  "file": "noise-backgroundDemo.tsx",
-  "exportName": "NoiseBackgroundDemo",
-  "title": "Noise Background",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/noise-background.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "apple-cards-carousel__v1",
+  "base": "apple-cards-carousel",
+  "file": "apple-cards-carousel__v1.tsx",
+  "exportName": "AppleCardsCarouselDemo",
+  "label": "默认"
  },
  {
-  "key": "notch",
-  "file": "notchDemo.tsx",
-  "exportName": "NotchDemo",
-  "title": "Notch",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/notch.tsx"
-  ],
-  "cat": "misc"
+  "key": "apple-cards-carousel__v2",
+  "base": "apple-cards-carousel",
+  "file": "apple-cards-carousel__v2.tsx",
+  "exportName": "useOutsideClick",
+  "label": "变体 2"
  },
  {
-  "key": "parallax-hero-images",
-  "file": "parallax-hero-imagesDemo.tsx",
-  "exportName": "ParallaxHeroImagesDemo",
-  "title": "Parallax Hero Images",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/parallax-hero-images.tsx"
-  ],
-  "cat": "sections"
+  "key": "apple-cards-carousel__v3",
+  "base": "apple-cards-carousel",
+  "file": "apple-cards-carousel__v3.tsx",
+  "exportName": "cn",
+  "label": "变体 3"
  },
  {
-  "key": "parallax-scroll",
-  "file": "parallax-scrollDemo.tsx",
+  "key": "apple-cards-carousel__v4",
+  "base": "apple-cards-carousel",
+  "file": "apple-cards-carousel__v4.tsx",
+  "exportName": "useOutsideClick",
+  "label": "变体 4"
+ },
+ {
+  "key": "apple-cards-carousel__v5",
+  "base": "apple-cards-carousel",
+  "file": "apple-cards-carousel__v5.tsx",
+  "exportName": "CarouselContext",
+  "label": "变体 5"
+ },
+ {
+  "key": "apple-cards-carousel__v6",
+  "base": "apple-cards-carousel",
+  "file": "apple-cards-carousel__v6.tsx",
+  "exportName": "AppleCardsCarouselDemo",
+  "label": "变体 6"
+ },
+ {
+  "key": "chromatic-image__v1",
+  "base": "chromatic-image",
+  "file": "chromatic-image__v1.tsx",
+  "exportName": "ChromaticImageDemo",
+  "label": "默认"
+ },
+ {
+  "key": "chromatic-image__v2",
+  "base": "chromatic-image",
+  "file": "chromatic-image__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "chromatic-image__v3",
+  "base": "chromatic-image",
+  "file": "chromatic-image__v3.tsx",
+  "exportName": "ChromaticImage",
+  "label": "变体 3"
+ },
+ {
+  "key": "chromatic-image__v4",
+  "base": "chromatic-image",
+  "file": "chromatic-image__v4.tsx",
+  "exportName": "ChromaticImageCarouselDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "chromatic-image__v5",
+  "base": "chromatic-image",
+  "file": "chromatic-image__v5.tsx",
+  "exportName": "ChromaticImageBentoFeaturesDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "chromatic-image__v6",
+  "base": "chromatic-image",
+  "file": "chromatic-image__v6.tsx",
+  "exportName": "ChromaticImageProductHeroDemo",
+  "label": "变体 6"
+ },
+ {
+  "key": "compare__v1",
+  "base": "compare",
+  "file": "compare__v1.tsx",
+  "exportName": "CompareDemo",
+  "label": "默认"
+ },
+ {
+  "key": "compare__v2",
+  "base": "compare",
+  "file": "compare__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "compare__v3",
+  "base": "compare",
+  "file": "compare__v3.tsx",
+  "exportName": "Compare",
+  "label": "变体 3"
+ },
+ {
+  "key": "compare__v4",
+  "base": "compare",
+  "file": "compare__v4.tsx",
+  "exportName": "SparklesCore",
+  "label": "变体 4"
+ },
+ {
+  "key": "compare__v5",
+  "base": "compare",
+  "file": "compare__v5.tsx",
+  "exportName": "CompareDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "compare__v6",
+  "base": "compare",
+  "file": "compare__v6.tsx",
+  "exportName": "CompareDemo",
+  "label": "变体 6"
+ },
+ {
+  "key": "cloud-shader__v1",
+  "base": "cloud-shader",
+  "file": "cloud-shader__v1.tsx",
+  "exportName": "CloudShaderDemo",
+  "label": "默认"
+ },
+ {
+  "key": "cloud-shader__v2",
+  "base": "cloud-shader",
+  "file": "cloud-shader__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "cloud-shader__v3",
+  "base": "cloud-shader",
+  "file": "cloud-shader__v3.tsx",
+  "exportName": "CloudShader",
+  "label": "变体 3"
+ },
+ {
+  "key": "cloud-shader__v4",
+  "base": "cloud-shader",
+  "file": "cloud-shader__v4.tsx",
+  "exportName": "CloudShaderHeroDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "cloud-shader__v5",
+  "base": "cloud-shader",
+  "file": "cloud-shader__v5.tsx",
+  "exportName": "CloudShaderFlightHeroDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "cloud-shader__v6",
+  "base": "cloud-shader",
+  "file": "cloud-shader__v6.tsx",
+  "exportName": "CloudShaderPlaneWindowDemo",
+  "label": "变体 6"
+ },
+ {
+  "key": "images-badge__v1",
+  "base": "images-badge",
+  "file": "images-badge__v1.tsx",
+  "exportName": "ImagesBadgeDemo",
+  "label": "默认"
+ },
+ {
+  "key": "images-badge__v2",
+  "base": "images-badge",
+  "file": "images-badge__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "images-badge__v3",
+  "base": "images-badge",
+  "file": "images-badge__v3.tsx",
+  "exportName": "ImagesBadge",
+  "label": "变体 3"
+ },
+ {
+  "key": "images-badge__v4",
+  "base": "images-badge",
+  "file": "images-badge__v4.tsx",
+  "exportName": "ImagesBadgeDemoTwo",
+  "label": "变体 4"
+ },
+ {
+  "key": "images-badge__v5",
+  "base": "images-badge",
+  "file": "images-badge__v5.tsx",
+  "exportName": "ImagesBadgeDemoThree",
+  "label": "变体 5"
+ },
+ {
+  "key": "images-badge__v6",
+  "base": "images-badge",
+  "file": "images-badge__v6.tsx",
+  "exportName": "ImagesBadgeDemoFour",
+  "label": "变体 6"
+ },
+ {
+  "key": "canvas-reveal-effect__v1",
+  "base": "canvas-reveal-effect",
+  "file": "canvas-reveal-effect__v1.tsx",
+  "exportName": "CanvasRevealEffectDemo",
+  "label": "默认"
+ },
+ {
+  "key": "canvas-reveal-effect__v2",
+  "base": "canvas-reveal-effect",
+  "file": "canvas-reveal-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "canvas-reveal-effect__v3",
+  "base": "canvas-reveal-effect",
+  "file": "canvas-reveal-effect__v3.tsx",
+  "exportName": "CanvasRevealEffect",
+  "label": "变体 3"
+ },
+ {
+  "key": "canvas-reveal-effect__v4",
+  "base": "canvas-reveal-effect",
+  "file": "canvas-reveal-effect__v4.tsx",
+  "exportName": "CanvasRevealEffectDemo3",
+  "label": "变体 4"
+ },
+ {
+  "key": "canvas-reveal-effect__v5",
+  "base": "canvas-reveal-effect",
+  "file": "canvas-reveal-effect__v5.tsx",
+  "exportName": "CanvasRevealEffectDemo2",
+  "label": "变体 5"
+ },
+ {
+  "key": "bento-grid__v1",
+  "base": "bento-grid",
+  "file": "bento-grid__v1.tsx",
+  "exportName": "BentoGridDemo",
+  "label": "默认"
+ },
+ {
+  "key": "bento-grid__v2",
+  "base": "bento-grid",
+  "file": "bento-grid__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "bento-grid__v3",
+  "base": "bento-grid",
+  "file": "bento-grid__v3.tsx",
+  "exportName": "BentoGrid",
+  "label": "变体 3"
+ },
+ {
+  "key": "bento-grid__v4",
+  "base": "bento-grid",
+  "file": "bento-grid__v4.tsx",
+  "exportName": "BentoGridThirdDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "bento-grid__v5",
+  "base": "bento-grid",
+  "file": "bento-grid__v5.tsx",
+  "exportName": "BentoGridSecondDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "dither-shader__v1",
+  "base": "dither-shader",
+  "file": "dither-shader__v1.tsx",
+  "exportName": "DitherShaderDemo",
+  "label": "默认"
+ },
+ {
+  "key": "dither-shader__v2",
+  "base": "dither-shader",
+  "file": "dither-shader__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "dither-shader__v3",
+  "base": "dither-shader",
+  "file": "dither-shader__v3.tsx",
+  "exportName": "DitherShaderDemoSimple",
+  "label": "变体 3"
+ },
+ {
+  "key": "dither-shader__v4",
+  "base": "dither-shader",
+  "file": "dither-shader__v4.tsx",
+  "exportName": "DitherShaderDemoDuotone",
+  "label": "变体 4"
+ },
+ {
+  "key": "dither-shader__v5",
+  "base": "dither-shader",
+  "file": "dither-shader__v5.tsx",
+  "exportName": "DitherShaderInteractive",
+  "label": "变体 5"
+ },
+ {
+  "key": "draggable-card__v1",
+  "base": "draggable-card",
+  "file": "draggable-card__v1.tsx",
+  "exportName": "DraggableCardDemo",
+  "label": "默认"
+ },
+ {
+  "key": "draggable-card__v2",
+  "base": "draggable-card",
+  "file": "draggable-card__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "draggable-card__v3",
+  "base": "draggable-card",
+  "file": "draggable-card__v3.tsx",
+  "exportName": "DraggableCardBody",
+  "label": "变体 3"
+ },
+ {
+  "key": "draggable-card__v4",
+  "base": "draggable-card",
+  "file": "draggable-card__v4.tsx",
+  "exportName": "DraggableCardDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "draggable-card__v5",
+  "base": "draggable-card",
+  "file": "draggable-card__v5.tsx",
+  "exportName": "DraggableCardDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "image-generation-loader__v1",
+  "base": "image-generation-loader",
+  "file": "image-generation-loader__v1.tsx",
+  "exportName": "ImageGenerationLoaderDemo",
+  "label": "默认"
+ },
+ {
+  "key": "image-generation-loader__v2",
+  "base": "image-generation-loader",
+  "file": "image-generation-loader__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "image-generation-loader__v3",
+  "base": "image-generation-loader",
+  "file": "image-generation-loader__v3.tsx",
+  "exportName": "ImageGenerationLoader",
+  "label": "变体 3"
+ },
+ {
+  "key": "image-generation-loader__v4",
+  "base": "image-generation-loader",
+  "file": "image-generation-loader__v4.tsx",
+  "exportName": "ImageGenerationLoaderShimmerDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "image-generation-loader__v5",
+  "base": "image-generation-loader",
+  "file": "image-generation-loader__v5.tsx",
+  "exportName": "ImageGenerationLoaderWaveDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "keyboard__v1",
+  "base": "keyboard",
+  "file": "keyboard__v1.tsx",
+  "exportName": "KeyboardDemo",
+  "label": "默认"
+ },
+ {
+  "key": "keyboard__v2",
+  "base": "keyboard",
+  "file": "keyboard__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "keyboard__v3",
+  "base": "keyboard",
+  "file": "keyboard__v3.tsx",
+  "exportName": "Keyboard",
+  "label": "变体 3"
+ },
+ {
+  "key": "keyboard__v4",
+  "base": "keyboard",
+  "file": "keyboard__v4.tsx",
+  "exportName": "KeyboardNoSoundDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "keyboard__v5",
+  "base": "keyboard",
+  "file": "keyboard__v5.tsx",
+  "exportName": "KeyboardWithPreviewDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "lens__v1",
+  "base": "lens",
+  "file": "lens__v1.tsx",
+  "exportName": "LensDemo",
+  "label": "默认"
+ },
+ {
+  "key": "lens__v2",
+  "base": "lens",
+  "file": "lens__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "lens__v3",
+  "base": "lens",
+  "file": "lens__v3.tsx",
+  "exportName": "Lens",
+  "label": "变体 3"
+ },
+ {
+  "key": "lens__v4",
+  "base": "lens",
+  "file": "lens__v4.tsx",
+  "exportName": "LensDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "lens__v5",
+  "base": "lens",
+  "file": "lens__v5.tsx",
+  "exportName": "LensDemoThird",
+  "label": "变体 5"
+ },
+ {
+  "key": "liquid-glass__v1",
+  "base": "liquid-glass",
+  "file": "liquid-glass__v1.tsx",
+  "exportName": "LiquidGlassDemo",
+  "label": "默认"
+ },
+ {
+  "key": "liquid-glass__v2",
+  "base": "liquid-glass",
+  "file": "liquid-glass__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "liquid-glass__v3",
+  "base": "liquid-glass",
+  "file": "liquid-glass__v3.tsx",
+  "exportName": "LiquidGlass",
+  "label": "变体 3"
+ },
+ {
+  "key": "liquid-glass__v4",
+  "base": "liquid-glass",
+  "file": "liquid-glass__v4.tsx",
+  "exportName": "LiquidGlassAppChromeDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "liquid-glass__v5",
+  "base": "liquid-glass",
+  "file": "liquid-glass__v5.tsx",
+  "exportName": "LiquidGlassHeroDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "parallax-scroll__v1",
+  "base": "parallax-scroll",
+  "file": "parallax-scroll__v1.tsx",
   "exportName": "ParallaxScrollDemo",
-  "title": "Parallax Scroll",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/parallax-scroll.tsx"
-  ],
-  "cat": "sections"
+  "label": "默认"
  },
  {
-  "key": "pixelated-canvas",
-  "file": "pixelated-canvasDemo.tsx",
-  "exportName": "PixelatedCanvasDemo",
-  "title": "Pixelated Canvas",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/pixelated-canvas.tsx"
-  ],
-  "cat": "misc"
+  "key": "parallax-scroll__v2",
+  "base": "parallax-scroll",
+  "file": "parallax-scroll__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  },
  {
-  "key": "placeholders-and-vanish-input",
-  "file": "placeholders-and-vanish-inputDemo.tsx",
-  "exportName": "PlaceholdersAndVanishInputDemo",
-  "title": "Placeholders And Vanish Input",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/placeholders-and-vanish-input.tsx"
-  ],
-  "cat": "forms"
+  "key": "parallax-scroll__v3",
+  "base": "parallax-scroll",
+  "file": "parallax-scroll__v3.tsx",
+  "exportName": "ParallaxScroll",
+  "label": "变体 3"
  },
  {
-  "key": "pointer-highlight",
-  "file": "pointer-highlightDemo.tsx",
+  "key": "parallax-scroll__v4",
+  "base": "parallax-scroll",
+  "file": "parallax-scroll__v4.tsx",
+  "exportName": "ParallaxScrollSecondDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "parallax-scroll__v5",
+  "base": "parallax-scroll",
+  "file": "parallax-scroll__v5.tsx",
+  "exportName": "ParallaxScrollSecond",
+  "label": "变体 5"
+ },
+ {
+  "key": "pointer-highlight__v1",
+  "base": "pointer-highlight",
+  "file": "pointer-highlight__v1.tsx",
   "exportName": "PointerHighlightDemo",
-  "title": "Pointer Highlight",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/pointer-highlight.tsx"
-  ],
-  "cat": "backgrounds"
+  "label": "默认"
  },
  {
-  "key": "resizable-navbar",
-  "file": "resizable-navbarDemo.tsx",
-  "exportName": "NavbarDemo",
-  "title": "Resizable Navbar",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/resizable-navbar.tsx"
-  ],
-  "cat": "buttons"
+  "key": "pointer-highlight__v2",
+  "base": "pointer-highlight",
+  "file": "pointer-highlight__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  },
  {
-  "key": "scales",
-  "file": "scalesDemo.tsx",
+  "key": "pointer-highlight__v3",
+  "base": "pointer-highlight",
+  "file": "pointer-highlight__v3.tsx",
+  "exportName": "PointerHighlight",
+  "label": "变体 3"
+ },
+ {
+  "key": "pointer-highlight__v4",
+  "base": "pointer-highlight",
+  "file": "pointer-highlight__v4.tsx",
+  "exportName": "PointerHighlightDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "pointer-highlight__v5",
+  "base": "pointer-highlight",
+  "file": "pointer-highlight__v5.tsx",
+  "exportName": "PointerHighlightDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "scales__v1",
+  "base": "scales",
+  "file": "scales__v1.tsx",
   "exportName": "ScalesWithImageDemo",
-  "title": "Scales",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/scales.tsx"
-  ],
-  "cat": "misc"
+  "label": "默认"
  },
  {
-  "key": "sidebar",
-  "file": "sidebarDemo.tsx",
+  "key": "scales__v2",
+  "base": "scales",
+  "file": "scales__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "scales__v3",
+  "base": "scales",
+  "file": "scales__v3.tsx",
+  "exportName": "ScalesHorizontalDemo",
+  "label": "变体 3"
+ },
+ {
+  "key": "scales__v4",
+  "base": "scales",
+  "file": "scales__v4.tsx",
+  "exportName": "ScalesVerticalDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "scales__v5",
+  "base": "scales",
+  "file": "scales__v5.tsx",
+  "exportName": "ScalesContainerDemo",
+  "label": "变体 5"
+ },
+ {
+  "key": "3d-marquee__v1",
+  "base": "3d-marquee",
+  "file": "3d-marquee__v1.tsx",
+  "exportName": "ThreeDMarqueeDemo",
+  "label": "默认"
+ },
+ {
+  "key": "3d-marquee__v2",
+  "base": "3d-marquee",
+  "file": "3d-marquee__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "3d-marquee__v3",
+  "base": "3d-marquee",
+  "file": "3d-marquee__v3.tsx",
+  "exportName": "ThreeDMarquee",
+  "label": "变体 3"
+ },
+ {
+  "key": "3d-marquee__v4",
+  "base": "3d-marquee",
+  "file": "3d-marquee__v4.tsx",
+  "exportName": "ThreeDMarqueeDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "3d-globe__v1",
+  "base": "3d-globe",
+  "file": "3d-globe__v1.tsx",
+  "exportName": "Globe3DDemo",
+  "label": "默认"
+ },
+ {
+  "key": "3d-globe__v2",
+  "base": "3d-globe",
+  "file": "3d-globe__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "3d-globe__v3",
+  "base": "3d-globe",
+  "file": "3d-globe__v3.tsx",
+  "exportName": "Globe3DDemoThird",
+  "label": "变体 3"
+ },
+ {
+  "key": "3d-globe__v4",
+  "base": "3d-globe",
+  "file": "3d-globe__v4.tsx",
+  "exportName": "Globe3DDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "canvas-text__v1",
+  "base": "canvas-text",
+  "file": "canvas-text__v1.tsx",
+  "exportName": "CanvasTextDemo",
+  "label": "默认"
+ },
+ {
+  "key": "canvas-text__v2",
+  "base": "canvas-text",
+  "file": "canvas-text__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "canvas-text__v3",
+  "base": "canvas-text",
+  "file": "canvas-text__v3.tsx",
+  "exportName": "CanvasText",
+  "label": "变体 3"
+ },
+ {
+  "key": "canvas-text__v4",
+  "base": "canvas-text",
+  "file": "canvas-text__v4.tsx",
+  "exportName": "CanvasTextDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "background-cubes-grid__v1",
+  "base": "background-cubes-grid",
+  "file": "background-cubes-grid__v1.tsx",
+  "exportName": "BackgroundCubesGridDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-cubes-grid__v2",
+  "base": "background-cubes-grid",
+  "file": "background-cubes-grid__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-cubes-grid__v3",
+  "base": "background-cubes-grid",
+  "file": "background-cubes-grid__v3.tsx",
+  "exportName": "BackgroundCubesGrid",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-cubes-grid__v4",
+  "base": "background-cubes-grid",
+  "file": "background-cubes-grid__v4.tsx",
+  "exportName": "BackgroundCubesGridPerspectiveDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "card-spotlight__v1",
+  "base": "card-spotlight",
+  "file": "card-spotlight__v1.tsx",
+  "exportName": "CardSpotlightDemo",
+  "label": "默认"
+ },
+ {
+  "key": "card-spotlight__v2",
+  "base": "card-spotlight",
+  "file": "card-spotlight__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "card-spotlight__v3",
+  "base": "card-spotlight",
+  "file": "card-spotlight__v3.tsx",
+  "exportName": "CardSpotlight",
+  "label": "变体 3"
+ },
+ {
+  "key": "card-spotlight__v4",
+  "base": "card-spotlight",
+  "file": "card-spotlight__v4.tsx",
+  "exportName": "CanvasRevealEffect",
+  "label": "变体 4"
+ },
+ {
+  "key": "code-block__v1",
+  "base": "code-block",
+  "file": "code-block__v1.tsx",
+  "exportName": "CodeBlockDemo",
+  "label": "默认"
+ },
+ {
+  "key": "code-block__v2",
+  "base": "code-block",
+  "file": "code-block__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "code-block__v3",
+  "base": "code-block",
+  "file": "code-block__v3.tsx",
+  "exportName": "CodeBlock",
+  "label": "变体 3"
+ },
+ {
+  "key": "code-block__v4",
+  "base": "code-block",
+  "file": "code-block__v4.tsx",
+  "exportName": "CodeBlockDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "container-text-flip__v1",
+  "base": "container-text-flip",
+  "file": "container-text-flip__v1.tsx",
+  "exportName": "ContainerTextFlipDemo",
+  "label": "默认"
+ },
+ {
+  "key": "container-text-flip__v2",
+  "base": "container-text-flip",
+  "file": "container-text-flip__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "container-text-flip__v3",
+  "base": "container-text-flip",
+  "file": "container-text-flip__v3.tsx",
+  "exportName": "ContainerTextFlip",
+  "label": "变体 3"
+ },
+ {
+  "key": "container-text-flip__v4",
+  "base": "container-text-flip",
+  "file": "container-text-flip__v4.tsx",
+  "exportName": "ContainerTextFlipDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "dotted-glow-background__v1",
+  "base": "dotted-glow-background",
+  "file": "dotted-glow-background__v1.tsx",
+  "exportName": "DottedGlowBackgroundDemo",
+  "label": "默认"
+ },
+ {
+  "key": "dotted-glow-background__v2",
+  "base": "dotted-glow-background",
+  "file": "dotted-glow-background__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "dotted-glow-background__v3",
+  "base": "dotted-glow-background",
+  "file": "dotted-glow-background__v3.tsx",
+  "exportName": "DottedGlowBackground",
+  "label": "变体 3"
+ },
+ {
+  "key": "dotted-glow-background__v4",
+  "base": "dotted-glow-background",
+  "file": "dotted-glow-background__v4.tsx",
+  "exportName": "DottedGlowBackgroundDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "encrypted-text__v1",
+  "base": "encrypted-text",
+  "file": "encrypted-text__v1.tsx",
+  "exportName": "EncryptedTextDemoSecond",
+  "label": "默认"
+ },
+ {
+  "key": "encrypted-text__v2",
+  "base": "encrypted-text",
+  "file": "encrypted-text__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "encrypted-text__v3",
+  "base": "encrypted-text",
+  "file": "encrypted-text__v3.tsx",
+  "exportName": "EncryptedText",
+  "label": "变体 3"
+ },
+ {
+  "key": "encrypted-text__v4",
+  "base": "encrypted-text",
+  "file": "encrypted-text__v4.tsx",
+  "exportName": "EncryptedTextDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "glare-card__v1",
+  "base": "glare-card",
+  "file": "glare-card__v1.tsx",
+  "exportName": "GlareCardDemo",
+  "label": "默认"
+ },
+ {
+  "key": "glare-card__v2",
+  "base": "glare-card",
+  "file": "glare-card__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "glare-card__v3",
+  "base": "glare-card",
+  "file": "glare-card__v3.tsx",
+  "exportName": "GlareCard",
+  "label": "变体 3"
+ },
+ {
+  "key": "glare-card__v4",
+  "base": "glare-card",
+  "file": "glare-card__v4.tsx",
+  "exportName": "GlareCardDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "link-preview__v1",
+  "base": "link-preview",
+  "file": "link-preview__v1.tsx",
+  "exportName": "LinkPreviewDemo",
+  "label": "默认"
+ },
+ {
+  "key": "link-preview__v2",
+  "base": "link-preview",
+  "file": "link-preview__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "link-preview__v3",
+  "base": "link-preview",
+  "file": "link-preview__v3.tsx",
+  "exportName": "LinkPreview",
+  "label": "变体 3"
+ },
+ {
+  "key": "link-preview__v4",
+  "base": "link-preview",
+  "file": "link-preview__v4.tsx",
+  "exportName": "LinkPreviewDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "noise-background__v1",
+  "base": "noise-background",
+  "file": "noise-background__v1.tsx",
+  "exportName": "NoiseBackgroundDemo",
+  "label": "默认"
+ },
+ {
+  "key": "noise-background__v2",
+  "base": "noise-background",
+  "file": "noise-background__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "noise-background__v3",
+  "base": "noise-background",
+  "file": "noise-background__v3.tsx",
+  "exportName": "NoiseBackground",
+  "label": "变体 3"
+ },
+ {
+  "key": "noise-background__v4",
+  "base": "noise-background",
+  "file": "noise-background__v4.tsx",
+  "exportName": "NoiseBackgroundDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "parallax-hero-images__v1",
+  "base": "parallax-hero-images",
+  "file": "parallax-hero-images__v1.tsx",
+  "exportName": "ParallaxHeroImagesDemo",
+  "label": "默认"
+ },
+ {
+  "key": "parallax-hero-images__v2",
+  "base": "parallax-hero-images",
+  "file": "parallax-hero-images__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "parallax-hero-images__v3",
+  "base": "parallax-hero-images",
+  "file": "parallax-hero-images__v3.tsx",
+  "exportName": "ParallaxHeroImages",
+  "label": "变体 3"
+ },
+ {
+  "key": "parallax-hero-images__v4",
+  "base": "parallax-hero-images",
+  "file": "parallax-hero-images__v4.tsx",
+  "exportName": "ParallaxHeroImagesEdgeFocusDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "pixelated-canvas__v1",
+  "base": "pixelated-canvas",
+  "file": "pixelated-canvas__v1.tsx",
+  "exportName": "PixelatedCanvasDemo",
+  "label": "默认"
+ },
+ {
+  "key": "pixelated-canvas__v2",
+  "base": "pixelated-canvas",
+  "file": "pixelated-canvas__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "pixelated-canvas__v3",
+  "base": "pixelated-canvas",
+  "file": "pixelated-canvas__v3.tsx",
+  "exportName": "PixelatedCanvas",
+  "label": "变体 3"
+ },
+ {
+  "key": "pixelated-canvas__v4",
+  "base": "pixelated-canvas",
+  "file": "pixelated-canvas__v4.tsx",
+  "exportName": "PixelatedCanvasDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "sidebar__v1",
+  "base": "sidebar",
+  "file": "sidebar__v1.tsx",
   "exportName": "SidebarDemo",
-  "title": "Sidebar",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react",
-   "motion"
-  ],
-  "files": [
-   "ui/sidebar.tsx"
-  ],
-  "cat": "misc"
+  "label": "默认"
  },
  {
-  "key": "sparkles",
-  "file": "sparklesDemo.tsx",
+  "key": "sidebar__v2",
+  "base": "sidebar",
+  "file": "sidebar__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "sidebar__v3",
+  "base": "sidebar",
+  "file": "sidebar__v3.tsx",
+  "exportName": "useSidebar",
+  "label": "变体 3"
+ },
+ {
+  "key": "sidebar__v4",
+  "base": "sidebar",
+  "file": "sidebar__v4.tsx",
+  "exportName": "SidebarDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "sparkles__v1",
+  "base": "sparkles",
+  "file": "sparkles__v1.tsx",
   "exportName": "SparklesPreview",
-  "title": "Sparkles",
-  "desc": "",
-  "deps": [
-   "@tsparticles/react",
-   "@tsparticles/engine",
-   "@tsparticles/slim",
-   "motion"
-  ],
-  "files": [
-   "ui/sparkles.tsx"
-  ],
-  "cat": "backgrounds"
+  "label": "默认"
  },
  {
-  "key": "spotlight-new",
-  "file": "spotlight-newDemo.tsx",
-  "exportName": "SpotlightNewDemo",
-  "title": "Spotlight New",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/spotlight-new.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "sparkles__v2",
+  "base": "sparkles",
+  "file": "sparkles__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  },
  {
-  "key": "spotlight",
-  "file": "spotlightDemo.tsx",
-  "exportName": "SpotlightPreview",
-  "title": "Spotlight",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/spotlight.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "sparkles__v3",
+  "base": "sparkles",
+  "file": "sparkles__v3.tsx",
+  "exportName": "SparklesCore",
+  "label": "变体 3"
  },
  {
-  "key": "squiggly-text",
-  "file": "squiggly-textDemo.tsx",
-  "exportName": "SquigglyTextDemo",
-  "title": "Squiggly Text",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/squiggly-text.tsx"
-  ],
-  "cat": "text"
+  "key": "sparkles__v4",
+  "base": "sparkles",
+  "file": "sparkles__v4.tsx",
+  "exportName": "SparklesPreview",
+  "label": "变体 4"
  },
  {
-  "key": "stateful-button",
-  "file": "stateful-buttonDemo.tsx",
-  "exportName": "StatefulButtonDemo",
-  "title": "Stateful Button",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/stateful-button.tsx"
-  ],
-  "cat": "buttons"
- },
- {
-  "key": "sticky-banner",
-  "file": "sticky-bannerDemo.tsx",
-  "exportName": "StickyBannerDemo",
-  "title": "Sticky Banner",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/sticky-banner.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "sticky-scroll-reveal",
-  "file": "sticky-scroll-revealDemo.tsx",
-  "exportName": "StickyScrollRevealDemo",
-  "title": "Sticky Scroll Reveal",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/sticky-scroll-reveal.tsx"
-  ],
-  "cat": "sections"
- },
- {
-  "key": "svg-mask-effect",
-  "file": "svg-mask-effectDemo.tsx",
-  "exportName": "SVGMaskEffectDemo",
-  "title": "Svg Mask Effect",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/svg-mask-effect.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "tabs",
-  "file": "tabsDemo.tsx",
-  "exportName": "TabsDemo",
-  "title": "Tabs",
-  "desc": "",
-  "deps": [
-   "@radix-ui/react-tabs"
-  ],
-  "files": [
-   "ui/tabs.tsx"
-  ],
-  "cat": "buttons"
- },
- {
-  "key": "tailwindcss-buttons",
-  "file": "tailwindcss-buttonsDemo.tsx",
-  "exportName": "TailwindcssButtons",
-  "title": "Tailwindcss Buttons",
-  "desc": "",
-  "deps": [
-   "@tabler/icons-react"
-  ],
-  "files": [
-   "ui/tailwindcss-buttons.tsx"
-  ],
-  "cat": "buttons"
- },
- {
-  "key": "terminal",
-  "file": "terminalDemo.tsx",
-  "exportName": "TerminalDemo",
-  "title": "Terminal",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/terminal.tsx"
-  ],
-  "cat": "misc"
- },
- {
-  "key": "text-flipping-board",
-  "file": "text-flipping-boardDemo.tsx",
-  "exportName": "TextFlippingBoardDemo",
-  "title": "Text Flipping Board",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/text-flipping-board.tsx"
-  ],
-  "cat": "text"
- },
- {
-  "key": "text-generate-effect",
-  "file": "text-generate-effectDemo.tsx",
+  "key": "text-generate-effect__v1",
+  "base": "text-generate-effect",
+  "file": "text-generate-effect__v1.tsx",
   "exportName": "TextGenerateEffectDemo",
-  "title": "Text Generate Effect",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/text-generate-effect.tsx"
-  ],
-  "cat": "text"
+  "label": "默认"
  },
  {
-  "key": "text-hover-effect",
-  "file": "text-hover-effectDemo.tsx",
-  "exportName": "TextHoverEffectDemo",
-  "title": "Text Hover Effect",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/text-hover-effect.tsx"
-  ],
-  "cat": "text"
+  "key": "text-generate-effect__v2",
+  "base": "text-generate-effect",
+  "file": "text-generate-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  },
  {
-  "key": "text-reveal-card",
-  "file": "text-reveal-cardDemo.tsx",
-  "exportName": "TextRevealCardPreview",
-  "title": "Text Reveal Card",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/text-reveal-card.tsx"
-  ],
-  "cat": "text"
+  "key": "text-generate-effect__v3",
+  "base": "text-generate-effect",
+  "file": "text-generate-effect__v3.tsx",
+  "exportName": "TextGenerateEffect",
+  "label": "变体 3"
  },
  {
-  "key": "timeline",
-  "file": "timelineDemo.tsx",
-  "exportName": "TimelineDemo",
-  "title": "Timeline",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/timeline.tsx"
-  ],
-  "cat": "sections"
+  "key": "text-generate-effect__v4",
+  "base": "text-generate-effect",
+  "file": "text-generate-effect__v4.tsx",
+  "exportName": "TextGenerateEffectDemo",
+  "label": "变体 4"
  },
  {
-  "key": "tooltip-card",
-  "file": "tooltip-cardDemo.tsx",
-  "exportName": "TooltipCardDemo",
-  "title": "Tooltip Card",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/tooltip-card.tsx"
-  ],
-  "cat": "cards"
- },
- {
-  "key": "tracing-beam",
-  "file": "tracing-beamDemo.tsx",
-  "exportName": "TracingBeamDemo",
-  "title": "Tracing Beam",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/tracing-beam.tsx"
-  ],
-  "cat": "backgrounds"
- },
- {
-  "key": "typewriter-effect",
-  "file": "typewriter-effectDemo.tsx",
+  "key": "typewriter-effect__v1",
+  "base": "typewriter-effect",
+  "file": "typewriter-effect__v1.tsx",
   "exportName": "TypewriterEffectSmoothDemo",
-  "title": "Typewriter Effect",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/typewriter-effect.tsx"
-  ],
-  "cat": "text"
+  "label": "默认"
  },
  {
-  "key": "vortex",
-  "file": "vortexDemo.tsx",
+  "key": "typewriter-effect__v2",
+  "base": "typewriter-effect",
+  "file": "typewriter-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "typewriter-effect__v3",
+  "base": "typewriter-effect",
+  "file": "typewriter-effect__v3.tsx",
+  "exportName": "TypewriterEffect",
+  "label": "变体 3"
+ },
+ {
+  "key": "typewriter-effect__v4",
+  "base": "typewriter-effect",
+  "file": "typewriter-effect__v4.tsx",
+  "exportName": "TypewriterEffectDemo",
+  "label": "变体 4"
+ },
+ {
+  "key": "vortex__v1",
+  "base": "vortex",
+  "file": "vortex__v1.tsx",
   "exportName": "VortexDemo",
-  "title": "Vortex",
-  "desc": "",
-  "deps": [
-   "simplex-noise",
-   "motion"
-  ],
-  "files": [
-   "ui/vortex.tsx"
-  ],
-  "cat": "backgrounds"
+  "label": "默认"
  },
  {
-  "key": "wavy-background",
-  "file": "wavy-backgroundDemo.tsx",
+  "key": "vortex__v2",
+  "base": "vortex",
+  "file": "vortex__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "vortex__v3",
+  "base": "vortex",
+  "file": "vortex__v3.tsx",
+  "exportName": "Vortex",
+  "label": "变体 3"
+ },
+ {
+  "key": "vortex__v4",
+  "base": "vortex",
+  "file": "vortex__v4.tsx",
+  "exportName": "VortexDemoSecond",
+  "label": "变体 4"
+ },
+ {
+  "key": "animated-modal__v1",
+  "base": "animated-modal",
+  "file": "animated-modal__v1.tsx",
+  "exportName": "AnimatedModalDemo",
+  "label": "默认"
+ },
+ {
+  "key": "animated-modal__v2",
+  "base": "animated-modal",
+  "file": "animated-modal__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "animated-modal__v3",
+  "base": "animated-modal",
+  "file": "animated-modal__v3.tsx",
+  "exportName": "Modal",
+  "label": "变体 3"
+ },
+ {
+  "key": "animated-testimonials__v1",
+  "base": "animated-testimonials",
+  "file": "animated-testimonials__v1.tsx",
+  "exportName": "AnimatedTestimonialsDemo",
+  "label": "默认"
+ },
+ {
+  "key": "animated-testimonials__v2",
+  "base": "animated-testimonials",
+  "file": "animated-testimonials__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "animated-testimonials__v3",
+  "base": "animated-testimonials",
+  "file": "animated-testimonials__v3.tsx",
+  "exportName": "AnimatedTestimonials",
+  "label": "变体 3"
+ },
+ {
+  "key": "3d-pin__v1",
+  "base": "3d-pin",
+  "file": "3d-pin__v1.tsx",
+  "exportName": "AnimatedPinDemo",
+  "label": "默认"
+ },
+ {
+  "key": "3d-pin__v2",
+  "base": "3d-pin",
+  "file": "3d-pin__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "3d-pin__v3",
+  "base": "3d-pin",
+  "file": "3d-pin__v3.tsx",
+  "exportName": "PinContainer",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-beams__v1",
+  "base": "background-beams",
+  "file": "background-beams__v1.tsx",
+  "exportName": "BackgroundBeamsDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-beams__v2",
+  "base": "background-beams",
+  "file": "background-beams__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-beams__v3",
+  "base": "background-beams",
+  "file": "background-beams__v3.tsx",
+  "exportName": "BackgroundBeams",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-boxes__v1",
+  "base": "background-boxes",
+  "file": "background-boxes__v1.tsx",
+  "exportName": "BackgroundBoxesDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-boxes__v2",
+  "base": "background-boxes",
+  "file": "background-boxes__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-boxes__v3",
+  "base": "background-boxes",
+  "file": "background-boxes__v3.tsx",
+  "exportName": "BoxesCore",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-gradient-animation__v1",
+  "base": "background-gradient-animation",
+  "file": "background-gradient-animation__v1.tsx",
+  "exportName": "BackgroundGradientAnimationDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-gradient-animation__v2",
+  "base": "background-gradient-animation",
+  "file": "background-gradient-animation__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-gradient-animation__v3",
+  "base": "background-gradient-animation",
+  "file": "background-gradient-animation__v3.tsx",
+  "exportName": "BackgroundGradientAnimation",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-beams-with-collision__v1",
+  "base": "background-beams-with-collision",
+  "file": "background-beams-with-collision__v1.tsx",
+  "exportName": "BackgroundBeamsWithCollisionDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-beams-with-collision__v2",
+  "base": "background-beams-with-collision",
+  "file": "background-beams-with-collision__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-beams-with-collision__v3",
+  "base": "background-beams-with-collision",
+  "file": "background-beams-with-collision__v3.tsx",
+  "exportName": "BackgroundBeamsWithCollision",
+  "label": "变体 3"
+ },
+ {
+  "key": "aurora-background__v1",
+  "base": "aurora-background",
+  "file": "aurora-background__v1.tsx",
+  "exportName": "AuroraBackgroundDemo",
+  "label": "默认"
+ },
+ {
+  "key": "aurora-background__v2",
+  "base": "aurora-background",
+  "file": "aurora-background__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "aurora-background__v3",
+  "base": "aurora-background",
+  "file": "aurora-background__v3.tsx",
+  "exportName": "AuroraBackground",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-gradient__v1",
+  "base": "background-gradient",
+  "file": "background-gradient__v1.tsx",
+  "exportName": "BackgroundGradientDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-gradient__v2",
+  "base": "background-gradient",
+  "file": "background-gradient__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-gradient__v3",
+  "base": "background-gradient",
+  "file": "background-gradient__v3.tsx",
+  "exportName": "BackgroundGradient",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-ripple-effect__v1",
+  "base": "background-ripple-effect",
+  "file": "background-ripple-effect__v1.tsx",
+  "exportName": "BackgroundRippleEffectDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-ripple-effect__v2",
+  "base": "background-ripple-effect",
+  "file": "background-ripple-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-ripple-effect__v3",
+  "base": "background-ripple-effect",
+  "file": "background-ripple-effect__v3.tsx",
+  "exportName": "BackgroundRippleEffect",
+  "label": "变体 3"
+ },
+ {
+  "key": "background-lines__v1",
+  "base": "background-lines",
+  "file": "background-lines__v1.tsx",
+  "exportName": "BackgroundLinesDemo",
+  "label": "默认"
+ },
+ {
+  "key": "background-lines__v2",
+  "base": "background-lines",
+  "file": "background-lines__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "background-lines__v3",
+  "base": "background-lines",
+  "file": "background-lines__v3.tsx",
+  "exportName": "BackgroundLines",
+  "label": "变体 3"
+ },
+ {
+  "key": "card-hover-effect__v1",
+  "base": "card-hover-effect",
+  "file": "card-hover-effect__v1.tsx",
+  "exportName": "CardHoverEffectDemo",
+  "label": "默认"
+ },
+ {
+  "key": "card-hover-effect__v2",
+  "base": "card-hover-effect",
+  "file": "card-hover-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "card-hover-effect__v3",
+  "base": "card-hover-effect",
+  "file": "card-hover-effect__v3.tsx",
+  "exportName": "HoverEffect",
+  "label": "变体 3"
+ },
+ {
+  "key": "card-stack__v1",
+  "base": "card-stack",
+  "file": "card-stack__v1.tsx",
+  "exportName": "CardStackDemo",
+  "label": "默认"
+ },
+ {
+  "key": "card-stack__v2",
+  "base": "card-stack",
+  "file": "card-stack__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "card-stack__v3",
+  "base": "card-stack",
+  "file": "card-stack__v3.tsx",
+  "exportName": "CardStack",
+  "label": "变体 3"
+ },
+ {
+  "key": "carousel__v1",
+  "base": "carousel",
+  "file": "carousel__v1.tsx",
+  "exportName": "CarouselDemo",
+  "label": "默认"
+ },
+ {
+  "key": "carousel__v2",
+  "base": "carousel",
+  "file": "carousel__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "carousel__v3",
+  "base": "carousel",
+  "file": "carousel__v3.tsx",
+  "exportName": "Carousel",
+  "label": "变体 3"
+ },
+ {
+  "key": "colourful-text__v1",
+  "base": "colourful-text",
+  "file": "colourful-text__v1.tsx",
+  "exportName": "ColourfulTextDemo",
+  "label": "默认"
+ },
+ {
+  "key": "colourful-text__v2",
+  "base": "colourful-text",
+  "file": "colourful-text__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "colourful-text__v3",
+  "base": "colourful-text",
+  "file": "colourful-text__v3.tsx",
+  "exportName": "ColourfulText",
+  "label": "变体 3"
+ },
+ {
+  "key": "comet-card__v1",
+  "base": "comet-card",
+  "file": "comet-card__v1.tsx",
+  "exportName": "CometCardDemo",
+  "label": "默认"
+ },
+ {
+  "key": "comet-card__v2",
+  "base": "comet-card",
+  "file": "comet-card__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "comet-card__v3",
+  "base": "comet-card",
+  "file": "comet-card__v3.tsx",
+  "exportName": "CometCard",
+  "label": "变体 3"
+ },
+ {
+  "key": "direction-aware-hover__v1",
+  "base": "direction-aware-hover",
+  "file": "direction-aware-hover__v1.tsx",
+  "exportName": "DirectionAwareHoverDemo",
+  "label": "默认"
+ },
+ {
+  "key": "direction-aware-hover__v2",
+  "base": "direction-aware-hover",
+  "file": "direction-aware-hover__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "direction-aware-hover__v3",
+  "base": "direction-aware-hover",
+  "file": "direction-aware-hover__v3.tsx",
+  "exportName": "DirectionAwareHover",
+  "label": "变体 3"
+ },
+ {
+  "key": "container-scroll-animation__v1",
+  "base": "container-scroll-animation",
+  "file": "container-scroll-animation__v1.tsx",
+  "exportName": "HeroScrollDemo",
+  "label": "默认"
+ },
+ {
+  "key": "container-scroll-animation__v2",
+  "base": "container-scroll-animation",
+  "file": "container-scroll-animation__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "container-scroll-animation__v3",
+  "base": "container-scroll-animation",
+  "file": "container-scroll-animation__v3.tsx",
+  "exportName": "ContainerScroll",
+  "label": "变体 3"
+ },
+ {
+  "key": "file-upload__v1",
+  "base": "file-upload",
+  "file": "file-upload__v1.tsx",
+  "exportName": "FileUploadDemo",
+  "label": "默认"
+ },
+ {
+  "key": "file-upload__v2",
+  "base": "file-upload",
+  "file": "file-upload__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "file-upload__v3",
+  "base": "file-upload",
+  "file": "file-upload__v3.tsx",
+  "exportName": "GridPattern",
+  "label": "变体 3"
+ },
+ {
+  "key": "flip-words__v1",
+  "base": "flip-words",
+  "file": "flip-words__v1.tsx",
+  "exportName": "FlipWordsDemo",
+  "label": "默认"
+ },
+ {
+  "key": "flip-words__v2",
+  "base": "flip-words",
+  "file": "flip-words__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "flip-words__v3",
+  "base": "flip-words",
+  "file": "flip-words__v3.tsx",
+  "exportName": "FlipWords",
+  "label": "变体 3"
+ },
+ {
+  "key": "floating-navbar__v1",
+  "base": "floating-navbar",
+  "file": "floating-navbar__v1.tsx",
+  "exportName": "FloatingNavDemo",
+  "label": "默认"
+ },
+ {
+  "key": "floating-navbar__v2",
+  "base": "floating-navbar",
+  "file": "floating-navbar__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "floating-navbar__v3",
+  "base": "floating-navbar",
+  "file": "floating-navbar__v3.tsx",
+  "exportName": "FloatingNav",
+  "label": "变体 3"
+ },
+ {
+  "key": "evervault-card__v1",
+  "base": "evervault-card",
+  "file": "evervault-card__v1.tsx",
+  "exportName": "EvervaultCardDemo",
+  "label": "默认"
+ },
+ {
+  "key": "evervault-card__v2",
+  "base": "evervault-card",
+  "file": "evervault-card__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "evervault-card__v3",
+  "base": "evervault-card",
+  "file": "evervault-card__v3.tsx",
+  "exportName": "CardPattern",
+  "label": "变体 3"
+ },
+ {
+  "key": "following-pointer__v1",
+  "base": "following-pointer",
+  "file": "following-pointer__v1.tsx",
+  "exportName": "FollowingPointerDemo",
+  "label": "默认"
+ },
+ {
+  "key": "following-pointer__v2",
+  "base": "following-pointer",
+  "file": "following-pointer__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "following-pointer__v3",
+  "base": "following-pointer",
+  "file": "following-pointer__v3.tsx",
+  "exportName": "FollowerPointerCard",
+  "label": "变体 3"
+ },
+ {
+  "key": "gooey-input__v1",
+  "base": "gooey-input",
+  "file": "gooey-input__v1.tsx",
+  "exportName": "GooeyInputDemo",
+  "label": "默认"
+ },
+ {
+  "key": "gooey-input__v2",
+  "base": "gooey-input",
+  "file": "gooey-input__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "gooey-input__v3",
+  "base": "gooey-input",
+  "file": "gooey-input__v3.tsx",
+  "exportName": "GooeyInput",
+  "label": "变体 3"
+ },
+ {
+  "key": "focus-cards__v1",
+  "base": "focus-cards",
+  "file": "focus-cards__v1.tsx",
+  "exportName": "FocusCardsDemo",
+  "label": "默认"
+ },
+ {
+  "key": "focus-cards__v2",
+  "base": "focus-cards",
+  "file": "focus-cards__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "focus-cards__v3",
+  "base": "focus-cards",
+  "file": "focus-cards__v3.tsx",
+  "exportName": "FocusCards",
+  "label": "变体 3"
+ },
+ {
+  "key": "google-gemini-effect__v1",
+  "base": "google-gemini-effect",
+  "file": "google-gemini-effect__v1.tsx",
+  "exportName": "GoogleGeminiEffectDemo",
+  "label": "默认"
+ },
+ {
+  "key": "google-gemini-effect__v2",
+  "base": "google-gemini-effect",
+  "file": "google-gemini-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "google-gemini-effect__v3",
+  "base": "google-gemini-effect",
+  "file": "google-gemini-effect__v3.tsx",
+  "exportName": "GoogleGeminiEffect",
+  "label": "变体 3"
+ },
+ {
+  "key": "glowing-effect__v1",
+  "base": "glowing-effect",
+  "file": "glowing-effect__v1.tsx",
+  "exportName": "GlowingEffectDemo",
+  "label": "默认"
+ },
+ {
+  "key": "glowing-effect__v2",
+  "base": "glowing-effect",
+  "file": "glowing-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "glowing-effect__v3",
+  "base": "glowing-effect",
+  "file": "glowing-effect__v3.tsx",
+  "exportName": "GlowingEffectDemoSecond",
+  "label": "变体 3"
+ },
+ {
+  "key": "hero-parallax__v1",
+  "base": "hero-parallax",
+  "file": "hero-parallax__v1.tsx",
+  "exportName": "HeroParallaxDemo",
+  "label": "默认"
+ },
+ {
+  "key": "hero-parallax__v2",
+  "base": "hero-parallax",
+  "file": "hero-parallax__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "hero-parallax__v3",
+  "base": "hero-parallax",
+  "file": "hero-parallax__v3.tsx",
+  "exportName": "HeroParallax",
+  "label": "变体 3"
+ },
+ {
+  "key": "hover-border-gradient__v1",
+  "base": "hover-border-gradient",
+  "file": "hover-border-gradient__v1.tsx",
+  "exportName": "HoverBorderGradientDemo",
+  "label": "默认"
+ },
+ {
+  "key": "hover-border-gradient__v2",
+  "base": "hover-border-gradient",
+  "file": "hover-border-gradient__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "hover-border-gradient__v3",
+  "base": "hover-border-gradient",
+  "file": "hover-border-gradient__v3.tsx",
+  "exportName": "HoverBorderGradient",
+  "label": "变体 3"
+ },
+ {
+  "key": "hero-highlight__v1",
+  "base": "hero-highlight",
+  "file": "hero-highlight__v1.tsx",
+  "exportName": "HeroHighlightDemo",
+  "label": "默认"
+ },
+ {
+  "key": "hero-highlight__v2",
+  "base": "hero-highlight",
+  "file": "hero-highlight__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "hero-highlight__v3",
+  "base": "hero-highlight",
+  "file": "hero-highlight__v3.tsx",
+  "exportName": "HeroHighlight",
+  "label": "变体 3"
+ },
+ {
+  "key": "infinite-moving-cards__v1",
+  "base": "infinite-moving-cards",
+  "file": "infinite-moving-cards__v1.tsx",
+  "exportName": "InfiniteMovingCardsDemo",
+  "label": "默认"
+ },
+ {
+  "key": "infinite-moving-cards__v2",
+  "base": "infinite-moving-cards",
+  "file": "infinite-moving-cards__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "infinite-moving-cards__v3",
+  "base": "infinite-moving-cards",
+  "file": "infinite-moving-cards__v3.tsx",
+  "exportName": "InfiniteMovingCards",
+  "label": "变体 3"
+ },
+ {
+  "key": "images-slider__v1",
+  "base": "images-slider",
+  "file": "images-slider__v1.tsx",
+  "exportName": "ImagesSliderDemo",
+  "label": "默认"
+ },
+ {
+  "key": "images-slider__v2",
+  "base": "images-slider",
+  "file": "images-slider__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "images-slider__v3",
+  "base": "images-slider",
+  "file": "images-slider__v3.tsx",
+  "exportName": "ImagesSlider",
+  "label": "变体 3"
+ },
+ {
+  "key": "layout-text-flip__v1",
+  "base": "layout-text-flip",
+  "file": "layout-text-flip__v1.tsx",
+  "exportName": "LayoutTextFlipDemo",
+  "label": "默认"
+ },
+ {
+  "key": "layout-text-flip__v2",
+  "base": "layout-text-flip",
+  "file": "layout-text-flip__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "layout-text-flip__v3",
+  "base": "layout-text-flip",
+  "file": "layout-text-flip__v3.tsx",
+  "exportName": "LayoutTextFlip",
+  "label": "变体 3"
+ },
+ {
+  "key": "layout-grid__v1",
+  "base": "layout-grid",
+  "file": "layout-grid__v1.tsx",
+  "exportName": "LayoutGridDemo",
+  "label": "默认"
+ },
+ {
+  "key": "layout-grid__v2",
+  "base": "layout-grid",
+  "file": "layout-grid__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "layout-grid__v3",
+  "base": "layout-grid",
+  "file": "layout-grid__v3.tsx",
+  "exportName": "LayoutGrid",
+  "label": "变体 3"
+ },
+ {
+  "key": "macbook-scroll__v1",
+  "base": "macbook-scroll",
+  "file": "macbook-scroll__v1.tsx",
+  "exportName": "MacbookScrollDemo",
+  "label": "默认"
+ },
+ {
+  "key": "macbook-scroll__v2",
+  "base": "macbook-scroll",
+  "file": "macbook-scroll__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "macbook-scroll__v3",
+  "base": "macbook-scroll",
+  "file": "macbook-scroll__v3.tsx",
+  "exportName": "MacbookScroll",
+  "label": "变体 3"
+ },
+ {
+  "key": "meteors__v1",
+  "base": "meteors",
+  "file": "meteors__v1.tsx",
+  "exportName": "MeteorsDemo",
+  "label": "默认"
+ },
+ {
+  "key": "meteors__v2",
+  "base": "meteors",
+  "file": "meteors__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "meteors__v3",
+  "base": "meteors",
+  "file": "meteors__v3.tsx",
+  "exportName": "Meteors",
+  "label": "变体 3"
+ },
+ {
+  "key": "magnetic-button__v1",
+  "base": "magnetic-button",
+  "file": "magnetic-button__v1.tsx",
+  "exportName": "MagneticButtonDemo",
+  "label": "默认"
+ },
+ {
+  "key": "magnetic-button__v2",
+  "base": "magnetic-button",
+  "file": "magnetic-button__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "magnetic-button__v3",
+  "base": "magnetic-button",
+  "file": "magnetic-button__v3.tsx",
+  "exportName": "MagneticButton",
+  "label": "变体 3"
+ },
+ {
+  "key": "multi-step-loader__v1",
+  "base": "multi-step-loader",
+  "file": "multi-step-loader__v1.tsx",
+  "exportName": "MultiStepLoaderDemo",
+  "label": "默认"
+ },
+ {
+  "key": "multi-step-loader__v2",
+  "base": "multi-step-loader",
+  "file": "multi-step-loader__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "multi-step-loader__v3",
+  "base": "multi-step-loader",
+  "file": "multi-step-loader__v3.tsx",
+  "exportName": "MultiStepLoader",
+  "label": "变体 3"
+ },
+ {
+  "key": "navbar-menu__v1",
+  "base": "navbar-menu",
+  "file": "navbar-menu__v1.tsx",
+  "exportName": "NavbarDemo",
+  "label": "默认"
+ },
+ {
+  "key": "navbar-menu__v2",
+  "base": "navbar-menu",
+  "file": "navbar-menu__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "navbar-menu__v3",
+  "base": "navbar-menu",
+  "file": "navbar-menu__v3.tsx",
+  "exportName": "MenuItem",
+  "label": "变体 3"
+ },
+ {
+  "key": "notch__v1",
+  "base": "notch",
+  "file": "notch__v1.tsx",
+  "exportName": "NotchDemo",
+  "label": "默认"
+ },
+ {
+  "key": "notch__v2",
+  "base": "notch",
+  "file": "notch__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "notch__v3",
+  "base": "notch",
+  "file": "notch__v3.tsx",
+  "exportName": "Notch",
+  "label": "变体 3"
+ },
+ {
+  "key": "placeholders-and-vanish-input__v1",
+  "base": "placeholders-and-vanish-input",
+  "file": "placeholders-and-vanish-input__v1.tsx",
+  "exportName": "PlaceholdersAndVanishInputDemo",
+  "label": "默认"
+ },
+ {
+  "key": "placeholders-and-vanish-input__v2",
+  "base": "placeholders-and-vanish-input",
+  "file": "placeholders-and-vanish-input__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "placeholders-and-vanish-input__v3",
+  "base": "placeholders-and-vanish-input",
+  "file": "placeholders-and-vanish-input__v3.tsx",
+  "exportName": "PlaceholdersAndVanishInput",
+  "label": "变体 3"
+ },
+ {
+  "key": "spotlight__v1",
+  "base": "spotlight",
+  "file": "spotlight__v1.tsx",
+  "exportName": "SpotlightPreview",
+  "label": "默认"
+ },
+ {
+  "key": "spotlight__v2",
+  "base": "spotlight",
+  "file": "spotlight__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "spotlight__v3",
+  "base": "spotlight",
+  "file": "spotlight__v3.tsx",
+  "exportName": "Spotlight",
+  "label": "变体 3"
+ },
+ {
+  "key": "spotlight-new__v1",
+  "base": "spotlight-new",
+  "file": "spotlight-new__v1.tsx",
+  "exportName": "SpotlightNewDemo",
+  "label": "默认"
+ },
+ {
+  "key": "spotlight-new__v2",
+  "base": "spotlight-new",
+  "file": "spotlight-new__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "spotlight-new__v3",
+  "base": "spotlight-new",
+  "file": "spotlight-new__v3.tsx",
+  "exportName": "Spotlight",
+  "label": "变体 3"
+ },
+ {
+  "key": "resizable-navbar__v1",
+  "base": "resizable-navbar",
+  "file": "resizable-navbar__v1.tsx",
+  "exportName": "NavbarDemo",
+  "label": "默认"
+ },
+ {
+  "key": "resizable-navbar__v2",
+  "base": "resizable-navbar",
+  "file": "resizable-navbar__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "resizable-navbar__v3",
+  "base": "resizable-navbar",
+  "file": "resizable-navbar__v3.tsx",
+  "exportName": "Navbar",
+  "label": "变体 3"
+ },
+ {
+  "key": "squiggly-text__v1",
+  "base": "squiggly-text",
+  "file": "squiggly-text__v1.tsx",
+  "exportName": "SquigglyTextDemo",
+  "label": "默认"
+ },
+ {
+  "key": "squiggly-text__v2",
+  "base": "squiggly-text",
+  "file": "squiggly-text__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "squiggly-text__v3",
+  "base": "squiggly-text",
+  "file": "squiggly-text__v3.tsx",
+  "exportName": "SquigglyText",
+  "label": "变体 3"
+ },
+ {
+  "key": "sticky-banner__v1",
+  "base": "sticky-banner",
+  "file": "sticky-banner__v1.tsx",
+  "exportName": "StickyBannerDemo",
+  "label": "默认"
+ },
+ {
+  "key": "sticky-banner__v2",
+  "base": "sticky-banner",
+  "file": "sticky-banner__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "sticky-banner__v3",
+  "base": "sticky-banner",
+  "file": "sticky-banner__v3.tsx",
+  "exportName": "StickyBanner",
+  "label": "变体 3"
+ },
+ {
+  "key": "svg-mask-effect__v1",
+  "base": "svg-mask-effect",
+  "file": "svg-mask-effect__v1.tsx",
+  "exportName": "SVGMaskEffectDemo",
+  "label": "默认"
+ },
+ {
+  "key": "svg-mask-effect__v2",
+  "base": "svg-mask-effect",
+  "file": "svg-mask-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "svg-mask-effect__v3",
+  "base": "svg-mask-effect",
+  "file": "svg-mask-effect__v3.tsx",
+  "exportName": "MaskContainer",
+  "label": "变体 3"
+ },
+ {
+  "key": "sticky-scroll-reveal__v1",
+  "base": "sticky-scroll-reveal",
+  "file": "sticky-scroll-reveal__v1.tsx",
+  "exportName": "StickyScrollRevealDemo",
+  "label": "默认"
+ },
+ {
+  "key": "sticky-scroll-reveal__v2",
+  "base": "sticky-scroll-reveal",
+  "file": "sticky-scroll-reveal__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "sticky-scroll-reveal__v3",
+  "base": "sticky-scroll-reveal",
+  "file": "sticky-scroll-reveal__v3.tsx",
+  "exportName": "StickyScroll",
+  "label": "变体 3"
+ },
+ {
+  "key": "tabs__v1",
+  "base": "tabs",
+  "file": "tabs__v1.tsx",
+  "exportName": "TabsDemo",
+  "label": "默认"
+ },
+ {
+  "key": "tabs__v2",
+  "base": "tabs",
+  "file": "tabs__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "tabs__v3",
+  "base": "tabs",
+  "file": "tabs__v3.tsx",
+  "exportName": "Tabs",
+  "label": "变体 3"
+ },
+ {
+  "key": "tailwindcss-buttons__v1",
+  "base": "tailwindcss-buttons",
+  "file": "tailwindcss-buttons__v1.tsx",
+  "exportName": "TailwindcssButtons",
+  "label": "默认"
+ },
+ {
+  "key": "tailwindcss-buttons__v2",
+  "base": "tailwindcss-buttons",
+  "file": "tailwindcss-buttons__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "tailwindcss-buttons__v3",
+  "base": "tailwindcss-buttons",
+  "file": "tailwindcss-buttons__v3.tsx",
+  "exportName": "ButtonsCard",
+  "label": "变体 3"
+ },
+ {
+  "key": "terminal__v1",
+  "base": "terminal",
+  "file": "terminal__v1.tsx",
+  "exportName": "TerminalDemo",
+  "label": "默认"
+ },
+ {
+  "key": "terminal__v2",
+  "base": "terminal",
+  "file": "terminal__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "terminal__v3",
+  "base": "terminal",
+  "file": "terminal__v3.tsx",
+  "exportName": "Terminal",
+  "label": "变体 3"
+ },
+ {
+  "key": "stateful-button__v1",
+  "base": "stateful-button",
+  "file": "stateful-button__v1.tsx",
+  "exportName": "StatefulButtonDemo",
+  "label": "默认"
+ },
+ {
+  "key": "stateful-button__v2",
+  "base": "stateful-button",
+  "file": "stateful-button__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "stateful-button__v3",
+  "base": "stateful-button",
+  "file": "stateful-button__v3.tsx",
+  "exportName": "Button",
+  "label": "变体 3"
+ },
+ {
+  "key": "text-flipping-board__v1",
+  "base": "text-flipping-board",
+  "file": "text-flipping-board__v1.tsx",
+  "exportName": "TextFlippingBoardDemo",
+  "label": "默认"
+ },
+ {
+  "key": "text-flipping-board__v2",
+  "base": "text-flipping-board",
+  "file": "text-flipping-board__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "text-flipping-board__v3",
+  "base": "text-flipping-board",
+  "file": "text-flipping-board__v3.tsx",
+  "exportName": "TextFlippingBoard",
+  "label": "变体 3"
+ },
+ {
+  "key": "timeline__v1",
+  "base": "timeline",
+  "file": "timeline__v1.tsx",
+  "exportName": "TimelineDemo",
+  "label": "默认"
+ },
+ {
+  "key": "timeline__v2",
+  "base": "timeline",
+  "file": "timeline__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "timeline__v3",
+  "base": "timeline",
+  "file": "timeline__v3.tsx",
+  "exportName": "Timeline",
+  "label": "变体 3"
+ },
+ {
+  "key": "text-reveal-card__v1",
+  "base": "text-reveal-card",
+  "file": "text-reveal-card__v1.tsx",
+  "exportName": "TextRevealCardPreview",
+  "label": "默认"
+ },
+ {
+  "key": "text-reveal-card__v2",
+  "base": "text-reveal-card",
+  "file": "text-reveal-card__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "text-reveal-card__v3",
+  "base": "text-reveal-card",
+  "file": "text-reveal-card__v3.tsx",
+  "exportName": "TextRevealCard",
+  "label": "变体 3"
+ },
+ {
+  "key": "text-hover-effect__v1",
+  "base": "text-hover-effect",
+  "file": "text-hover-effect__v1.tsx",
+  "exportName": "TextHoverEffectDemo",
+  "label": "默认"
+ },
+ {
+  "key": "text-hover-effect__v2",
+  "base": "text-hover-effect",
+  "file": "text-hover-effect__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "text-hover-effect__v3",
+  "base": "text-hover-effect",
+  "file": "text-hover-effect__v3.tsx",
+  "exportName": "TextHoverEffect",
+  "label": "变体 3"
+ },
+ {
+  "key": "tooltip-card__v1",
+  "base": "tooltip-card",
+  "file": "tooltip-card__v1.tsx",
+  "exportName": "TooltipCardDemo",
+  "label": "默认"
+ },
+ {
+  "key": "tooltip-card__v2",
+  "base": "tooltip-card",
+  "file": "tooltip-card__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "tooltip-card__v3",
+  "base": "tooltip-card",
+  "file": "tooltip-card__v3.tsx",
+  "exportName": "Tooltip",
+  "label": "变体 3"
+ },
+ {
+  "key": "wavy-background__v1",
+  "base": "wavy-background",
+  "file": "wavy-background__v1.tsx",
   "exportName": "WavyBackgroundDemo",
-  "title": "Wavy Background",
-  "desc": "",
-  "deps": [
-   "simplex-noise"
-  ],
-  "files": [
-   "ui/wavy-background.tsx"
-  ],
-  "cat": "backgrounds"
+  "label": "默认"
  },
  {
-  "key": "webcam-pixel-grid",
-  "file": "webcam-pixel-gridDemo.tsx",
-  "exportName": "WebcamPixelGridDemo",
-  "title": "Webcam Pixel Grid",
-  "desc": "",
-  "deps": [],
-  "files": [
-   "ui/webcam-pixel-grid.tsx"
-  ],
-  "cat": "backgrounds"
+  "key": "wavy-background__v2",
+  "base": "wavy-background",
+  "file": "wavy-background__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  },
  {
-  "key": "wobble-card",
-  "file": "wobble-cardDemo.tsx",
+  "key": "wavy-background__v3",
+  "base": "wavy-background",
+  "file": "wavy-background__v3.tsx",
+  "exportName": "WavyBackground",
+  "label": "变体 3"
+ },
+ {
+  "key": "tracing-beam__v1",
+  "base": "tracing-beam",
+  "file": "tracing-beam__v1.tsx",
+  "exportName": "TracingBeamDemo",
+  "label": "默认"
+ },
+ {
+  "key": "tracing-beam__v2",
+  "base": "tracing-beam",
+  "file": "tracing-beam__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "tracing-beam__v3",
+  "base": "tracing-beam",
+  "file": "tracing-beam__v3.tsx",
+  "exportName": "TracingBeam",
+  "label": "变体 3"
+ },
+ {
+  "key": "wobble-card__v1",
+  "base": "wobble-card",
+  "file": "wobble-card__v1.tsx",
   "exportName": "WobbleCardDemo",
-  "title": "Wobble Card",
-  "desc": "",
-  "deps": [
-   "motion"
-  ],
-  "files": [
-   "ui/wobble-card.tsx"
-  ],
-  "cat": "cards"
+  "label": "默认"
  },
  {
-  "key": "world-map",
-  "file": "world-mapDemo.tsx",
+  "key": "wobble-card__v2",
+  "base": "wobble-card",
+  "file": "wobble-card__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "wobble-card__v3",
+  "base": "wobble-card",
+  "file": "wobble-card__v3.tsx",
+  "exportName": "WobbleCard",
+  "label": "变体 3"
+ },
+ {
+  "key": "world-map__v1",
+  "base": "world-map",
+  "file": "world-map__v1.tsx",
   "exportName": "WorldMapDemo",
-  "title": "World Map",
-  "desc": "",
-  "deps": [
-   "dotted-map",
-   "motion"
-  ],
-  "files": [
-   "ui/world-map.tsx"
-  ],
-  "cat": "misc"
+  "label": "默认"
+ },
+ {
+  "key": "world-map__v2",
+  "base": "world-map",
+  "file": "world-map__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "world-map__v3",
+  "base": "world-map",
+  "file": "world-map__v3.tsx",
+  "exportName": "WorldMap",
+  "label": "变体 3"
+ },
+ {
+  "key": "animated-tooltip__v1",
+  "base": "animated-tooltip",
+  "file": "animated-tooltip__v1.tsx",
+  "exportName": "AnimatedTooltipPreview",
+  "label": "默认"
+ },
+ {
+  "key": "animated-tooltip__v2",
+  "base": "animated-tooltip",
+  "file": "animated-tooltip__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "floating-dock__v1",
+  "base": "floating-dock",
+  "file": "floating-dock__v1.tsx",
+  "exportName": "FloatingDockDemo",
+  "label": "默认"
+ },
+ {
+  "key": "floating-dock__v2",
+  "base": "floating-dock",
+  "file": "floating-dock__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "moving-border__v1",
+  "base": "moving-border",
+  "file": "moving-border__v1.tsx",
+  "exportName": "MovingBorderDemo",
+  "label": "默认"
+ },
+ {
+  "key": "moving-border__v2",
+  "base": "moving-border",
+  "file": "moving-border__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
+ },
+ {
+  "key": "webcam-pixel-grid__v1",
+  "base": "webcam-pixel-grid",
+  "file": "webcam-pixel-grid__v1.tsx",
+  "exportName": "WebcamPixelGridDemo",
+  "label": "默认"
+ },
+ {
+  "key": "webcam-pixel-grid__v2",
+  "base": "webcam-pixel-grid",
+  "file": "webcam-pixel-grid__v2.tsx",
+  "exportName": "cn",
+  "label": "变体 2"
  }
 ]
