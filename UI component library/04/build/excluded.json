@@ -1,0 +1,22 @@
+[
+ [
+  "compare",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "glowing-effect",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "sparkles",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tailwindcss-buttons",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ],
+ [
+  "tracing-beam",
+  "pre-skip：依赖 @tsparticles 旧版导出 / 组件语法不兼容"
+ ]
+]

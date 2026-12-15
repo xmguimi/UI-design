@@ -1,0 +1,1390 @@
+[
+ {
+  "key": "3d-globe",
+  "file": "3d-globeDemo.tsx",
+  "exportName": "Globe3DDemo",
+  "title": "3d Globe",
+  "desc": "",
+  "deps": [
+   "three",
+   "@react-three/fiber",
+   "@react-three/drei"
+  ],
+  "files": [
+   "ui/3d-globe.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "3d-marquee",
+  "file": "3d-marqueeDemo.tsx",
+  "exportName": "ThreeDMarqueeDemo",
+  "title": "3d Marquee",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/3d-marquee.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "3d-pin",
+  "file": "3d-pinDemo.tsx",
+  "exportName": "AnimatedPinDemo",
+  "title": "3d Pin",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/3d-pin.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "animated-modal",
+  "file": "animated-modalDemo.tsx",
+  "exportName": "AnimatedModalDemo",
+  "title": "Animated Modal",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/animated-modal.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "animated-testimonials",
+  "file": "animated-testimonialsDemo.tsx",
+  "exportName": "AnimatedTestimonialsDemo",
+  "title": "Animated Testimonials",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "files": [
+   "ui/animated-testimonials.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "animated-tooltip",
+  "file": "animated-tooltipDemo.tsx",
+  "exportName": "AnimatedTooltipPreview",
+  "title": "Animated Tooltip",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/animated-tooltip.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "apple-cards-carousel",
+  "file": "apple-cards-carouselDemo.tsx",
+  "exportName": "AppleCardsCarouselDemo",
+  "title": "Apple Cards Carousel",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "files": [
+   "ui/apple-cards-carousel.tsx",
+   "hooks/use-outside-click.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "ascii-art",
+  "file": "ascii-artDemo.tsx",
+  "exportName": "AsciiArtDemo",
+  "title": "Ascii Art",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/ascii-art.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "aurora-background",
+  "file": "aurora-backgroundDemo.tsx",
+  "exportName": "AuroraBackgroundDemo",
+  "title": "Aurora Background",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/aurora-background.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-beams-with-collision",
+  "file": "background-beams-with-collisionDemo.tsx",
+  "exportName": "BackgroundBeamsWithCollisionDemo",
+  "title": "Background Beams With Collision",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/background-beams-with-collision.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-beams",
+  "file": "background-beamsDemo.tsx",
+  "exportName": "BackgroundBeamsDemo",
+  "title": "Background Beams",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/background-beams.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-boxes",
+  "file": "background-boxesDemo.tsx",
+  "exportName": "BackgroundBoxesDemo",
+  "title": "Background Boxes",
+  "desc": "",
+  "deps": [
+   "mini-svg-data-uri",
+   "motion"
+  ],
+  "files": [
+   "ui/background-boxes.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-cubes-grid",
+  "file": "background-cubes-gridDemo.tsx",
+  "exportName": "BackgroundCubesGridDemo",
+  "title": "Background Cubes Grid",
+  "desc": "",
+  "deps": [
+   "three",
+   "motion"
+  ],
+  "files": [
+   "ui/background-cubes-grid.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-gradient-animation",
+  "file": "background-gradient-animationDemo.tsx",
+  "exportName": "BackgroundGradientAnimationDemo",
+  "title": "Background Gradient Animation",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/background-gradient-animation.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-gradient",
+  "file": "background-gradientDemo.tsx",
+  "exportName": "BackgroundGradientDemo",
+  "title": "Background Gradient",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/background-gradient.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-lines",
+  "file": "background-linesDemo.tsx",
+  "exportName": "BackgroundLinesDemo",
+  "title": "Background Lines",
+  "desc": "Background Lines",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/background-lines.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "background-ripple-effect",
+  "file": "background-ripple-effectDemo.tsx",
+  "exportName": "BackgroundRippleEffectDemo",
+  "title": "Background Ripple Effect",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/background-ripple-effect.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "bento-grid",
+  "file": "bento-gridDemo.tsx",
+  "exportName": "BentoGridDemo",
+  "title": "Bento Grid",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react"
+  ],
+  "files": [
+   "ui/bento-grid.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "canvas-reveal-effect",
+  "file": "canvas-reveal-effectDemo.tsx",
+  "exportName": "CanvasRevealEffectDemo",
+  "title": "Canvas Reveal Effect",
+  "desc": "",
+  "deps": [
+   "three",
+   "@react-three/fiber"
+  ],
+  "files": [
+   "ui/canvas-reveal-effect.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "canvas-text",
+  "file": "canvas-textDemo.tsx",
+  "exportName": "CanvasTextDemo",
+  "title": "Canvas Text",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/canvas-text.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "card-hover-effect",
+  "file": "card-hover-effectDemo.tsx",
+  "exportName": "CardHoverEffectDemo",
+  "title": "Card Hover Effect",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/card-hover-effect.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "card-spotlight",
+  "file": "card-spotlightDemo.tsx",
+  "exportName": "CardSpotlightDemo",
+  "title": "Card Spotlight",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/card-spotlight.tsx",
+   "ui/canvas-reveal-effect.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "card-stack",
+  "file": "card-stackDemo.tsx",
+  "exportName": "CardStackDemo",
+  "title": "Card Stack",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/card-stack.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "carousel",
+  "file": "carouselDemo.tsx",
+  "exportName": "CarouselDemo",
+  "title": "Carousel",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react"
+  ],
+  "files": [
+   "ui/carousel.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "chromatic-image",
+  "file": "chromatic-imageDemo.tsx",
+  "exportName": "ChromaticImageDemo",
+  "title": "Chromatic Image",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/chromatic-image.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "cloud-shader",
+  "file": "cloud-shaderDemo.tsx",
+  "exportName": "CloudShaderDemo",
+  "title": "Cloud Shader",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/cloud-shader.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "code-block",
+  "file": "code-blockDemo.tsx",
+  "exportName": "CodeBlockDemo",
+  "title": "Code Block",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "react-syntax-highlighter"
+  ],
+  "files": [
+   "ui/code-block.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "colourful-text",
+  "file": "colourful-textDemo.tsx",
+  "exportName": "ColourfulTextDemo",
+  "title": "Colourful Text",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/colourful-text.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "comet-card",
+  "file": "comet-cardDemo.tsx",
+  "exportName": "CometCardDemo",
+  "title": "Comet Card",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/comet-card.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "compare",
+  "file": "compareDemo.tsx",
+  "exportName": "CompareDemo",
+  "title": "Compare",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "files": [
+   "ui/compare.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "container-scroll-animation",
+  "file": "container-scroll-animationDemo.tsx",
+  "exportName": "HeroScrollDemo",
+  "title": "Container Scroll Animation",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/container-scroll-animation.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "container-text-flip",
+  "file": "container-text-flipDemo.tsx",
+  "exportName": "ContainerTextFlipDemo",
+  "title": "Container Text Flip",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/container-text-flip.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "direction-aware-hover",
+  "file": "direction-aware-hoverDemo.tsx",
+  "exportName": "DirectionAwareHoverDemo",
+  "title": "Direction Aware Hover",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/direction-aware-hover.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "dither-shader",
+  "file": "dither-shaderDemo.tsx",
+  "exportName": "DitherShaderDemo",
+  "title": "Dither Shader",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/dither-shader.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "dotted-glow-background",
+  "file": "dotted-glow-backgroundDemo.tsx",
+  "exportName": "DottedGlowBackgroundDemo",
+  "title": "Dotted Glow Background",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/dotted-glow-background.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "draggable-card",
+  "file": "draggable-cardDemo.tsx",
+  "exportName": "DraggableCardDemo",
+  "title": "Draggable Card",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/draggable-card.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "encrypted-text",
+  "file": "encrypted-textDemo.tsx",
+  "exportName": "EncryptedTextDemoSecond",
+  "title": "Encrypted Text",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/encrypted-text.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "evervault-card",
+  "file": "evervault-cardDemo.tsx",
+  "exportName": "EvervaultCardDemo",
+  "title": "Evervault Card",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/evervault-card.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "file-upload",
+  "file": "file-uploadDemo.tsx",
+  "exportName": "FileUploadDemo",
+  "title": "File Upload",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "react-dropzone",
+   "motion"
+  ],
+  "files": [
+   "ui/file-upload.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "flip-words",
+  "file": "flip-wordsDemo.tsx",
+  "exportName": "FlipWordsDemo",
+  "title": "Flip Words",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/flip-words.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "floating-dock",
+  "file": "floating-dockDemo.tsx",
+  "exportName": "FloatingDockDemo",
+  "title": "Floating Dock",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "files": [
+   "ui/floating-dock.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "floating-navbar",
+  "file": "floating-navbarDemo.tsx",
+  "exportName": "FloatingNavDemo",
+  "title": "Floating Navbar",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/floating-navbar.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "focus-cards",
+  "file": "focus-cardsDemo.tsx",
+  "exportName": "FocusCardsDemo",
+  "title": "Focus Cards",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/focus-cards.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "following-pointer",
+  "file": "following-pointerDemo.tsx",
+  "exportName": "FollowingPointerDemo",
+  "title": "Following Pointer",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/following-pointer.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "glare-card",
+  "file": "glare-cardDemo.tsx",
+  "exportName": "GlareCardDemo",
+  "title": "Glare Card",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/glare-card.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "glowing-effect",
+  "file": "glowing-effectDemo.tsx",
+  "exportName": "GlowingEffectDemo",
+  "title": "Glowing Effect",
+  "desc": "",
+  "deps": [
+   "lucide-react"
+  ],
+  "files": [
+   "ui/glowing-effect.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "gooey-input",
+  "file": "gooey-inputDemo.tsx",
+  "exportName": "GooeyInputDemo",
+  "title": "Gooey Input",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/gooey-input.tsx"
+  ],
+  "cat": "forms"
+ },
+ {
+  "key": "google-gemini-effect",
+  "file": "google-gemini-effectDemo.tsx",
+  "exportName": "GoogleGeminiEffectDemo",
+  "title": "Google Gemini Effect",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/google-gemini-effect.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "hero-highlight",
+  "file": "hero-highlightDemo.tsx",
+  "exportName": "HeroHighlightDemo",
+  "title": "Hero Highlight",
+  "desc": "",
+  "deps": [
+   "mini-svg-data-uri",
+   "motion"
+  ],
+  "files": [
+   "ui/hero-highlight.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "hero-parallax",
+  "file": "hero-parallaxDemo.tsx",
+  "exportName": "HeroParallaxDemo",
+  "title": "Hero Parallax",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/hero-parallax.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "hover-border-gradient",
+  "file": "hover-border-gradientDemo.tsx",
+  "exportName": "HoverBorderGradientDemo",
+  "title": "Hover Border Gradient",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/hover-border-gradient.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "image-generation-loader",
+  "file": "image-generation-loaderDemo.tsx",
+  "exportName": "ImageGenerationLoaderDemo",
+  "title": "Image Generation Loader",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/image-generation-loader.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "images-badge",
+  "file": "images-badgeDemo.tsx",
+  "exportName": "ImagesBadgeDemo",
+  "title": "Images Badge",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/images-badge.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "images-slider",
+  "file": "images-sliderDemo.tsx",
+  "exportName": "ImagesSliderDemo",
+  "title": "Images Slider",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/images-slider.tsx"
+  ],
+  "cat": "forms"
+ },
+ {
+  "key": "infinite-moving-cards",
+  "file": "infinite-moving-cardsDemo.tsx",
+  "exportName": "InfiniteMovingCardsDemo",
+  "title": "Infinite Moving Cards",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/infinite-moving-cards.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "keyboard",
+  "file": "keyboardDemo.tsx",
+  "exportName": "KeyboardDemo",
+  "title": "Keyboard",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion/react"
+  ],
+  "files": [
+   "ui/keyboard.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "layout-grid",
+  "file": "layout-gridDemo.tsx",
+  "exportName": "LayoutGridDemo",
+  "title": "Layout Grid",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/layout-grid.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "layout-text-flip",
+  "file": "layout-text-flipDemo.tsx",
+  "exportName": "LayoutTextFlipDemo",
+  "title": "Layout Text Flip",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/layout-text-flip.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "lens",
+  "file": "lensDemo.tsx",
+  "exportName": "LensDemo",
+  "title": "Lens",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/lens.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "link-preview",
+  "file": "link-previewDemo.tsx",
+  "exportName": "LinkPreviewDemo",
+  "title": "Link Preview",
+  "desc": "",
+  "deps": [
+   "@radix-ui/react-hover-card",
+   "qss",
+   "motion"
+  ],
+  "files": [
+   "ui/link-preview.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "liquid-glass",
+  "file": "liquid-glassDemo.tsx",
+  "exportName": "LiquidGlassDemo",
+  "title": "Liquid Glass",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/liquid-glass.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "loader",
+  "file": "loaderDemo.tsx",
+  "exportName": "LoaderOneDemo",
+  "title": "Loader",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/loader.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "macbook-scroll",
+  "file": "macbook-scrollDemo.tsx",
+  "exportName": "MacbookScrollDemo",
+  "title": "Macbook Scroll",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "files": [
+   "ui/macbook-scroll.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "magnetic-button",
+  "file": "magnetic-buttonDemo.tsx",
+  "exportName": "MagneticButtonDemo",
+  "title": "Magnetic Button",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/magnetic-button.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "meteors",
+  "file": "meteorsDemo.tsx",
+  "exportName": "MeteorsDemo",
+  "title": "Meteors",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/meteors.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "moving-border",
+  "file": "moving-borderDemo.tsx",
+  "exportName": "MovingBorderDemo",
+  "title": "Moving Border",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/moving-border.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "multi-step-loader",
+  "file": "multi-step-loaderDemo.tsx",
+  "exportName": "MultiStepLoaderDemo",
+  "title": "Multi Step Loader",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "files": [
+   "ui/multi-step-loader.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "navbar-menu",
+  "file": "navbar-menuDemo.tsx",
+  "exportName": "NavbarDemo",
+  "title": "Navbar Menu",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/navbar-menu.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "noise-background",
+  "file": "noise-backgroundDemo.tsx",
+  "exportName": "NoiseBackgroundDemo",
+  "title": "Noise Background",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/noise-background.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "notch",
+  "file": "notchDemo.tsx",
+  "exportName": "NotchDemo",
+  "title": "Notch",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/notch.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "parallax-hero-images",
+  "file": "parallax-hero-imagesDemo.tsx",
+  "exportName": "ParallaxHeroImagesDemo",
+  "title": "Parallax Hero Images",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/parallax-hero-images.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "parallax-scroll",
+  "file": "parallax-scrollDemo.tsx",
+  "exportName": "ParallaxScrollDemo",
+  "title": "Parallax Scroll",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/parallax-scroll.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "pixelated-canvas",
+  "file": "pixelated-canvasDemo.tsx",
+  "exportName": "PixelatedCanvasDemo",
+  "title": "Pixelated Canvas",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/pixelated-canvas.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "placeholders-and-vanish-input",
+  "file": "placeholders-and-vanish-inputDemo.tsx",
+  "exportName": "PlaceholdersAndVanishInputDemo",
+  "title": "Placeholders And Vanish Input",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/placeholders-and-vanish-input.tsx"
+  ],
+  "cat": "forms"
+ },
+ {
+  "key": "pointer-highlight",
+  "file": "pointer-highlightDemo.tsx",
+  "exportName": "PointerHighlightDemo",
+  "title": "Pointer Highlight",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/pointer-highlight.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "resizable-navbar",
+  "file": "resizable-navbarDemo.tsx",
+  "exportName": "NavbarDemo",
+  "title": "Resizable Navbar",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/resizable-navbar.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "scales",
+  "file": "scalesDemo.tsx",
+  "exportName": "ScalesWithImageDemo",
+  "title": "Scales",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/scales.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "sidebar",
+  "file": "sidebarDemo.tsx",
+  "exportName": "SidebarDemo",
+  "title": "Sidebar",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react",
+   "motion"
+  ],
+  "files": [
+   "ui/sidebar.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "sparkles",
+  "file": "sparklesDemo.tsx",
+  "exportName": "SparklesPreview",
+  "title": "Sparkles",
+  "desc": "",
+  "deps": [
+   "@tsparticles/react",
+   "@tsparticles/engine",
+   "@tsparticles/slim",
+   "motion"
+  ],
+  "files": [
+   "ui/sparkles.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "spotlight-new",
+  "file": "spotlight-newDemo.tsx",
+  "exportName": "SpotlightNewDemo",
+  "title": "Spotlight New",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/spotlight-new.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "spotlight",
+  "file": "spotlightDemo.tsx",
+  "exportName": "SpotlightPreview",
+  "title": "Spotlight",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/spotlight.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "squiggly-text",
+  "file": "squiggly-textDemo.tsx",
+  "exportName": "SquigglyTextDemo",
+  "title": "Squiggly Text",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/squiggly-text.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "stateful-button",
+  "file": "stateful-buttonDemo.tsx",
+  "exportName": "StatefulButtonDemo",
+  "title": "Stateful Button",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/stateful-button.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "sticky-banner",
+  "file": "sticky-bannerDemo.tsx",
+  "exportName": "StickyBannerDemo",
+  "title": "Sticky Banner",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/sticky-banner.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "sticky-scroll-reveal",
+  "file": "sticky-scroll-revealDemo.tsx",
+  "exportName": "StickyScrollRevealDemo",
+  "title": "Sticky Scroll Reveal",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/sticky-scroll-reveal.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "svg-mask-effect",
+  "file": "svg-mask-effectDemo.tsx",
+  "exportName": "SVGMaskEffectDemo",
+  "title": "Svg Mask Effect",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/svg-mask-effect.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "tabs",
+  "file": "tabsDemo.tsx",
+  "exportName": "TabsDemo",
+  "title": "Tabs",
+  "desc": "",
+  "deps": [
+   "@radix-ui/react-tabs"
+  ],
+  "files": [
+   "ui/tabs.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "tailwindcss-buttons",
+  "file": "tailwindcss-buttonsDemo.tsx",
+  "exportName": "TailwindcssButtons",
+  "title": "Tailwindcss Buttons",
+  "desc": "",
+  "deps": [
+   "@tabler/icons-react"
+  ],
+  "files": [
+   "ui/tailwindcss-buttons.tsx"
+  ],
+  "cat": "buttons"
+ },
+ {
+  "key": "terminal",
+  "file": "terminalDemo.tsx",
+  "exportName": "TerminalDemo",
+  "title": "Terminal",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/terminal.tsx"
+  ],
+  "cat": "misc"
+ },
+ {
+  "key": "text-flipping-board",
+  "file": "text-flipping-boardDemo.tsx",
+  "exportName": "TextFlippingBoardDemo",
+  "title": "Text Flipping Board",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/text-flipping-board.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "text-generate-effect",
+  "file": "text-generate-effectDemo.tsx",
+  "exportName": "TextGenerateEffectDemo",
+  "title": "Text Generate Effect",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/text-generate-effect.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "text-hover-effect",
+  "file": "text-hover-effectDemo.tsx",
+  "exportName": "TextHoverEffectDemo",
+  "title": "Text Hover Effect",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/text-hover-effect.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "text-reveal-card",
+  "file": "text-reveal-cardDemo.tsx",
+  "exportName": "TextRevealCardPreview",
+  "title": "Text Reveal Card",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/text-reveal-card.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "timeline",
+  "file": "timelineDemo.tsx",
+  "exportName": "TimelineDemo",
+  "title": "Timeline",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/timeline.tsx"
+  ],
+  "cat": "sections"
+ },
+ {
+  "key": "tooltip-card",
+  "file": "tooltip-cardDemo.tsx",
+  "exportName": "TooltipCardDemo",
+  "title": "Tooltip Card",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/tooltip-card.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "tracing-beam",
+  "file": "tracing-beamDemo.tsx",
+  "exportName": "TracingBeamDemo",
+  "title": "Tracing Beam",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/tracing-beam.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "typewriter-effect",
+  "file": "typewriter-effectDemo.tsx",
+  "exportName": "TypewriterEffectSmoothDemo",
+  "title": "Typewriter Effect",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/typewriter-effect.tsx"
+  ],
+  "cat": "text"
+ },
+ {
+  "key": "vortex",
+  "file": "vortexDemo.tsx",
+  "exportName": "VortexDemo",
+  "title": "Vortex",
+  "desc": "",
+  "deps": [
+   "simplex-noise",
+   "motion"
+  ],
+  "files": [
+   "ui/vortex.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "wavy-background",
+  "file": "wavy-backgroundDemo.tsx",
+  "exportName": "WavyBackgroundDemo",
+  "title": "Wavy Background",
+  "desc": "",
+  "deps": [
+   "simplex-noise"
+  ],
+  "files": [
+   "ui/wavy-background.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "webcam-pixel-grid",
+  "file": "webcam-pixel-gridDemo.tsx",
+  "exportName": "WebcamPixelGridDemo",
+  "title": "Webcam Pixel Grid",
+  "desc": "",
+  "deps": [],
+  "files": [
+   "ui/webcam-pixel-grid.tsx"
+  ],
+  "cat": "backgrounds"
+ },
+ {
+  "key": "wobble-card",
+  "file": "wobble-cardDemo.tsx",
+  "exportName": "WobbleCardDemo",
+  "title": "Wobble Card",
+  "desc": "",
+  "deps": [
+   "motion"
+  ],
+  "files": [
+   "ui/wobble-card.tsx"
+  ],
+  "cat": "cards"
+ },
+ {
+  "key": "world-map",
+  "file": "world-mapDemo.tsx",
+  "exportName": "WorldMapDemo",
+  "title": "World Map",
+  "desc": "",
+  "deps": [
+   "dotted-map",
+   "motion"
+  ],
+  "files": [
+   "ui/world-map.tsx"
+  ],
+  "cat": "misc"
+ }
+]
