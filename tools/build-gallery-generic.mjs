@@ -114,13 +114,18 @@ const html = `<!DOCTYPE html>
     .map((c) => '<button type="button" data-cat="' + c.key + '" aria-pressed="' + (c.key === 'all') + '">' + esc(c.cn) + '<b>' + c.n + '</b></button>')
     .join('');
 
+  function demoUrl(k, url, bust) {
+    if (url) return new URL(url + (bust ? '?t=' + Date.now() : ''), location.href).href;
+    return new URL('./playground.html?c=' + encodeURIComponent(k) + (bust ? '&t=' + Date.now() : ''), location.href).href;
+  }
+
   function makeFrame(stage, it) {
     if (!it || stage.querySelector('iframe')) return;
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     f.setAttribute('scrolling', 'no');
     f.setAttribute('title', it.name);
-    f.src = new URL('playground.html?c=' + encodeURIComponent(it.key), location.href).href;
+    f.src = demoUrl(it.key, it.url, false);
     stage.appendChild(f);
   }
 
@@ -211,10 +216,10 @@ const html = `<!DOCTYPE html>
     lastFocus = tile || null;
     mName.textContent = it.compCn + ' · ' + it.name;
     mMeta.textContent = it.catCn + ' · ' + (it.descCn || it.desc || it.key);
-    const vars = it.variants || [{ k: it.key, label: '默认', src: it.src }];
-    mFrame.src = './playground.html?c=' + encodeURIComponent(vars[0].k);
+    const vars = it.variants || [{ k: it.key, label: '默认', src: it.src, url: it.url }];
+    mFrame.src = demoUrl(vars[0].k, vars[0].url, false);
     mCode.textContent = vars[0].src + (it.compSrc ? '\\n\\n/* ------ 组件源码 ------ */\\n\\n' + it.compSrc : '');
-    mOpen.href = './playground.html?c=' + encodeURIComponent(vars[0].k);
+    mOpen.href = demoUrl(vars[0].k, vars[0].url, false);
     const mVars = document.getElementById('mVars');
     if (vars.length > 1) {
       mVars.hidden = false;
@@ -225,9 +230,9 @@ const html = `<!DOCTYPE html>
         b.addEventListener('click', () => {
           const v = vars[Number(b.dataset.i)];
           mVars.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-          mFrame.src = './playground.html?c=' + encodeURIComponent(v.k) + '&t=' + Date.now();
+          mFrame.src = demoUrl(v.k, v.url, true);
           mCode.textContent = v.src + (it.compSrc ? '\\n\\n/* ------ 组件源码 ------ */\\n\\n' + it.compSrc : '');
-          mOpen.href = './playground.html?c=' + encodeURIComponent(v.k);
+          mOpen.href = demoUrl(v.k, v.url, false);
           curItem = { ...it, src: v.src };
         });
       });
