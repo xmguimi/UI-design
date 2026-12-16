@@ -173,7 +173,8 @@
     ],
     "cat": "灵感案例",
     "mark": "C",
-    "thumb": "assets/thumbs/12.jpg"
+    "thumb": "assets/thumbs/12.jpg",
+    "gallery": "static"
   },
   {
     "id": "13",
