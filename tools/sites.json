@@ -254,7 +254,8 @@
     ],
     "cat": "灵感案例",
     "mark": "T",
-    "thumb": "assets/thumbs/18.jpg"
+    "thumb": "assets/thumbs/18.jpg",
+    "gallery": "react"
   },
   {
     "id": "19",
