@@ -43,7 +43,8 @@
     ],
     "cat": "动画引擎",
     "mark": "M",
-    "thumb": "assets/thumbs/03.jpg"
+    "thumb": "assets/thumbs/03.jpg",
+    "gallery": "react"
   },
   {
     "id": "04",
