@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rive · trailblaze</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; }
+  body { display: grid; place-items: center; font: 13px/1.5 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: #8b8b93; }
+  canvas { width: min(100%, 420px); height: auto; max-height: 100%; }
+  .note { position: absolute; left: 12px; bottom: 10px; font-size: 11px; letter-spacing: .12em; opacity: .5; }
+</style>
+</head>
+<body>
+<canvas id="c" width="600" height="600"></canvas>
+<span class="note">拖尾光轨 · .riv 官方运行时</span>
+<script src="../vendor/rive.js"></script>
+<script>
+  new rive.Rive({
+    src: "../assets/trailblaze.riv",
+    canvas: document.getElementById("c"),
+    autoplay: true,
+    stateMachines: "State Machine 1",
+    layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+    onLoadError: () => {
+      new rive.Rive({
+        src: "../assets/trailblaze.riv",
+        canvas: document.getElementById("c"),
+        autoplay: true,
+        layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+      });
+    },
+  });
+</script>
+</body>
+</html>
