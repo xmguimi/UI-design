@@ -1,0 +1,154 @@
+[
+ {
+  "key": "3d-carousel",
+  "err": "Build failed with 25 errors:\nUI component library/22/components/ui/3d-carousel.tsx:12:28: ERROR: Could not resolve \"@/components/hooks/use-mobile\"\nUI component library/22/components/ui/3d-model-viewer"
+ },
+ {
+  "key": "3d-model-viewer",
+  "err": "Build failed with 24 errors:\nUI component library/22/components/ui/3d-model-viewer.tsx:2:44: ERROR: Could not resolve \"@react-three/fiber\"\nUI component library/22/components/ui/3d-model-viewer.tsx:11:"
+ },
+ {
+  "key": "angled-slider",
+  "err": "Build failed with 22 errors:\nUI component library/22/components/ui/angled-slider.tsx:6:18: ERROR: Could not resolve \"next/image\"\nUI component library/22/components/ui/animated-notification.tsx:4:33: E"
+ },
+ {
+  "key": "animated-notification",
+  "err": "Build failed with 21 errors:\nUI component library/22/components/ui/animated-notification.tsx:4:33: ERROR: Could not resolve \"react-flip-toolkit\"\nUI component library/22/components/ui/animated-notifica"
+ },
+ {
+  "key": "animated-wave",
+  "err": "Build failed with 19 errors:\nUI component library/22/components/ui/animated-wave.tsx:5:30: ERROR: Could not resolve \"simplex-noise\"\nUI component library/22/components/ui/ascii-wave.tsx:4:25: ERROR: Co"
+ },
+ {
+  "key": "ascii-wave",
+  "err": "Build failed with 18 errors:\nUI component library/22/components/ui/ascii-wave.tsx:4:25: ERROR: Could not resolve \"next-themes\"\nUI component library/22/components/ui/calendar.tsx:5:26: ERROR: Could not"
+ },
+ {
+  "key": "calendar",
+  "err": "Build failed with 17 errors:\nUI component library/22/components/ui/calendar.tsx:5:26: ERROR: Could not resolve \"react-day-picker\"\nUI component library/22/components/ui/carousel.tsx:4:7: ERROR: Could n"
+ },
+ {
+  "key": "carousel",
+  "err": "Build failed with 16 errors:\nUI component library/22/components/ui/carousel.tsx:4:7: ERROR: Could not resolve \"embla-carousel-react\"\nUI component library/22/components/ui/chart.tsx:2:35: ERROR: Could "
+ },
+ {
+  "key": "chart",
+  "err": "Build failed with 15 errors:\nUI component library/22/components/ui/chart.tsx:2:35: ERROR: Could not resolve \"recharts\"\nUI component library/22/components/ui/form.tsx:9:7: ERROR: Could not resolve \"rea"
+ },
+ {
+  "key": "form",
+  "err": "Build failed with 14 errors:\nUI component library/22/components/ui/form.tsx:9:7: ERROR: Could not resolve \"react-hook-form\"\nUI component library/22/components/ui/glass-coin-carousel.tsx:4:25: ERROR: C"
+ },
+ {
+  "key": "glass-coin-carousel",
+  "err": "Build failed with 13 errors:\nUI component library/22/components/ui/glass-coin-carousel.tsx:4:25: ERROR: Could not resolve \"next-themes\"\nUI component library/22/components/ui/globe.tsx:3:24: ERROR: Cou"
+ },
+ {
+  "key": "globe",
+  "err": "Build failed with 12 errors:\nUI component library/22/components/ui/globe.tsx:3:24: ERROR: Could not resolve \"cobe\"\nUI component library/22/components/ui/image-sliding-marquee.tsx:3:18: ERROR: Could no"
+ },
+ {
+  "key": "image-sliding-marquee",
+  "err": "Build failed with 11 errors:\nUI component library/22/components/ui/image-sliding-marquee.tsx:3:18: ERROR: Could not resolve \"next/image\"\nUI component library/22/components/ui/resizable.tsx:2:36: ERROR"
+ },
+ {
+  "key": "resizable",
+  "err": "Build failed with 10 errors:\nUI component library/22/components/ui/resizable.tsx:2:36: ERROR: Could not resolve \"react-resizable-panels\"\nUI component library/22/components/ui/sparkle-particles.tsx:4:4"
+ },
+ {
+  "key": "sparkle-particles",
+  "err": "Build failed with 9 errors:\nUI component library/22/components/ui/sparkle-particles.tsx:4:47: ERROR: Could not resolve \"@tsparticles/react\"\nUI component library/22/components/ui/sparkle-particles.tsx:"
+ },
+ {
+  "key": "terminal-card",
+  "err": "Build failed with 7 errors:\nUI component library/22/components/ui/terminal-card.tsx:7:20: ERROR: Could not resolve \"next/dynamic\"\nUI component library/22/components/ui/terminal-card.tsx:9:15: ERROR: C"
+ },
+ {
+  "key": "text-scroll-marquee",
+  "err": "Build failed with 4 errors:\nUI component library/22/components/ui/text-scroll-marquee.tsx:13:21: ERROR: Could not resolve \"@motionone/utils\"\nUI component library/22/components/ui/toaster.tsx:3:25: ERR"
+ },
+ {
+  "key": "toaster",
+  "err": "Build failed with 3 errors:\nUI component library/22/components/ui/toaster.tsx:3:25: ERROR: Could not resolve \"@/components/hooks/use-toast\"\nUI component library/22/components/ui/trusted-users.tsx:5:18"
+ },
+ {
+  "key": "trusted-users",
+  "err": "Build failed with 2 errors:\nUI component library/22/components/ui/trusted-users.tsx:5:18: ERROR: Could not resolve \"next/image\"\nUI component library/22/components/ui/trusted-users.tsx:6:17: ERROR: Cou"
+ },
+ {
+  "key": "code-hover-cards",
+  "err": "Build failed with 19 errors:\nUI component library/22/components/ui/code-hover-cards.tsx:5:2: ERROR: No matching export in \"build22/node_modules/lucide-react/dist/esm/lucide-react.mjs\" for import \"Gith"
+ },
+ {
+  "key": "fluid-action-panel",
+  "err": "Build failed with 18 errors:\nUI component library/22/components/ui/fluid-action-panel.tsx:11:2: ERROR: No matching export in \"build22/node_modules/lucide-react/dist/esm/lucide-react.mjs\" for import \"T"
+ },
+ {
+  "key": "3d-image-slider",
+  "err": "Build failed with 17 errors:\nUI component library/22/demos/3d-image-slider.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/3d-image-slider.tsx\" for import \"ImageSlider3D\"\n"
+ },
+ {
+  "key": "Dock",
+  "err": "Build failed with 16 errors:\nUI component library/22/demos/Dock.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/Dock.tsx\" for import \"Dock\"\nUI component library/22/demos/a"
+ },
+ {
+  "key": "aurora-shader",
+  "err": "Build failed with 15 errors:\nUI component library/22/demos/aurora-shader.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/aurora-shader.tsx\" for import \"AuroraShader\"\nUI co"
+ },
+ {
+  "key": "cosmic-dust",
+  "err": "Build failed with 14 errors:\nUI component library/22/demos/cosmic-dust.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/cosmic-dust.tsx\" for import \"CosmicDust\"\nUI componen"
+ },
+ {
+  "key": "cosmic-singularity-background",
+  "err": "Build failed with 13 errors:\nUI component library/22/demos/cosmic-singularity-background.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/cosmic-singularity-background.tsx\""
+ },
+ {
+  "key": "cyber-hive-background",
+  "err": "Build failed with 12 errors:\nUI component library/22/demos/cyber-hive-background.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/cyber-hive-background.tsx\" for import \"Cyb"
+ },
+ {
+  "key": "ether-waves-background",
+  "err": "Build failed with 11 errors:\nUI component library/22/demos/ether-waves-background.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/ether-waves-background.tsx\" for import \"E"
+ },
+ {
+  "key": "fluid-chrome-background",
+  "err": "Build failed with 10 errors:\nUI component library/22/demos/fluid-chrome-background.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/fluid-chrome-background.tsx\" for import "
+ },
+ {
+  "key": "holographic-wave",
+  "err": "Build failed with 9 errors:\nUI component library/22/demos/holographic-wave.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/holographic-wave.tsx\" for import \"HolographicWav"
+ },
+ {
+  "key": "image-trail-effect",
+  "err": "Build failed with 8 errors:\nUI component library/22/demos/image-trail-effect.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/image-trail-effect.tsx\" for import \"ImageTrail"
+ },
+ {
+  "key": "liquid-fluid",
+  "err": "Build failed with 7 errors:\nUI component library/22/demos/liquid-fluid.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/liquid-fluid.tsx\" for import \"LiquidFluid\"\nUI compon"
+ },
+ {
+  "key": "liquid-surface",
+  "err": "Build failed with 6 errors:\nUI component library/22/demos/liquid-surface.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/liquid-surface.tsx\" for import \"LiquidSurface\"\nUI "
+ },
+ {
+  "key": "plasma-globe",
+  "err": "Build failed with 5 errors:\nUI component library/22/demos/plasma-globe.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/plasma-globe.tsx\" for import \"PlasmaGlobe\"\nUI compon"
+ },
+ {
+  "key": "smokey-cursor-hero",
+  "err": "Build failed with 4 errors:\nUI component library/22/demos/smokey-cursor-hero.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/smokey-cursor-hero.tsx\" for import \"SmokeyCurs"
+ },
+ {
+  "key": "smokey-cursor",
+  "err": "Build failed with 3 errors:\nUI component library/22/demos/smokey-cursor.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/smokey-cursor.tsx\" for import \"SmokeyCursor\"\nUI com"
+ },
+ {
+  "key": "stack-list",
+  "err": "Build failed with 2 errors:\nUI component library/22/demos/stack-list.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/stack-list.tsx\" for import \"StackList\"\nUI component li"
+ },
+ {
+  "key": "wavy-ripple-background",
+  "err": "Build failed with 1 error:\nUI component library/22/demos/wavy-ripple-background.tsx:1:9: ERROR: No matching export in \"UI component library/22/components/ui/wavy-ripple-background.tsx\" for import \"Wav"
+ }
+]
