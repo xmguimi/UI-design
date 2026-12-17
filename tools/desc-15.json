@@ -1,0 +1,62 @@
+{
+  "IQKMZRutsvWenDwJfQNs": {
+    "cn": "渐变标题首屏",
+    "desc": "流体渐变铺底，中间压一行可改写的主标题，Dark / Light 两套配色一键切换，典型的 SaaS 首屏背景。",
+    "cat": "gradient"
+  },
+  "CfwPnlRacOsi59xuzG3T": {
+    "cn": "便签玻璃卡片陈列",
+    "desc": "一张黄色便签、一颗渐变星球、一块磨砂玻璃卡，摆在无限画布上，还带着选中框的四个角点；Light / Dark 两套纸面。",
+    "cat": "shape3d"
+  },
+  "XYEFdcTEXqbE58UYOsQW": {
+    "cn": "光折射首屏",
+    "desc": "模拟阳光穿过棱镜的折射与色散，带颗粒感，East Morning / West Spectrum 两套预设改的是太阳方位与光谱宽度。",
+    "cat": "gradient"
+  },
+  "x6JzcfGZym8qI2h6dGtq": {
+    "cn": "玻璃环结",
+    "desc": "暗底上一枚半透明玻璃环结，内圈是骨架线框，彩虹高光顺着曲面走；纯 WebGL 着色器，不用模型文件。",
+    "cat": "shape3d"
+  },
+  "dqMVyKYtYDWc8BJigQbd": {
+    "cn": "巨型字母透光",
+    "desc": "巨型字母贴着镜头，一束光斜打在字面上，亮部边缘发白、暗部沉进背景，可调光源位置与字母亮度。",
+    "cat": "type"
+  },
+  "Q2wefRrhi2KVlzfd1BOW": {
+    "cn": "3D 缎带定价区",
+    "desc": "彩色玻璃缎带从左侧翻滚穿出，右侧压着定价文案与按钮，是一个带 3D 元素的完整定价区块。",
+    "cat": "shape3d"
+  },
+  "u1BuGHIsa6b1aSADdvzz": {
+    "cn": "通透阶梯首屏",
+    "desc": "玻璃质感的阶梯塔悬在网格射线上，左侧叠大标题与导航，Light / Dark 两套；适合空间计算、实时渲染类产品。",
+    "cat": "shape3d"
+  },
+  "uiCNBmFA01ee1MVMcUFl": {
+    "cn": "玻璃缎带首屏",
+    "desc": "四条玻璃缎带从画面四角汇入中心，留下一片高亮区域给标题，是很好用的居中 Hero 版式。",
+    "cat": "gradient"
+  },
+  "zfu45W6OWrCkL1Ld5fkh": {
+    "cn": "人像双色重打光",
+    "desc": "拿一张人像照片做实时重打光：橙蓝双色主光、晶体漂浮、焦散与色散参数全开放，光还缓慢游走。",
+    "cat": "image"
+  },
+  "K7bcEoLadzM1QNlvwE19": {
+    "cn": "纸感发布卡片",
+    "desc": "暗纸底 + 双层着色器 + 一张配图 + 两行发布文案，最后叠快速泛光，做出纸面印刷被灯照到的质感。",
+    "cat": "image"
+  },
+  "NDjfGCsxfrilgHa67q9I": {
+    "cn": "地形杂志海报",
+    "desc": "浮雕地形做底、噪点遮条切成横带，标题压在中央；四套调色板（Alpine Slate / Signal Vermilion / Glacier Cobalt / Nocturne Brass）。",
+    "cat": "type"
+  },
+  "FhowFUPusel0qUhzu05v": {
+    "cn": "字体发布主视觉",
+    "desc": "字体发布的整屏主视觉：SDF 形体 + 模拟印刷着色器 + 三段大字号文字，Variant 1–5 五套排版变体。",
+    "cat": "type"
+  }
+}

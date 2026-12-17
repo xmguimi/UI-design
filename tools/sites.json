@@ -207,15 +207,18 @@
   {
     "id": "15",
     "title": "Unicorn Studio",
-    "url": "https://unicorn.studio/inspiration",
-    "desc": "网页交互动效灵感画廊，收集全球高质量 Landing Page 滚动、悬停交互案例。",
+    "url": "https://www.unicorn.studio/",
+    "desc": "浏览器里做 WebGL 动效的编辑器，场景可导出 JSON，用约 57KB 运行时在任意页面渲染，主打渐变、光折射、3D 形体与文字排版。",
     "tags": [
-      "灵感",
-      "Landing Page",
-      "案例"
+      "WebGL",
+      "动效",
+      "场景",
+      "JSON"
     ],
     "cat": "灵感案例",
-    "mark": "U"
+    "mark": "U",
+    "thumb": "assets/thumbs/15.svg",
+    "gallery": "static"
   },
   {
     "id": "16",
