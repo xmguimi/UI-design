@@ -39,16 +39,18 @@ for (const f of files) {
     continue;
   }
   const presets = (j.variables && j.variables.presets) || [];
+  const demo = './components/' + id + '.html';
+  const q = (v) => (v ? demo + '?v=' + encodeURIComponent(v) : demo);
   const variants =
     presets.length > 1
       ? presets.map((p) => ({
           k: id + '--' + String(p.name).replace(/\s+/g, '_'),
           label: p.name,
-          url: './playground.html?scene=' + id + '&v=' + encodeURIComponent(p.name)
+          url: q(p.name)
         }))
-      : [{ k: id, label: '默认', url: './playground.html?scene=' + id }];
+      : [{ k: id, label: '默认', url: q() }];
 
-  const snippet =
+  const snippetFor = (presetName) =>
     `<!-- ${d.cn} · 官方场景 ${id}（Unicorn Studio） -->\n` +
     `<div id="scene" style="width:100%;height:100vh"></div>\n` +
     `<script type="module">\n` +
@@ -56,7 +58,7 @@ for (const f of files) {
     `  UnicornStudio.addScene({\n` +
     `    element: document.querySelector('#scene'),\n` +
     `    filePath: './media/scenes/${id}.json',\n` +
-    (presets.length > 1 ? `    variant: '${presets[0].name}',\n` : '') +
+    (presetName ? `    variant: '${presetName}',\n` : '') +
     `    scale: 1,\n` +
     `    dpi: 1.5,\n` +
     `    fps: 60,\n` +
@@ -64,6 +66,11 @@ for (const f of files) {
     `    production: false\n` +
     `  });\n` +
     `</script>`;
+
+  const snippet = snippetFor(presets.length > 1 ? presets[0].name : '');
+  for (const v of variants) {
+    v.src = snippetFor(v.label === '默认' ? '' : v.label);
+  }
 
   // 每个场景一个可独立打开的演示页
   fs.mkdirSync(path.join(ROOT, 'components'), { recursive: true });

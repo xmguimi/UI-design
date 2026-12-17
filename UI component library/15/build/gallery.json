@@ -13,12 +13,14 @@
         {
           "k": "CfwPnlRacOsi59xuzG3T--Light",
           "label": "Light",
-          "url": "./playground.html?scene=CfwPnlRacOsi59xuzG3T&v=Light"
+          "url": "./components/CfwPnlRacOsi59xuzG3T.html?v=Light",
+          "src": "<!-- 便签玻璃卡片陈列 · 官方场景 CfwPnlRacOsi59xuzG3T（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/CfwPnlRacOsi59xuzG3T.json',\n    variant: 'Light',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "CfwPnlRacOsi59xuzG3T--Dark",
           "label": "Dark",
-          "url": "./playground.html?scene=CfwPnlRacOsi59xuzG3T&v=Dark"
+          "url": "./components/CfwPnlRacOsi59xuzG3T.html?v=Dark",
+          "src": "<!-- 便签玻璃卡片陈列 · 官方场景 CfwPnlRacOsi59xuzG3T（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/CfwPnlRacOsi59xuzG3T.json',\n    variant: 'Dark',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         }
       ]
     },
@@ -35,12 +37,14 @@
         {
           "k": "dqMVyKYtYDWc8BJigQbd--Dark",
           "label": "Dark",
-          "url": "./playground.html?scene=dqMVyKYtYDWc8BJigQbd&v=Dark"
+          "url": "./components/dqMVyKYtYDWc8BJigQbd.html?v=Dark",
+          "src": "<!-- 巨型字母透光 · 官方场景 dqMVyKYtYDWc8BJigQbd（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/dqMVyKYtYDWc8BJigQbd.json',\n    variant: 'Dark',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "dqMVyKYtYDWc8BJigQbd--Light",
           "label": "Light",
-          "url": "./playground.html?scene=dqMVyKYtYDWc8BJigQbd&v=Light"
+          "url": "./components/dqMVyKYtYDWc8BJigQbd.html?v=Light",
+          "src": "<!-- 巨型字母透光 · 官方场景 dqMVyKYtYDWc8BJigQbd（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/dqMVyKYtYDWc8BJigQbd.json',\n    variant: 'Light',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         }
       ]
     },
@@ -57,27 +61,32 @@
         {
           "k": "FhowFUPusel0qUhzu05v--Variant_1",
           "label": "Variant 1",
-          "url": "./playground.html?scene=FhowFUPusel0qUhzu05v&v=Variant%201"
+          "url": "./components/FhowFUPusel0qUhzu05v.html?v=Variant%201",
+          "src": "<!-- 字体发布主视觉 · 官方场景 FhowFUPusel0qUhzu05v（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/FhowFUPusel0qUhzu05v.json',\n    variant: 'Variant 1',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "FhowFUPusel0qUhzu05v--Variant_2",
           "label": "Variant 2",
-          "url": "./playground.html?scene=FhowFUPusel0qUhzu05v&v=Variant%202"
+          "url": "./components/FhowFUPusel0qUhzu05v.html?v=Variant%202",
+          "src": "<!-- 字体发布主视觉 · 官方场景 FhowFUPusel0qUhzu05v（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/FhowFUPusel0qUhzu05v.json',\n    variant: 'Variant 2',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "FhowFUPusel0qUhzu05v--Variant_3",
           "label": "Variant 3",
-          "url": "./playground.html?scene=FhowFUPusel0qUhzu05v&v=Variant%203"
+          "url": "./components/FhowFUPusel0qUhzu05v.html?v=Variant%203",
+          "src": "<!-- 字体发布主视觉 · 官方场景 FhowFUPusel0qUhzu05v（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/FhowFUPusel0qUhzu05v.json',\n    variant: 'Variant 3',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "FhowFUPusel0qUhzu05v--Variant_4",
           "label": "Variant 4",
-          "url": "./playground.html?scene=FhowFUPusel0qUhzu05v&v=Variant%204"
+          "url": "./components/FhowFUPusel0qUhzu05v.html?v=Variant%204",
+          "src": "<!-- 字体发布主视觉 · 官方场景 FhowFUPusel0qUhzu05v（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/FhowFUPusel0qUhzu05v.json',\n    variant: 'Variant 4',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "FhowFUPusel0qUhzu05v--Variant_5",
           "label": "Variant 5",
-          "url": "./playground.html?scene=FhowFUPusel0qUhzu05v&v=Variant%205"
+          "url": "./components/FhowFUPusel0qUhzu05v.html?v=Variant%205",
+          "src": "<!-- 字体发布主视觉 · 官方场景 FhowFUPusel0qUhzu05v（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/FhowFUPusel0qUhzu05v.json',\n    variant: 'Variant 5',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         }
       ]
     },
@@ -94,12 +103,14 @@
         {
           "k": "IQKMZRutsvWenDwJfQNs--Dark",
           "label": "Dark",
-          "url": "./playground.html?scene=IQKMZRutsvWenDwJfQNs&v=Dark"
+          "url": "./components/IQKMZRutsvWenDwJfQNs.html?v=Dark",
+          "src": "<!-- 渐变标题首屏 · 官方场景 IQKMZRutsvWenDwJfQNs（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/IQKMZRutsvWenDwJfQNs.json',\n    variant: 'Dark',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "IQKMZRutsvWenDwJfQNs--Light",
           "label": "Light",
-          "url": "./playground.html?scene=IQKMZRutsvWenDwJfQNs&v=Light"
+          "url": "./components/IQKMZRutsvWenDwJfQNs.html?v=Light",
+          "src": "<!-- 渐变标题首屏 · 官方场景 IQKMZRutsvWenDwJfQNs（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/IQKMZRutsvWenDwJfQNs.json',\n    variant: 'Light',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         }
       ]
     },
@@ -126,22 +137,26 @@
         {
           "k": "NDjfGCsxfrilgHa67q9I--Alpine_Slate",
           "label": "Alpine Slate",
-          "url": "./playground.html?scene=NDjfGCsxfrilgHa67q9I&v=Alpine%20Slate"
+          "url": "./components/NDjfGCsxfrilgHa67q9I.html?v=Alpine%20Slate",
+          "src": "<!-- 地形杂志海报 · 官方场景 NDjfGCsxfrilgHa67q9I（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/NDjfGCsxfrilgHa67q9I.json',\n    variant: 'Alpine Slate',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "NDjfGCsxfrilgHa67q9I--Signal_Vermilion",
           "label": "Signal Vermilion",
-          "url": "./playground.html?scene=NDjfGCsxfrilgHa67q9I&v=Signal%20Vermilion"
+          "url": "./components/NDjfGCsxfrilgHa67q9I.html?v=Signal%20Vermilion",
+          "src": "<!-- 地形杂志海报 · 官方场景 NDjfGCsxfrilgHa67q9I（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/NDjfGCsxfrilgHa67q9I.json',\n    variant: 'Signal Vermilion',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "NDjfGCsxfrilgHa67q9I--Glacier_Cobalt",
           "label": "Glacier Cobalt",
-          "url": "./playground.html?scene=NDjfGCsxfrilgHa67q9I&v=Glacier%20Cobalt"
+          "url": "./components/NDjfGCsxfrilgHa67q9I.html?v=Glacier%20Cobalt",
+          "src": "<!-- 地形杂志海报 · 官方场景 NDjfGCsxfrilgHa67q9I（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/NDjfGCsxfrilgHa67q9I.json',\n    variant: 'Glacier Cobalt',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "NDjfGCsxfrilgHa67q9I--Nocturne_Brass",
           "label": "Nocturne Brass",
-          "url": "./playground.html?scene=NDjfGCsxfrilgHa67q9I&v=Nocturne%20Brass"
+          "url": "./components/NDjfGCsxfrilgHa67q9I.html?v=Nocturne%20Brass",
+          "src": "<!-- 地形杂志海报 · 官方场景 NDjfGCsxfrilgHa67q9I（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/NDjfGCsxfrilgHa67q9I.json',\n    variant: 'Nocturne Brass',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         }
       ]
     },
@@ -198,12 +213,14 @@
         {
           "k": "XYEFdcTEXqbE58UYOsQW--East_Morning",
           "label": "East Morning",
-          "url": "./playground.html?scene=XYEFdcTEXqbE58UYOsQW&v=East%20Morning"
+          "url": "./components/XYEFdcTEXqbE58UYOsQW.html?v=East%20Morning",
+          "src": "<!-- 光折射首屏 · 官方场景 XYEFdcTEXqbE58UYOsQW（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/XYEFdcTEXqbE58UYOsQW.json',\n    variant: 'East Morning',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         },
         {
           "k": "XYEFdcTEXqbE58UYOsQW--West_Spectrum",
           "label": "West Spectrum",
-          "url": "./playground.html?scene=XYEFdcTEXqbE58UYOsQW&v=West%20Spectrum"
+          "url": "./components/XYEFdcTEXqbE58UYOsQW.html?v=West%20Spectrum",
+          "src": "<!-- 光折射首屏 · 官方场景 XYEFdcTEXqbE58UYOsQW（Unicorn Studio） -->\n<div id=\"scene\" style=\"width:100%;height:100vh\"></div>\n<script type=\"module\">\n  import * as UnicornStudio from './sdk/unicornStudio.js';\n\n  UnicornStudio.addScene({\n    element: document.querySelector('#scene'),\n    filePath: './media/scenes/XYEFdcTEXqbE58UYOsQW.json',\n    variant: 'West Spectrum',\n    scale: 1,\n    dpi: 1.5,\n    fps: 60,\n    lazyLoad: false,\n    production: false\n  });\n</script>"
         }
       ]
     },

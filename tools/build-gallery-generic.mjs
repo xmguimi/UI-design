@@ -115,8 +115,10 @@ const html = `<!DOCTYPE html>
     .join('');
 
   function demoUrl(k, url, bust) {
-    if (url) return new URL(url + (bust ? '?t=' + Date.now() : ''), location.href).href;
-    return new URL('./playground.html?c=' + encodeURIComponent(k) + (bust ? '&t=' + Date.now() : ''), location.href).href;
+    const u = url ? new URL(url, location.href) : new URL('./playground.html?c=' + encodeURIComponent(k), location.href);
+    if (!url && bust) u.searchParams.set('t', String(Date.now()));
+    if (url && bust) u.searchParams.set('t', String(Date.now()));
+    return u.href;
   }
 
   function makeFrame(stage, it) {
