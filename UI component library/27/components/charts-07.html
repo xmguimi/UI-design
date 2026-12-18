@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>热力图 · Tabler</title>
+<link rel="stylesheet" href="../vendor/tabler.min.css">
+<style>
+  html,body{margin:0;background:#f6f8fb}
+  body{padding:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .demo-wrap{max-width:900px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demo-wrap"><div class="p-6 w-full"><div class="card"><div class="card-body"><div id="chart-activity-heatmap" class="position-relative" role="img" aria-label="Heatmap chart example"></div><style>
+  :root {
+    --chart-activity-heatmap-color-0: color-mix(in srgb, transparent, var(--tblr-green) 100%);
+    --chart-activity-heatmap-color-1: color-mix(in srgb, transparent, var(--tblr-green) 100%);
+    --chart-activity-heatmap-color-2: color-mix(in srgb, transparent, var(--tblr-green) 100%);
+    --chart-activity-heatmap-color-3: color-mix(in srgb, transparent, var(--tblr-green) 100%);
+    --chart-activity-heatmap-color-4: color-mix(in srgb, transparent, var(--tblr-green) 100%);
+    --chart-activity-heatmap-color-5: color-mix(in srgb, transparent, var(--tblr-green) 100%);
+    --chart-activity-heatmap-color-6: color-mix(in srgb, transparent, var(--tblr-green) 100%);
+  }
+</style></div></div></div></div>
+<script src="../vendor/libs/apexcharts.min.js"></script>
+<script>(function(){const chartKey = "chart-activity-heatmap";
+const elementId = "chart-activity-heatmap";
+const config = {"chart":{"id":"activity-heatmap","type":"heatmap","fontFamily":"inherit","height":240,"parentHeightOffset":0,"toolbar":{"show":false},"animations":{"enabled":false}},"plotOptions":{"heatmap":{"radius":3}},"dataLabels":{"enabled":false},"series":[{"name":"Mon","data":[{"x":"W1","y":2},{"x":"W2","y":4},{"x":"W3","y":0},{"x":"W4","y":6},{"x":"W5","y":3},{"x":"W6","y":8},{"x":"W7","y":1},{"x":"W8","y":5},{"x":"W9","y":7},{"x":"W10","y":2}]},{"name":"Tue","data":[{"x":"W1","y":5},{"x":"W2","y":1},{"x":"W3","y":7},{"x":"W4","y":3},{"x":"W5","y":9},{"x":"W6","y":2},{"x":"W7","y":6},{"x":"W8","y":0},{"x":"W9","y":4},{"x":"W10","y":8}]},{"name":"Wed","data":[{"x":"W1","y":8},{"x":"W2","y":6},{"x":"W3","y":2},{"x":"W4","y":9},{"x":"W5","y":4},{"x":"W6","y":1},{"x":"W7","y":7},{"x":"W8","y":3},{"x":"W9","y":5},{"x":"W10","y":0}]},{"name":"Thu","data":[{"x":"W1","y":1},{"x":"W2","y":9},{"x":"W3","y":4},{"x":"W4","y":2},{"x":"W5","y":7},{"x":"W6","y":5},{"x":"W7","y":0},{"x":"W8","y":8},{"x":"W9","y":3},{"x":"W10","y":6}]},{"name":"Fri","data":[{"x":"W1","y":6},{"x":"W2","y":3},{"x":"W3","y":9},{"x":"W4","y":1},{"x":"W5","y":5},{"x":"W6","y":7},{"x":"W7","y":4},{"x":"W8","y":2},{"x":"W9","y":8},{"x":"W10","y":1}]},{"name":"Sat","data":[{"x":"W1","y":0},{"x":"W2","y":2},{"x":"W3","y":1},{"x":"W4","y":3},{"x":"W5","y":0},{"x":"W6","y":2},{"x":"W7","y":1},{"x":"W8","y":0},{"x":"W9","y":2},{"x":"W10","y":1}]},{"name":"Sun","data":[{"x":"W1","y":1},{"x":"W2","y":0},{"x":"W3","y":2},{"x":"W4","y":0},{"x":"W5","y":1},{"x":"W6","y":3},{"x":"W7","y":0},{"x":"W8","y":1},{"x":"W9","y":0},{"x":"W10","y":2}]}],"grid":{"padding":{"top":-20,"right":0,"left":-4,"bottom":-4},"strokeDashArray":4},"xaxis":{"labels":{"padding":0},"tooltip":{"enabled":false}},"yaxis":{"labels":{"padding":4}},"colors":["var(--chart-activity-heatmap-color-0)","var(--chart-activity-heatmap-color-1)","var(--chart-activity-heatmap-color-2)","var(--chart-activity-heatmap-color-3)","var(--chart-activity-heatmap-color-4)","var(--chart-activity-heatmap-color-5)","var(--chart-activity-heatmap-color-6)"],"legend":{"show":false}};
+const xFormatter = undefined;
+const yFormatter = undefined;
+
+					window.tabler_chart ??= {};
+
+					const isEmpty = (val) => val == null || Number.isNaN(val);
+
+					const formatters = {
+						thousands: (val) => (isEmpty(val) ? '' : val.toLocaleString('en-US')),
+						'suffix-k': (val) => (isEmpty(val) ? '' : val + 'K'),
+					};
+
+					// Heatmap and treemap shade each cell by computing off the literal base color in JS
+					// (light -> full color-mix by value), unlike other chart types where the
+					// SVG `fill` attribute just holds `var(--chart-...)` and the browser paints
+					// it directly. A raw var()/color-mix() string can't be parsed by that color
+					// math, so it falls back to gray — and ApexCharts' heatmap parser only
+					// accepts hex, not rgb()/rgba() either. Probing a real element's computed
+					// `color` resolves var()/color-mix() (Chromium serializes it as a CSS Color 4
+					// `color(srgb ...)` string), then a 1x1 canvas round-trip converts that to hex.
+					function resolveCssVar(value) {
+						if (typeof value !== 'string' || !value.includes('var(')) return value;
+						const probe = document.createElement('span');
+						probe.style.cssText = 'position:absolute;visibility:hidden';
+						probe.style.color = value;
+						document.body.appendChild(probe);
+						const resolved = getComputedStyle(probe).color;
+						probe.remove();
+						if (!resolved) return value;
+
+						const canvas = document.createElement('canvas');
+						canvas.width = canvas.height = 1;
+						const ctx = canvas.getContext('2d');
+						ctx.fillStyle = resolved;
+						ctx.fillRect(0, 0, 1, 1);
+						const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+						return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+					}
+
+					function initChart() {
+						if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+							config.chart = { ...config.chart, animations: { enabled: false } };
+						}
+
+						if (Object.hasOwn(formatters, xFormatter) && config.xaxis?.labels) {
+							config.xaxis.labels.formatter = formatters[xFormatter];
+						}
+
+						if (Object.hasOwn(formatters, yFormatter) && config.yaxis?.labels) {
+							config.yaxis.labels.formatter = formatters[yFormatter];
+						}
+
+						if ((config.chart?.type === 'heatmap' || config.chart?.type === 'treemap') && Array.isArray(config.colors)) {
+							config.colors = config.colors.map(resolveCssVar);
+						}
+
+						window.ApexCharts &&
+							(window.tabler_chart[chartKey] = new ApexCharts(document.getElementById(elementId), config)).render();
+					}
+
+					document.readyState !== 'loading' ? initChart() : document.addEventListener('DOMContentLoaded', initChart, { once: true });
+				})();</script>
+<script src="../vendor/tabler.min.js"></script>
+</body>
+</html>

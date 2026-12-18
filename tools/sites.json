@@ -380,5 +380,22 @@
     "mark": "T",
     "thumb": "assets/thumbs/26.jpg",
     "gallery": "static"
+  },
+  {
+    "id": "27",
+    "title": "Tabler",
+    "url": "https://tabler.io",
+    "external": false,
+    "desc": "Tabler 1.8.4 官方文档的 214 个组件示例，纯 HTML+CSS（MIT），本地自带 CSS/JS 离线可跑，卡片直接渲染、点开看完整代码可复制。",
+    "tags": [
+      "HTML",
+      "CSS",
+      "214 示例",
+      "MIT"
+    ],
+    "cat": "组件库",
+    "mark": "T",
+    "thumb": "assets/thumbs/27.jpg",
+    "gallery": "static"
   }
 ]

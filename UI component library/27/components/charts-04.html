@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面积图 · Tabler</title>
+<link rel="stylesheet" href="../vendor/tabler.min.css">
+<style>
+  html,body{margin:0;background:#f6f8fb}
+  body{padding:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .demo-wrap{max-width:900px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demo-wrap"><div class="p-6 w-full"><div class="card"><div class="card-body"><div id="chart-demo-area" class="position-relative" role="img" aria-label="Area chart example"></div><style>
+  :root {
+    --chart-demo-area-color-0: color-mix(in srgb, transparent, var(--tblr-primary) 100%);
+    --chart-demo-area-fill-0: color-mix(in srgb, transparent, var(--tblr-primary) 16%);
+    --chart-demo-area-color-1: color-mix(in srgb, transparent, var(--tblr-purple) 100%);
+    --chart-demo-area-fill-1: color-mix(in srgb, transparent, var(--tblr-purple) 16%);
+  }
+</style></div></div></div></div>
+<script src="../vendor/libs/apexcharts.min.js"></script>
+<script>(function(){const chartKey = "chart-demo-area";
+const elementId = "chart-demo-area";
+const config = {"chart":{"id":"demo-area","type":"area","fontFamily":"inherit","height":240,"parentHeightOffset":0,"toolbar":{"show":false},"animations":{"enabled":false}},"dataLabels":{"enabled":false},"fill":{"colors":["var(--chart-demo-area-fill-0)","var(--chart-demo-area-fill-1)"],"type":"solid"},"stroke":{"width":2,"lineCap":"round","curve":"smooth"},"series":[{"name":"New users","data":[312,287,341,368,355,402,421]},{"name":"Returning users","data":[180,176,195,210,204,231,244]}],"grid":{"padding":{"top":-20,"right":0,"left":-4,"bottom":-4},"strokeDashArray":4},"xaxis":{"labels":{"padding":0},"tooltip":{"enabled":false},"axisBorder":{"show":false},"type":"datetime"},"yaxis":{"labels":{"padding":4}},"labels":["2020-06-20","2020-06-21","2020-06-22","2020-06-23","2020-06-24","2020-06-25","2020-06-26"],"colors":["var(--chart-demo-area-color-0)","var(--chart-demo-area-color-1)"],"legend":{"show":true,"position":"bottom","offsetY":12,"markers":{"size":5,"strokeWidth":0,"shape":"circle"},"itemMargin":{"horizontal":8,"vertical":8}}};
+const xFormatter = undefined;
+const yFormatter = undefined;
+
+					window.tabler_chart ??= {};
+
+					const isEmpty = (val) => val == null || Number.isNaN(val);
+
+					const formatters = {
+						thousands: (val) => (isEmpty(val) ? '' : val.toLocaleString('en-US')),
+						'suffix-k': (val) => (isEmpty(val) ? '' : val + 'K'),
+					};
+
+					// Heatmap and treemap shade each cell by computing off the literal base color in JS
+					// (light -> full color-mix by value), unlike other chart types where the
+					// SVG `fill` attribute just holds `var(--chart-...)` and the browser paints
+					// it directly. A raw var()/color-mix() string can't be parsed by that color
+					// math, so it falls back to gray — and ApexCharts' heatmap parser only
+					// accepts hex, not rgb()/rgba() either. Probing a real element's computed
+					// `color` resolves var()/color-mix() (Chromium serializes it as a CSS Color 4
+					// `color(srgb ...)` string), then a 1x1 canvas round-trip converts that to hex.
+					function resolveCssVar(value) {
+						if (typeof value !== 'string' || !value.includes('var(')) return value;
+						const probe = document.createElement('span');
+						probe.style.cssText = 'position:absolute;visibility:hidden';
+						probe.style.color = value;
+						document.body.appendChild(probe);
+						const resolved = getComputedStyle(probe).color;
+						probe.remove();
+						if (!resolved) return value;
+
+						const canvas = document.createElement('canvas');
+						canvas.width = canvas.height = 1;
+						const ctx = canvas.getContext('2d');
+						ctx.fillStyle = resolved;
+						ctx.fillRect(0, 0, 1, 1);
+						const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+						return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+					}
+
+					function initChart() {
+						if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+							config.chart = { ...config.chart, animations: { enabled: false } };
+						}
+
+						if (Object.hasOwn(formatters, xFormatter) && config.xaxis?.labels) {
+							config.xaxis.labels.formatter = formatters[xFormatter];
+						}
+
+						if (Object.hasOwn(formatters, yFormatter) && config.yaxis?.labels) {
+							config.yaxis.labels.formatter = formatters[yFormatter];
+						}
+
+						if ((config.chart?.type === 'heatmap' || config.chart?.type === 'treemap') && Array.isArray(config.colors)) {
+							config.colors = config.colors.map(resolveCssVar);
+						}
+
+						window.ApexCharts &&
+							(window.tabler_chart[chartKey] = new ApexCharts(document.getElementById(elementId), config)).render();
+					}
+
+					document.readyState !== 'loading' ? initChart() : document.addEventListener('DOMContentLoaded', initChart, { once: true });
+				})();</script>
+<script src="../vendor/tabler.min.js"></script>
+</body>
+</html>

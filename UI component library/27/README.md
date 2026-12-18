@@ -1,0 +1,59 @@
+# 27 · Tabler 组件示例画廊
+
+Tabler 是开源的 Bootstrap 系后台管理 UI 框架（MIT）。这里没放外链、也没放截图，而是把 Tabler 官方文档里的 **214 个组件示例原样拷回本地**，每个示例都是一个能独立打开的 HTML 页面，CSS/JS 也一起拷回来了，断网也能跑。
+
+## 目录结构
+
+```
+27/
+├── components/          # 214 个独立示例页，每个 = Tabler CSS + 该示例的原始 HTML
+├── build/gallery.json   # 生成用数据（名称/简介/分类/源码）
+├── vendor/
+│   ├── tabler.min.css   # @tabler/core 1.8.4（MIT），772KB
+│   ├── tabler.min.js    # 弹窗/下拉/标签页等交互
+│   └── libs/apexcharts.min.js   # charts 页的图表库
+├── site/                # 画廊页（index.html + data.js）
+└── README.md
+```
+
+## 怎么用
+
+1. 打开画廊 `site/index.html`，每张卡就是一个正在运行的真实组件（iframe 里跑的就是 `components/*.html`）。
+2. 点卡片 → 弹层里左边全尺寸运行，右边是**完整可复制的 HTML**，含需要的 `<script>` 交互代码。
+3. 想单独用某个示例：直接拿 `components/<组件>.html`，或把弹层源码粘进自己的 Tabler 项目。
+
+## 覆盖范围（5 组 / 214 个）
+
+| 分组 | 页面 | 数量 |
+| --- | --- | --- |
+| 基础控件 | buttons / avatars / badges / icons | 66 |
+| 容器 | cards | 29 |
+| 反馈 | alerts / progress / spinners / modals / tooltips | 41 |
+| 导航 | dropdowns / pagination / tabs / steps | 30 |
+| 数据展示 | tables / timeline / datagrid / charts | 48 |
+
+## 最小引入方式
+
+```html
+<link rel="stylesheet" href="vendor/tabler.min.css">
+<body class="antialiased">
+  <button class="btn btn-primary">Button</button>
+</body>
+<script src="vendor/tabler.min.js"></script>
+```
+
+弹窗、下拉、标签页这些带交互的组件必须引 `tabler.min.js`；charts 组额外引 `vendor/libs/apexcharts.min.js`。
+
+## 重建
+
+```powershell
+cd dawnui
+node tools/fetch27.mjs              # 抓官方文档示例 → components/ + build/gallery.json
+node tools/build-gallery-generic.mjs 27   # 生成 site/
+```
+
+`fetch27.mjs` 用 cheerio 解析 `tabler.io/docs/components/<slug>` 里的 `div.example`（预览）与 `div.docs-example-code`（源码）配对，缓存原始页在 `dawnui/src27/`，改命名规则不用重新联网。
+
+## 版权
+
+Tabler 采用 MIT 许可，示例代码可自由商用；本目录仅做离线收录与中文整理，未改动组件结构与视觉。
