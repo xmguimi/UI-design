@@ -8,23 +8,23 @@ const SRC = path.join(REPO, 'src27');
 
 const PAGES = [
   ['buttons', '按钮', '基础控件'],
-  ['cards', '卡片', '容器'],
+  ['cards', '卡片', '后台组件 Admin'],
   ['alerts', '提示条', '反馈'],
   ['avatars', '头像', '基础控件'],
   ['badges', '徽标', '基础控件'],
   ['dropdowns', '下拉菜单', '导航'],
   ['modals', '弹窗', '反馈'],
   ['pagination', '分页', '导航'],
-  ['progress', '进度条', '反馈'],
-  ['spinners', '加载指示', '反馈'],
-  ['tables', '表格', '数据展示'],
+  ['progress', '进度条', '后台组件 Admin'],
+  ['spinners', '加载指示', '基础控件'],
+  ['tables', '表格', '后台组件 Admin'],
   ['tabs', '标签页', '导航'],
   ['tooltips', '气泡提示', '反馈'],
-  ['timeline', '时间线', '数据展示'],
-  ['steps', '步骤条', '导航'],
+  ['timeline', '时间线', '后台组件 Admin'],
+  ['steps', '步骤条', '后台组件 Admin'],
   ['icons', '图标', '基础控件'],
-  ['datagrid', '数据网格', '数据展示'],
-  ['charts', '图表', '数据展示']
+  ['datagrid', '数据网格', '后台组件 Admin'],
+  ['charts', '图表', '后台组件 Admin']
 ];
 
 // 修饰词 → 中文
@@ -237,9 +237,10 @@ for (const [slug, cn, cat] of PAGES) {
 <title>${compCn} · Tabler</title>
 <link rel="stylesheet" href="../vendor/tabler.min.css">
 <style>
-  html,body{margin:0;background:#f6f8fb}
-  body{padding:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  .demo-wrap{max-width:900px;margin:0 auto}
+  html,body{margin:0;height:100%;background:#f6f8fb}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .demo-wrap{min-height:100vh;display:grid;place-items:center;padding:26px;box-sizing:border-box}
+  .demo-wrap > *{max-width:100%}
 </style>
 </head>
 <body>
@@ -272,7 +273,7 @@ ${scripts}
 
 const payload = {
   items,
-  cats: [...cats].map(([key, cn]) => ({ key, cn })),
+  cats: [...cats.keys()].map((k) => ({ key: k, cn: k })),
   note: 'Tabler 1.8.4（MIT）官方文档示例，本地跑的是 Tabler 自带的 CSS/JS，离线可用；弹层里是完整 HTML，直接复制。'
 };
 // 同页重名加序号
