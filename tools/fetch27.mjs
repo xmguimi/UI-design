@@ -271,10 +271,26 @@ ${scripts}
   console.log(`${slug}: ${n} examples`);
 }
 
+const dashPath = path.join(ROOT, 'pages', 'dashboard.html');
+if (fs.existsSync(dashPath)) {
+  const dash = fs.readFileSync(dashPath, 'utf8');
+  items.unshift({
+    key: 'full-dashboard',
+    name: 'dashboard',
+    compCn: '整页后台 · Dashboard',
+    descCn: 'Tabler 官方 dashboard 整页模板（欢迎卡、KPI 卡、折线/环形/柱状图、侧栏导航、顶部菜单），本地自带 CSS/JS 与图表库，缩放看整页效果。',
+    cat: '整页后台',
+    catCn: '整页后台',
+    url: './pages/dashboard.html',
+    src: dash
+  });
+  cats.set('整页后台', 1);
+}
+
 const payload = {
   items,
-  cats: [...cats.keys()].map((k) => ({ key: k, cn: k })),
-  note: 'Tabler 1.8.4（MIT）官方文档示例，本地跑的是 Tabler 自带的 CSS/JS，离线可用；弹层里是完整 HTML，直接复制。'
+  cats: ['整页后台', ...[...cats.keys()].filter((k) => k !== '整页后台')].map((k) => ({ key: k, cn: k })),
+  note: 'Tabler 1.8.4（MIT）官方文档示例 + 一张官方 dashboard 整页模板，本地跑的是 Tabler 自带的 CSS/JS，离线可用；弹层里是完整 HTML，直接复制。'
 };
 // 同页重名加序号
 const seen = new Map();
