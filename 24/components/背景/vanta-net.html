@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta 网格</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }
+  #v { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="v"></div>
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/vanta.net.min.js"></script>
+<script>
+  VANTA.NET({
+    el: '#v',
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 120,
+    minWidth: 120,
+    scale: 1,
+    scaleMobile: 1,
+    color: 4868682,
+    backgroundColor: 328966,
+    points: 10,
+    maxDistance: 22,
+    spacing: 18,
+    showDots: true
+  });
+</script>
+</body>
+</html>

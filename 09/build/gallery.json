@@ -1,0 +1,423 @@
+{
+ "note": "共 36 个 Animista 生成的纯 CSS 动画：加载、强调、入场、退场、文字五组。",
+ "cats": [
+  {
+   "key": "加载",
+   "cn": "加载"
+  },
+  {
+   "key": "强调",
+   "cn": "强调"
+  },
+  {
+   "key": "入场",
+   "cn": "入场"
+  },
+  {
+   "key": "退场",
+   "cn": "退场"
+  },
+  {
+   "key": "文字",
+   "cn": "文字"
+  }
+ ],
+ "items": [
+  {
+   "cat": "加载",
+   "catCn": "加载",
+   "key": "animista_loader-bar",
+   "comp": "animista",
+   "name": "loader bar",
+   "compCn": "loader bar",
+   "descCn": "细长进度条左右循环滑动",
+   "url": "components/加载/animista_loader-bar.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>进度条 · loader-bar</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .bar{width:96px;height:4px;border-radius:2px;background:#eee;overflow:hidden;position:relative;}.bar i{position:absolute;inset:0;width:60%;background:#111;border-radius:2px}\n  @keyframes loader-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }\n  .bar i { animation: loader-bar 1.4s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"bar\"><i></i></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "加载",
+   "catCn": "加载",
+   "key": "animista_loader-pulse",
+   "comp": "animista",
+   "name": "loader pulse",
+   "compCn": "loader pulse",
+   "descCn": "双圆点交替缩放脉冲",
+   "url": "components/加载/animista_loader-pulse.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>三点脉动 · loader-pulse</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#111;display:block}\n  @keyframes loader-pulse { 0%,80%,100% { transform: scale(.5); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }\n  .dots i { animation: loader-pulse 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"dots\"><i></i><i></i><i></i></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "加载",
+   "catCn": "加载",
+   "key": "animista_loader-spin",
+   "comp": "animista",
+   "name": "loader spin",
+   "compCn": "loader spin",
+   "descCn": "整圈旋转的加载指示器",
+   "url": "components/加载/animista_loader-spin.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>旋转环 · loader-spin</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .ring{width:44px;height:44px;border-radius:50%;border:3px solid #e3e3e3;border-top-color:#111;}\n  @keyframes loader-spin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }\n  .ring { animation: loader-spin .9s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"ring\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_bounce",
+   "comp": "animista",
+   "name": "bounce",
+   "compCn": "bounce",
+   "descCn": "元素原地上下弹跳",
+   "url": "components/强调/animista_bounce.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>上下弹跳 · bounce</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes bounce { 0%,20%,53%,100% { transform: translateY(0); } 40%,43% { transform: translateY(-22px); } 70% { transform: translateY(-10px); } 90% { transform: translateY(-4px); } }\n  .box { animation: bounce 1.4s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_heartbeat",
+   "comp": "animista",
+   "name": "heartbeat",
+   "compCn": "heartbeat",
+   "descCn": "心跳式两次快速放大再回落",
+   "url": "components/强调/animista_heartbeat.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>心跳 · heartbeat</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes heartbeat { 0%,100% { transform: scale(1); } 14% { transform: scale(1.18); } 28% { transform: scale(1); } 42% { transform: scale(1.18); } 70% { transform: scale(1); } }\n  .box { animation: heartbeat 1.4s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_jello-horizontal",
+   "comp": "animista",
+   "name": "jello horizontal",
+   "compCn": "jello horizontal",
+   "descCn": "水平方向果冻式左右晃",
+   "url": "components/强调/animista_jello-horizontal.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>果冻摇摆 · jello-horizontal</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes jello-horizontal { 0%,100% { transform: scale3d(1,1,1); } 30% { transform: scale3d(1.25,.75,1); } 40% { transform: scale3d(.75,1.25,1); } 50% { transform: scale3d(1.15,.85,1); } 65% { transform: scale3d(.95,1.05,1); } 75% { transform: scale3d(1.05,.95,1); } }\n  .box { animation: jello-horizontal 1.1s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_pulsate",
+   "comp": "animista",
+   "name": "pulsate",
+   "compCn": "pulsate",
+   "descCn": "缓慢放大缩小呼吸",
+   "url": "components/强调/animista_pulsate.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>呼吸脉动 · pulsate</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes pulsate { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: .7; } }\n  .box { animation: pulsate 1.6s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_shake-horizontal",
+   "comp": "animista",
+   "name": "shake horizontal",
+   "compCn": "shake horizontal",
+   "descCn": "水平方向高频抖动",
+   "url": "components/强调/animista_shake-horizontal.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>水平抖动 · shake-horizontal</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes shake-horizontal { 0%,100% { transform: translateX(0); } 10%,30%,50%,70% { transform: translateX(-10px); } 20%,40%,60%,80% { transform: translateX(10px); } }\n  .box { animation: shake-horizontal .9s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_shake-vertical",
+   "comp": "animista",
+   "name": "shake vertical",
+   "compCn": "shake vertical",
+   "descCn": "垂直方向高频抖动",
+   "url": "components/强调/animista_shake-vertical.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>垂直抖动 · shake-vertical</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes shake-vertical { 0%,100% { transform: translateY(0); } 10%,30%,50%,70% { transform: translateY(-10px); } 20%,40%,60%,80% { transform: translateY(10px); } }\n  .box { animation: shake-vertical .9s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_swing",
+   "comp": "animista",
+   "name": "swing",
+   "compCn": "swing",
+   "descCn": "绕顶部支点左右摆动",
+   "url": "components/强调/animista_swing.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>秋千摆动 · swing</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes swing { 20% { transform: rotate(15deg); } 40% { transform: rotate(-10deg); } 60% { transform: rotate(5deg); } 80% { transform: rotate(-5deg); } 100% { transform: rotate(0deg); } }\n  .box { animation: swing 1.4s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_vibrate",
+   "comp": "animista",
+   "name": "vibrate",
+   "compCn": "vibrate",
+   "descCn": "极小幅高频颤动，用于错误提示",
+   "url": "components/强调/animista_vibrate.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>高频震动 · vibrate</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes vibrate { 0%,100% { transform: translate(0); } 10% { transform: translate(-2px,-2px); } 20% { transform: translate(2px,0); } 30% { transform: translate(0,2px); } 40% { transform: translate(-2px,0); } 50% { transform: translate(2px,-2px); } 60% { transform: translate(-2px,2px); } 70% { transform: translate(2px,2px); } 80% { transform: translate(-2px,-2px); } 90% { transform: translate(2px,0); } }\n  .box { animation: vibrate .6s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "强调",
+   "catCn": "强调",
+   "key": "animista_wobble-hor-bottom",
+   "comp": "animista",
+   "name": "wobble hor bottom",
+   "compCn": "wobble hor bottom",
+   "descCn": "从底部支点左右摇晃",
+   "url": "components/强调/animista_wobble-hor-bottom.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>底部摇晃 · wobble-hor-bottom</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes wobble-hor-bottom { 0%,100% { transform: translateX(0); transform-origin: 50% 50%; } 15% { transform: translateX(-30px) rotate(-6deg); } 30% { transform: translateX(15px) rotate(6deg); } 45% { transform: translateX(-15px) rotate(-3.6deg); } 60% { transform: translateX(9px) rotate(2.4deg); } 75% { transform: translateX(-6px) rotate(-1.2deg); } }\n  .box { animation: wobble-hor-bottom 1.1s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_bounce-in",
+   "comp": "animista",
+   "name": "bounce in",
+   "compCn": "bounce in",
+   "descCn": "从远处弹跳着放大入场",
+   "url": "components/入场/animista_bounce-in.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>弹跳入场 · bounce-in</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes bounce-in { 0% { transform: scale(.3); opacity: 0; } 20% { transform: scale(1.1); opacity: 1; } 40% { transform: scale(.9); } 60% { transform: scale(1.03); } 80% { transform: scale(.97); } 100% { transform: scale(1); } }\n  .box { animation: bounce-in 1.6s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_fade-in-bottom",
+   "comp": "animista",
+   "name": "fade in bottom",
+   "compCn": "fade in bottom",
+   "descCn": "从下方淡入并上移到位",
+   "url": "components/入场/animista_fade-in-bottom.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>底部淡入 · fade-in-bottom</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes fade-in-bottom { 0% { transform: translateY(50px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }\n  .box { animation: fade-in-bottom 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_fade-in",
+   "comp": "animista",
+   "name": "fade in",
+   "compCn": "fade in",
+   "descCn": "纯透明度淡入",
+   "url": "components/入场/animista_fade-in.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>淡入 · fade-in</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }\n  .box { animation: fade-in 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_flip-in-hor-bottom",
+   "comp": "animista",
+   "name": "flip in hor bottom",
+   "compCn": "flip in hor bottom",
+   "descCn": "绕水平轴由下向上翻转出现",
+   "url": "components/入场/animista_flip-in-hor-bottom.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>水平翻转 · flip-in-hor-bottom</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes flip-in-hor-bottom { 0% { transform: rotateX(80deg); opacity: 0; } 100% { transform: rotateX(0deg); opacity: 1; } }\n  .box { animation: flip-in-hor-bottom 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_puff-in-center",
+   "comp": "animista",
+   "name": "puff in center",
+   "compCn": "puff in center",
+   "descCn": "从中心由小到大散开出现",
+   "url": "components/入场/animista_puff-in-center.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>中心膨胀 · puff-in-center</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes puff-in-center { 0% { transform: scale(2); filter: blur(4px); opacity: 0; } 100% { transform: scale(1); filter: blur(0); opacity: 1; } }\n  .box { animation: puff-in-center 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_rotate-in-center",
+   "comp": "animista",
+   "name": "rotate in center",
+   "compCn": "rotate in center",
+   "descCn": "绕中心旋转同时放大出现",
+   "url": "components/入场/animista_rotate-in-center.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>旋转入场 · rotate-in-center</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes rotate-in-center { 0% { transform: rotate(-360deg); opacity: 0; } 100% { transform: rotate(0deg); opacity: 1; } }\n  .box { animation: rotate-in-center 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_scale-in-center",
+   "comp": "animista",
+   "name": "scale in center",
+   "compCn": "scale in center",
+   "descCn": "从中心缩放展开出现",
+   "url": "components/入场/animista_scale-in-center.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>中心放大 · scale-in-center</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes scale-in-center { 0% { transform: scale(0); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }\n  .box { animation: scale-in-center 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_scale-in-hor-left",
+   "comp": "animista",
+   "name": "scale in hor left",
+   "compCn": "scale in hor left",
+   "descCn": "从左侧水平拉伸展开",
+   "url": "components/入场/animista_scale-in-hor-left.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>水平左放大 · scale-in-hor-left</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes scale-in-hor-left { 0% { transform: scaleX(0); transform-origin: 0% 0%; opacity: 1; } 100% { transform: scaleX(1); transform-origin: 0% 0%; opacity: 1; } }\n  .box { animation: scale-in-hor-left 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_slide-in-left",
+   "comp": "animista",
+   "name": "slide in left",
+   "compCn": "slide in left",
+   "descCn": "从左侧滑入",
+   "url": "components/入场/animista_slide-in-left.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>左侧滑入 · slide-in-left</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes slide-in-left { 0% { transform: translateX(-140px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }\n  .box { animation: slide-in-left 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_slide-in-top",
+   "comp": "animista",
+   "name": "slide in top",
+   "compCn": "slide in top",
+   "descCn": "从上方滑入",
+   "url": "components/入场/animista_slide-in-top.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>上方滑入 · slide-in-top</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes slide-in-top { 0% { transform: translateY(-140px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }\n  .box { animation: slide-in-top 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_slit-in-vertical",
+   "comp": "animista",
+   "name": "slit in vertical",
+   "compCn": "slit in vertical",
+   "descCn": "垂直缝隙张开式出现",
+   "url": "components/入场/animista_slit-in-vertical.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>竖向撕开 · slit-in-vertical</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes slit-in-vertical { 0% { transform: translateZ(-800px) rotateY(90deg); opacity: 0; } 54% { transform: translateZ(-160px) rotateY(87deg); opacity: 1; } 100% { transform: translateZ(0) rotateY(0); opacity: 1; } }\n  .box { animation: slit-in-vertical 1.4s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "入场",
+   "catCn": "入场",
+   "key": "animista_swing-in-top-fwd",
+   "comp": "animista",
+   "name": "swing in top fwd",
+   "compCn": "swing in top fwd",
+   "descCn": "从上方摆入并带透视前倾",
+   "url": "components/入场/animista_swing-in-top-fwd.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>顶部摆入 · swing-in-top-fwd</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes swing-in-top-fwd { 0% { transform: rotateX(-100deg); transform-origin: top; opacity: 0; } 100% { transform: rotateX(0deg); transform-origin: top; opacity: 1; } }\n  .box { animation: swing-in-top-fwd 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "退场",
+   "catCn": "退场",
+   "key": "animista_fade-out",
+   "comp": "animista",
+   "name": "fade out",
+   "compCn": "fade out",
+   "descCn": "纯透明度淡出",
+   "url": "components/退场/animista_fade-out.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>淡出 · fade-out</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes fade-out { 0% { opacity: 1; } 100% { opacity: 0; } }\n  .box { animation: fade-out 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "退场",
+   "catCn": "退场",
+   "key": "animista_flip-out-hor-top",
+   "comp": "animista",
+   "name": "flip out hor top",
+   "compCn": "flip out hor top",
+   "descCn": "绕水平轴向上翻转消失",
+   "url": "components/退场/animista_flip-out-hor-top.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>水平翻出 · flip-out-hor-top</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes flip-out-hor-top { 0% { transform: rotateX(0); opacity: 1; } 100% { transform: rotateX(70deg); opacity: 0; } }\n  .box { animation: flip-out-hor-top 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "退场",
+   "catCn": "退场",
+   "key": "animista_puff-out-center",
+   "comp": "animista",
+   "name": "puff out center",
+   "compCn": "puff out center",
+   "descCn": "向中心收缩消散",
+   "url": "components/退场/animista_puff-out-center.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>中心消散 · puff-out-center</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes puff-out-center { 0% { transform: scale(1); filter: blur(0); opacity: 1; } 100% { transform: scale(2); filter: blur(4px); opacity: 0; } }\n  .box { animation: puff-out-center 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "退场",
+   "catCn": "退场",
+   "key": "animista_rotate-out-center",
+   "comp": "animista",
+   "name": "rotate out center",
+   "compCn": "rotate out center",
+   "descCn": "绕中心旋转缩小消失",
+   "url": "components/退场/animista_rotate-out-center.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>旋转退场 · rotate-out-center</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes rotate-out-center { 0% { transform: rotate(0); opacity: 1; } 100% { transform: rotate(360deg); opacity: 0; } }\n  .box { animation: rotate-out-center 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "退场",
+   "catCn": "退场",
+   "key": "animista_scale-out-center",
+   "comp": "animista",
+   "name": "scale out center",
+   "compCn": "scale out center",
+   "descCn": "从中心缩小消失",
+   "url": "components/退场/animista_scale-out-center.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>中心缩小 · scale-out-center</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes scale-out-center { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(0); opacity: 1; } }\n  .box { animation: scale-out-center 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "退场",
+   "catCn": "退场",
+   "key": "animista_slide-out-top",
+   "comp": "animista",
+   "name": "slide out top",
+   "compCn": "slide out top",
+   "descCn": "向上滑出",
+   "url": "components/退场/animista_slide-out-top.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>上方滑出 · slide-out-top</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .box{width:56px;height:56px;border-radius:14px;background:#111;}\n  @keyframes slide-out-top { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-140px); opacity: 0; } }\n  .box { animation: slide-out-top 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"box\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "文字",
+   "catCn": "文字",
+   "key": "animista_focus-in-contract",
+   "comp": "animista",
+   "name": "focus in contract",
+   "compCn": "focus in contract",
+   "descCn": "从模糊散开收紧到清晰（景深聚焦）",
+   "url": "components/文字/animista_focus-in-contract.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>由散到聚 · focus-in-contract</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .t{display:block;font:600 16px/1.2 system-ui;color:#111;}\n  @keyframes focus-in-contract { 0% { letter-spacing: .3em; filter: blur(6px); opacity: 0; } 100% { letter-spacing: .02em; filter: blur(0); opacity: 1; } }\n  .t { animation: focus-in-contract 1.6s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<span class=\"t\">FOCUS</span>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "文字",
+   "catCn": "文字",
+   "key": "animista_kenburns-top",
+   "comp": "animista",
+   "name": "kenburns top",
+   "compCn": "kenburns top",
+   "descCn": "图片缓慢推近并上移的 Ken Burns 效果",
+   "url": "components/文字/animista_kenburns-top.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>图片缓推 · kenburns-top</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .pic{width:80px;height:56px;border-radius:10px;background:linear-gradient(140deg,#111,#888);}\n  @keyframes kenburns-top { 0% { transform: scale(1) translateY(0); transform-origin: 50% 16%; } 100% { transform: scale(1.25) translateY(-12px); transform-origin: top; } }\n  .pic { animation: kenburns-top 6s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<div class=\"pic\"></div>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "文字",
+   "catCn": "文字",
+   "key": "animista_text-focus-in",
+   "comp": "animista",
+   "name": "text focus in",
+   "compCn": "text focus in",
+   "descCn": "文字由模糊变清晰聚焦出现",
+   "url": "components/文字/animista_text-focus-in.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>模糊聚焦 · text-focus-in</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .t{display:block;font:600 20px/1.2 Georgia,serif;color:#111;}\n  @keyframes text-focus-in { 0% { filter: blur(12px); opacity: 0; } 100% { filter: blur(0); opacity: 1; } }\n  .t { animation: text-focus-in 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<span class=\"t\">Blur</span>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "文字",
+   "catCn": "文字",
+   "key": "animista_text-pop-up-top",
+   "comp": "animista",
+   "name": "text pop up top",
+   "compCn": "text pop up top",
+   "descCn": "文字从上方弹出落位",
+   "url": "components/文字/animista_text-pop-up-top.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>文字上弹 · text-pop-up-top</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .t{display:block;font:700 22px/1 system-ui;color:#111;}\n  @keyframes text-pop-up-top { 0% { transform: translateY(0); transform-origin: 50% 50%; text-shadow: none; } 100% { transform: translateY(-28px); transform-origin: 50% 50%; text-shadow: 0 1px 0 #ccc, 0 2px 0 #ccc, 0 3px 0 #ccc, 0 4px 0 #ccc, 0 5px 0 #ccc, 0 6px 0 #ccc, 0 8px 30px rgba(0,0,0,.35); } }\n  .t { animation: text-pop-up-top 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<span class=\"t\">Pop</span>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "文字",
+   "catCn": "文字",
+   "key": "animista_text-shadow-pop-top",
+   "comp": "animista",
+   "name": "text shadow pop top",
+   "compCn": "text shadow pop top",
+   "descCn": "文字弹出同时投影散开",
+   "url": "components/文字/animista_text-shadow-pop-top.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>阴影弹出 · text-shadow-pop-top</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .t{display:block;font:700 20px/1 system-ui;color:#111;letter-spacing:.1em;}\n  @keyframes text-shadow-pop-top { 0% { text-shadow: 0 0 #555, 0 0 #555, 0 0 #555; transform: translateY(0); } 100% { text-shadow: 0 -1px #555, 0 -2px #555, 0 -3px #555; transform: translateY(3px); } }\n  .t { animation: text-shadow-pop-top 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<span class=\"t\">SHADOW</span>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "文字",
+   "catCn": "文字",
+   "key": "animista_tracking-in-expand",
+   "comp": "animista",
+   "name": "tracking in expand",
+   "compCn": "tracking in expand",
+   "descCn": "字距由紧到松地展开出现",
+   "url": "components/文字/animista_tracking-in-expand.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>字距收拢 · tracking-in-expand</title>\n<style>\n  html, body { margin: 0; height: 100%; }\n  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, \"Segoe UI\", sans-serif; overflow: hidden; }\n  .t{display:block;font:600 15px/1.2 system-ui;letter-spacing:.05em;color:#111;letter-spacing:.05em;}\n  @keyframes tracking-in-expand { 0% { letter-spacing: -.5em; opacity: 0; } 40% { opacity: .6; } 100% { letter-spacing: .05em; opacity: 1; } }\n  .t { animation: tracking-in-expand 1.6s cubic-bezier(.25,.8,.25,1) infinite both; }\n</style>\n</head>\n<body>\n<span class=\"t\">EXPAND</span>\n</body>\n</html>\n"
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面积图 · Tabler</title>
+<link rel="stylesheet" href="../vendor/tabler.min.css">
+<style>
+  html,body{margin:0;height:100%;background:#f6f8fb}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .demo-wrap{min-height:100vh;display:grid;place-items:center;padding:26px;box-sizing:border-box}
+  .demo-wrap > *{max-width:100%}
+</style>
+</head>
+<body>
+<div class="demo-wrap"><div class="p-6 w-full"><div class="card"><div class="card-body"><div id="chart-traffic-zoom" class="position-relative" role="img" aria-label="Sessions over 90 days, zoomed to the selected range"></div><style>
+  :root {
+    --chart-traffic-zoom-color-0: color-mix(in srgb, transparent, var(--tblr-primary) 100%);
+    --chart-traffic-zoom-fill-0: color-mix(in srgb, transparent, var(--tblr-primary) 16%);
+  }
+</style><div id="chart-traffic-brush" class="position-relative" role="img" aria-label="Range selector for the sessions chart"></div><style>
+  :root {
+    --chart-traffic-brush-color-0: color-mix(in srgb, transparent, var(--tblr-primary) 100%);
+  }
+</style></div></div></div></div>
+<script src="../vendor/libs/apexcharts.min.js"></script>
+<script>(function(){const chartKey = "chart-traffic-zoom";
+const elementId = "chart-traffic-zoom";
+const config = {"chart":{"id":"traffic-zoom","type":"area","fontFamily":"inherit","height":176,"parentHeightOffset":0,"toolbar":{"show":true},"animations":{"enabled":false}},"dataLabels":{"enabled":false},"fill":{"colors":["var(--chart-traffic-zoom-fill-0)"],"type":"solid"},"stroke":{"width":2,"lineCap":"round","curve":"smooth"},"series":[{"name":"Sessions","data":[1847,1768,1792,2003,2081,2099,2261,2441,2268,2483,2367,2245,2458,2278,2236,2044,1871,1950,2134,2270,2377,2200,2255,2260,2141,2312,2137,2270,2128,1935,2032,2138,2297,2436,2583,2691,2502,2441,2300,2373,2329,2251,2379,2307,2470,2500,2380,2370,2408,2378,2299,2448,2496,2441,2538,2581,2544,2581,2477,2309,2354,2370,2357,2277,2263,2092,2212,2093,1940,2093,2143,2198,2385,2286,2284,2245,2306,2388,2281,2158,2213,2009,1924,2047,2164,2142,2092,2102,2005,1923]}],"grid":{"padding":{"top":-20,"right":0,"left":-4,"bottom":-4},"strokeDashArray":4},"xaxis":{"labels":{"padding":0},"tooltip":{"enabled":false},"axisBorder":{"show":false},"type":"datetime"},"yaxis":{"labels":{"padding":4}},"labels":["2026-01-01","2026-01-02","2026-01-03","2026-01-04","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-10","2026-01-11","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-17","2026-01-18","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-24","2026-01-25","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-01-31","2026-02-01","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-07","2026-02-08","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-14","2026-02-15","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-21","2026-02-22","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-02-28","2026-03-01","2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-07","2026-03-08","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-14","2026-03-15","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-21","2026-03-22","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-28","2026-03-29","2026-03-30","2026-03-31"],"colors":["var(--chart-traffic-zoom-color-0)"],"legend":{"show":false}};
+const xFormatter = undefined;
+const yFormatter = undefined;
+
+					window.tabler_chart ??= {};
+
+					const isEmpty = (val) => val == null || Number.isNaN(val);
+
+					const formatters = {
+						thousands: (val) => (isEmpty(val) ? '' : val.toLocaleString('en-US')),
+						'suffix-k': (val) => (isEmpty(val) ? '' : val + 'K'),
+					};
+
+					// Heatmap and treemap shade each cell by computing off the literal base color in JS
+					// (light -> full color-mix by value), unlike other chart types where the
+					// SVG `fill` attribute just holds `var(--chart-...)` and the browser paints
+					// it directly. A raw var()/color-mix() string can't be parsed by that color
+					// math, so it falls back to gray — and ApexCharts' heatmap parser only
+					// accepts hex, not rgb()/rgba() either. Probing a real element's computed
+					// `color` resolves var()/color-mix() (Chromium serializes it as a CSS Color 4
+					// `color(srgb ...)` string), then a 1x1 canvas round-trip converts that to hex.
+					function resolveCssVar(value) {
+						if (typeof value !== 'string' || !value.includes('var(')) return value;
+						const probe = document.createElement('span');
+						probe.style.cssText = 'position:absolute;visibility:hidden';
+						probe.style.color = value;
+						document.body.appendChild(probe);
+						const resolved = getComputedStyle(probe).color;
+						probe.remove();
+						if (!resolved) return value;
+
+						const canvas = document.createElement('canvas');
+						canvas.width = canvas.height = 1;
+						const ctx = canvas.getContext('2d');
+						ctx.fillStyle = resolved;
+						ctx.fillRect(0, 0, 1, 1);
+						const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+						return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+					}
+
+					function initChart() {
+						if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+							config.chart = { ...config.chart, animations: { enabled: false } };
+						}
+
+						if (Object.hasOwn(formatters, xFormatter) && config.xaxis?.labels) {
+							config.xaxis.labels.formatter = formatters[xFormatter];
+						}
+
+						if (Object.hasOwn(formatters, yFormatter) && config.yaxis?.labels) {
+							config.yaxis.labels.formatter = formatters[yFormatter];
+						}
+
+						if ((config.chart?.type === 'heatmap' || config.chart?.type === 'treemap') && Array.isArray(config.colors)) {
+							config.colors = config.colors.map(resolveCssVar);
+						}
+
+						window.ApexCharts &&
+							(window.tabler_chart[chartKey] = new ApexCharts(document.getElementById(elementId), config)).render();
+					}
+
+					document.readyState !== 'loading' ? initChart() : document.addEventListener('DOMContentLoaded', initChart, { once: true });
+				})();</script>
+<script>(function(){const chartKey = "chart-traffic-brush";
+const elementId = "chart-traffic-brush";
+const config = {"chart":{"id":"traffic-brush","type":"line","fontFamily":"inherit","height":80,"parentHeightOffset":0,"toolbar":{"show":false},"animations":{"enabled":false},"brush":{"enabled":true,"target":"traffic-zoom"},"selection":{"enabled":true,"xaxis":{"min":1770681600000,"max":1773273600000},"fill":{"color":"var(--tblr-primary)","opacity":0.16},"stroke":{"color":"var(--tblr-primary)","width":1,"opacity":1,"dashArray":0}}},"stroke":{"width":2,"lineCap":"round","curve":"smooth"},"series":[{"name":"Sessions","data":[1847,1768,1792,2003,2081,2099,2261,2441,2268,2483,2367,2245,2458,2278,2236,2044,1871,1950,2134,2270,2377,2200,2255,2260,2141,2312,2137,2270,2128,1935,2032,2138,2297,2436,2583,2691,2502,2441,2300,2373,2329,2251,2379,2307,2470,2500,2380,2370,2408,2378,2299,2448,2496,2441,2538,2581,2544,2581,2477,2309,2354,2370,2357,2277,2263,2092,2212,2093,1940,2093,2143,2198,2385,2286,2284,2245,2306,2388,2281,2158,2213,2009,1924,2047,2164,2142,2092,2102,2005,1923]}],"grid":{"padding":{"top":-20,"right":0,"left":-4,"bottom":-4},"strokeDashArray":4},"xaxis":{"labels":{"padding":0},"tooltip":{"enabled":false},"type":"datetime"},"yaxis":{"labels":{"padding":4}},"labels":["2026-01-01","2026-01-02","2026-01-03","2026-01-04","2026-01-05","2026-01-06","2026-01-07","2026-01-08","2026-01-09","2026-01-10","2026-01-11","2026-01-12","2026-01-13","2026-01-14","2026-01-15","2026-01-16","2026-01-17","2026-01-18","2026-01-19","2026-01-20","2026-01-21","2026-01-22","2026-01-23","2026-01-24","2026-01-25","2026-01-26","2026-01-27","2026-01-28","2026-01-29","2026-01-30","2026-01-31","2026-02-01","2026-02-02","2026-02-03","2026-02-04","2026-02-05","2026-02-06","2026-02-07","2026-02-08","2026-02-09","2026-02-10","2026-02-11","2026-02-12","2026-02-13","2026-02-14","2026-02-15","2026-02-16","2026-02-17","2026-02-18","2026-02-19","2026-02-20","2026-02-21","2026-02-22","2026-02-23","2026-02-24","2026-02-25","2026-02-26","2026-02-27","2026-02-28","2026-03-01","2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06","2026-03-07","2026-03-08","2026-03-09","2026-03-10","2026-03-11","2026-03-12","2026-03-13","2026-03-14","2026-03-15","2026-03-16","2026-03-17","2026-03-18","2026-03-19","2026-03-20","2026-03-21","2026-03-22","2026-03-23","2026-03-24","2026-03-25","2026-03-26","2026-03-27","2026-03-28","2026-03-29","2026-03-30","2026-03-31"],"colors":["var(--chart-traffic-brush-color-0)"],"legend":{"show":false}};
+const xFormatter = undefined;
+const yFormatter = undefined;
+
+					window.tabler_chart ??= {};
+
+					const isEmpty = (val) => val == null || Number.isNaN(val);
+
+					const formatters = {
+						thousands: (val) => (isEmpty(val) ? '' : val.toLocaleString('en-US')),
+						'suffix-k': (val) => (isEmpty(val) ? '' : val + 'K'),
+					};
+
+					// Heatmap and treemap shade each cell by computing off the literal base color in JS
+					// (light -> full color-mix by value), unlike other chart types where the
+					// SVG `fill` attribute just holds `var(--chart-...)` and the browser paints
+					// it directly. A raw var()/color-mix() string can't be parsed by that color
+					// math, so it falls back to gray — and ApexCharts' heatmap parser only
+					// accepts hex, not rgb()/rgba() either. Probing a real element's computed
+					// `color` resolves var()/color-mix() (Chromium serializes it as a CSS Color 4
+					// `color(srgb ...)` string), then a 1x1 canvas round-trip converts that to hex.
+					function resolveCssVar(value) {
+						if (typeof value !== 'string' || !value.includes('var(')) return value;
+						const probe = document.createElement('span');
+						probe.style.cssText = 'position:absolute;visibility:hidden';
+						probe.style.color = value;
+						document.body.appendChild(probe);
+						const resolved = getComputedStyle(probe).color;
+						probe.remove();
+						if (!resolved) return value;
+
+						const canvas = document.createElement('canvas');
+						canvas.width = canvas.height = 1;
+						const ctx = canvas.getContext('2d');
+						ctx.fillStyle = resolved;
+						ctx.fillRect(0, 0, 1, 1);
+						const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+						return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+					}
+
+					function initChart() {
+						if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+							config.chart = { ...config.chart, animations: { enabled: false } };
+						}
+
+						if (Object.hasOwn(formatters, xFormatter) && config.xaxis?.labels) {
+							config.xaxis.labels.formatter = formatters[xFormatter];
+						}
+
+						if (Object.hasOwn(formatters, yFormatter) && config.yaxis?.labels) {
+							config.yaxis.labels.formatter = formatters[yFormatter];
+						}
+
+						if ((config.chart?.type === 'heatmap' || config.chart?.type === 'treemap') && Array.isArray(config.colors)) {
+							config.colors = config.colors.map(resolveCssVar);
+						}
+
+						window.ApexCharts &&
+							(window.tabler_chart[chartKey] = new ApexCharts(document.getElementById(elementId), config)).render();
+					}
+
+					document.readyState !== 'loading' ? initChart() : document.addEventListener('DOMContentLoaded', initChart, { once: true });
+				})();</script>
+<script src="../vendor/tabler.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+ [
+  "Animations/GlowCursor",
+  "Could not resolve \"./GlowCursor.css\""
+ ],
+ [
+  "Backgrounds/AeroShards",
+  "Could not resolve \"vgpu\""
+ ],
+ [
+  "Backgrounds/ShapeWaves",
+  "Could not resolve \"vgpu\""
+ ],
+ [
+  "Components/AnimatedList",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/CardNav",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/Carousel",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/CurvedInput",
+  "Could not resolve \"./CurvedInput.css\""
+ ],
+ [
+  "Components/FlowingMenu",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/MagicBento",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/Masonry",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/ProfileCard",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/ReflectiveCard",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/BellToggle",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/BranchedMenu",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/CallChip",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/CodeSlots",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/FuseButton",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/GlideSelect",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/PeekRating",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/PromptBar",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/PulseHeart",
+  "Could not resolve \"@hugeicons/core-free-icons\""
+ ],
+ [
+  "Micro/RefineFrame",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/SlideCommit",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/SlingButton",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Micro/SpringCheck",
+  "Could not resolve \"@hugeicons/core-free-icons\""
+ ],
+ [
+  "Micro/VoicePill",
+  "Could not resolve \"@hugeicons/react\""
+ ],
+ [
+  "Components/Stack",
+  "Syntax error \"`\""
+ ],
+ [
+  "Micro/DodgeField",
+  "Syntax error \"`\""
+ ],
+ [
+  "Micro/SwipeToast",
+  "The character \">\" is not valid inside a JSX element"
+ ],
+ [
+  "Micro/ThoughtLine",
+  "Syntax error \"`\""
+ ]
+]

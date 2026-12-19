@@ -1,0 +1,165 @@
+{
+ "note": "共 14 个 Vanta.js 的 WebGL 背景：粒子、云雾、波浪、地球等，几行代码即可替换页面背景。",
+ "cats": [
+  {
+   "key": "背景",
+   "cn": "背景"
+  }
+ ],
+ "items": [
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-birds",
+   "comp": "vanta-birds",
+   "name": "vanta birds",
+   "compCn": "vanta birds",
+   "descCn": "成群飞鸟的 3D 层叠飞行背景",
+   "url": "components/背景/vanta-birds.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 飞鸟</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.birds.min.js\"></script>\n<script>\n  VANTA.BIRDS({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    backgroundColor: 657930,\n    color1: 1710618,\n    color2: 2763306,\n    colorMode: 'variance',\n    birdSize: 1.4,\n    wingSpan: 22,\n    speedLimit: 4,\n    separation: 24,\n    alignment: 22,\n    cohesion: 24,\n    quantity: 3\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-cells",
+   "comp": "vanta-cells",
+   "name": "vanta cells",
+   "compCn": "vanta cells",
+   "descCn": "细胞状有机斑点缓缓游动",
+   "url": "components/背景/vanta-cells.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 细胞</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.cells.min.js\"></script>\n<script>\n  VANTA.CELLS({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color1: 1118481,\n    color2: 2829099,\n    size: 1.6,\n    speed: 1.2\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-clouds",
+   "comp": "vanta-clouds",
+   "name": "vanta clouds",
+   "compCn": "vanta clouds",
+   "descCn": "流动的云层背景",
+   "url": "components/背景/vanta-clouds.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 云层</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.clouds.min.js\"></script>\n<script>\n  VANTA.CLOUDS({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    backgroundColor: 723724,\n    skyColor: 1316378,\n    cloudColor: 3816772,\n    cloudShadowColor: 526603,\n    sunColor: 16119284,\n    sunGlareColor: 10132122,\n    sunlightColor: 9079434,\n    speed: 0.9\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-clouds2",
+   "comp": "vanta-clouds2",
+   "name": "vanta clouds2",
+   "compCn": "vanta clouds2",
+   "descCn": "更浓密、层次更多的云海",
+   "url": "components/背景/vanta-clouds2.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 云海</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.clouds2.min.js\"></script>\n<script>\n  VANTA.CLOUDS2({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    backgroundColor: 723724,\n    skyColor: 1053206,\n    cloudColor: 2764083,\n    speed: 0.8\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-dots",
+   "comp": "vanta-dots",
+   "name": "vanta dots",
+   "compCn": "vanta dots",
+   "descCn": "点阵粒子背景，随鼠标轻微偏移",
+   "url": "components/背景/vanta-dots.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 点阵</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.dots.min.js\"></script>\n<script>\n  VANTA.DOTS({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 3092271,\n    color2: 1118481,\n    backgroundColor: 16448250,\n    size: 3.2,\n    spacing: 32,\n    showLines: true\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-fog",
+   "comp": "vanta-fog",
+   "name": "vanta fog",
+   "compCn": "vanta fog",
+   "descCn": "雾气流动质感背景",
+   "url": "components/背景/vanta-fog.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 迷雾</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.fog.min.js\"></script>\n<script>\n  VANTA.FOG({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    highlightColor: 8355711,\n    midtoneColor: 3355443,\n    lowlightColor: 657930,\n    baseColor: 657930,\n    blurFactor: 0.6,\n    speed: 1.1,\n    zoom: 1\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-globe",
+   "comp": "vanta-globe",
+   "name": "vanta globe",
+   "compCn": "vanta globe",
+   "descCn": "旋转线框地球，适合科技感首屏",
+   "url": "components/背景/vanta-globe.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 地球网络</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.globe.min.js\"></script>\n<script>\n  VANTA.GLOBE({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 4144966,\n    color2: 986896,\n    size: 0.9,\n    backgroundColor: 328966\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-halo",
+   "comp": "vanta-halo",
+   "name": "vanta halo",
+   "compCn": "vanta halo",
+   "descCn": "光环环绕旋涡背景",
+   "url": "components/背景/vanta-halo.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 光晕</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.halo.min.js\"></script>\n<script>\n  VANTA.HALO({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    backgroundColor: 328966,\n    baseColor: 2763310,\n    size: 1.6,\n    amplitudeFactor: 1.2,\n    xOffset: 0,\n    yOffset: 0\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-net",
+   "comp": "vanta-net",
+   "name": "vanta net",
+   "compCn": "vanta net",
+   "descCn": "经典粒子网络，点之间连线成网",
+   "url": "components/背景/vanta-net.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 网格</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.net.min.js\"></script>\n<script>\n  VANTA.NET({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 4868682,\n    backgroundColor: 328966,\n    points: 10,\n    maxDistance: 22,\n    spacing: 18,\n    showDots: true\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-rings",
+   "comp": "vanta-rings",
+   "name": "vanta rings",
+   "compCn": "vanta rings",
+   "descCn": "多层圆环旋转扩散",
+   "url": "components/背景/vanta-rings.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 圆环</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.rings.min.js\"></script>\n<script>\n  VANTA.RINGS({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 3355443,\n    backgroundColor: 328966\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-ripple",
+   "comp": "vanta-ripple",
+   "name": "vanta ripple",
+   "compCn": "vanta ripple",
+   "descCn": "水面波纹涟漪背景",
+   "url": "components/背景/vanta-ripple.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 涟漪</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.ripple.min.js\"></script>\n<script>\n  VANTA.RIPPLE({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 3026478,\n    backgroundColor: 328966,\n    waveHeight: 42,\n    waveSpeed: 0.9,\n    zoom: 1\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-topology",
+   "comp": "vanta-topology",
+   "name": "vanta topology",
+   "compCn": "vanta topology",
+   "descCn": "拓扑线条起伏流动的科技背景",
+   "url": "components/背景/vanta-topology.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 拓扑</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.topology.min.js\"></script>\n<script>\n  VANTA.TOPOLOGY({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 4868682,\n    backgroundColor: 328966\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-trunk",
+   "comp": "vanta-trunk",
+   "name": "vanta trunk",
+   "compCn": "vanta trunk",
+   "descCn": "树干枝条生长的有机纹理",
+   "url": "components/背景/vanta-trunk.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 枝干</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.trunk.min.js\"></script>\n<script>\n  VANTA.TRUNK({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 3815994,\n    backgroundColor: 328966,\n    spacing: 0,\n    chaos: 1\n  });\n</script>\n</body>\n</html>\n"
+  },
+  {
+   "cat": "背景",
+   "catCn": "背景",
+   "key": "vanta-waves",
+   "comp": "vanta-waves",
+   "name": "vanta waves",
+   "compCn": "vanta waves",
+   "descCn": "波浪起伏的 3D 海面",
+   "url": "components/背景/vanta-waves.html",
+   "src": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Vanta 波浪</title>\n<style>\n  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }\n  #v { position: fixed; inset: 0; }\n</style>\n</head>\n<body>\n<div id=\"v\"></div>\n<script src=\"./vendor/three.min.js\"></script>\n<script src=\"./vendor/vanta.waves.min.js\"></script>\n<script>\n  VANTA.WAVES({\n    el: '#v',\n    mouseControls: true,\n    touchControls: true,\n    gyroControls: false,\n    minHeight: 120,\n    minWidth: 120,\n    scale: 1,\n    scaleMobile: 1,\n    color: 2829103,\n    shininess: 26,\n    waveHeight: 20,\n    waveSpeed: 0.7,\n    zoom: 1\n  });\n</script>\n</body>\n</html>\n"
+  }
+ ]
+}

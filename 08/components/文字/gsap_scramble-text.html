@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乱码解码 · scramble-text</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+.txt{font:600 26px/1 ui-monospace,monospace;letter-spacing:.12em;color:#111}
+</style>
+</head>
+<body>
+<div class="txt">MOTION</div>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+  document.write('<script src="' + V + 'ScrambleTextPlugin.min.js"><\/script>');
+</script>
+<script>
+gsap.registerPlugin(ScrambleTextPlugin);
+gsap.to('.txt', {
+  duration: 1.6,
+  scrambleText: { text: 'MOTION', chars: 'upperCase', speed: .4 },
+  repeat: -1, repeatDelay: .7
+});
+</script>
+</body>
+</html>
