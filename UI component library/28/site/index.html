@@ -48,9 +48,10 @@
   </div>
 </div>
 
-<script src="./data.js?v=mxvahl53"></script>
+<script src="./data.js?v=mxvju7ka"></script>
 <script>
   const G = window.GALLERY;
+  const BUILD_VER = 'mxvju7ka';
   const grid = document.getElementById('grid');
   const catsEl = document.getElementById('cats');
   const q = document.getElementById('q');
@@ -78,8 +79,7 @@
 
   function demoUrl(k, url, bust) {
     const u = url ? new URL(url, location.href) : new URL('./playground.html?c=' + encodeURIComponent(k), location.href);
-    if (!url && bust) u.searchParams.set('t', String(Date.now()));
-    if (url && bust) u.searchParams.set('t', String(Date.now()));
+    if (!u.searchParams.has('v')) u.searchParams.set('v', BUILD_VER);
     return u.href;
   }
 

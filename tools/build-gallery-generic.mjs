@@ -89,6 +89,7 @@ const html = `<!DOCTYPE html>
 <script src="./data.js?v=${STAMP}"></script>
 <script>
   const G = window.GALLERY;
+  const BUILD_VER = '${STAMP}';
   const grid = document.getElementById('grid');
   const catsEl = document.getElementById('cats');
   const q = document.getElementById('q');
@@ -116,8 +117,7 @@ const html = `<!DOCTYPE html>
 
   function demoUrl(k, url, bust) {
     const u = url ? new URL(url, location.href) : new URL('./playground.html?c=' + encodeURIComponent(k), location.href);
-    if (!url && bust) u.searchParams.set('t', String(Date.now()));
-    if (url && bust) u.searchParams.set('t', String(Date.now()));
+    if (!u.searchParams.has('v')) u.searchParams.set('v', BUILD_VER);
     return u.href;
   }
 
