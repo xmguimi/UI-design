@@ -28,16 +28,20 @@ export default [
   border-radius:50%;background:var(--accent);box-shadow:0 0 24px var(--glow)}
 .mi-face{position:absolute;width:200px;height:120px;border-radius:22px;display:grid;place-items:center;
   font-size:32px;font-weight:800;letter-spacing:.06em;background:var(--card);border:1px solid var(--line);
-  animation:miFace 10s ease infinite;animation-delay:calc(var(--d) * .22s)}
+  animation:miPulse 9s ease infinite;animation-delay:calc(var(--d) * .9s)}
 .mi-face:nth-child(2n){background:linear-gradient(150deg,#3A2517,var(--accent));color:#14100a;border-color:transparent}
 .mi-core{position:absolute;left:660px;top:410px;width:600px;padding:52px 46px;border-radius:30px;text-align:center;
   background:var(--deep);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
   box-shadow:0 0 0 26px color-mix(in srgb,var(--deep) 72%,transparent),0 80px 160px -60px var(--glow);
-  animation:miCore 10s ease infinite}
+  animation:miCore 9s ease infinite}
 .mi-core span{font-size:24px;letter-spacing:.24em;color:var(--accent)}
 .mi-core b{display:block;font-size:60px;font-weight:900;margin-top:14px;line-height:1.16;letter-spacing:-.02em}
 @keyframes miSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes miFace{0%,4%{opacity:0;transform:scale(.86)}14%,88%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@keyframes miPulse{
+  0%,100%{transform:scale(1);border-color:var(--line);box-shadow:none}
+  8%,20%{transform:scale(1.06);border-color:var(--accent);box-shadow:0 0 50px var(--glow)}
+  30%{transform:scale(1);box-shadow:none}
+}
 @keyframes miCore{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 `
   },
