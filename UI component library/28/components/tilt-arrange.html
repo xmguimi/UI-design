@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-style="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倾斜摆放 · OpenMotion 动效卡 HTML 复刻</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#101116;--ink:#F4F6FA;--mute:rgba(244,246,250,.55);--line:rgba(244,246,250,.16);
+  --accent:#F5A623;--accent2:#FFD79A;--card:rgba(255,255,255,.05);--glow:rgba(245,166,35,.38);
+  --deep:#0A0B0F;
+}
+html[data-style="baolan"]{
+  --bg:#F2F5FC;--ink:#0C1C3D;--mute:rgba(12,28,61,.55);--line:rgba(27,75,224,.18);
+  --accent:#1B4BE0;--accent2:#F5A623;--card:#FFFFFF;--glow:rgba(27,75,224,.20);--deep:#E4EAF8;
+}
+html[data-style="neon"]{
+  --bg:#07031A;--ink:#EDF3FF;--mute:rgba(237,243,255,.5);--line:rgba(120,180,255,.22);
+  --accent:#3BE0FF;--accent2:#FF45DB;--card:rgba(120,80,255,.10);--glow:rgba(59,224,255,.32);--deep:#0A0420;
+}
+html,body{height:100%;background:#05060a}
+body{overflow:hidden;margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+  transform-origin:top left;transition:background .45s ease,color .45s ease}
+.chrome{position:absolute;left:40px;bottom:24px;z-index:90;display:flex;align-items:center;gap:12px;
+  font-size:19px;letter-spacing:.06em;color:var(--mute)}
+.chrome b{color:var(--accent);font-weight:700}
+.styles{position:absolute;right:36px;bottom:20px;z-index:90;display:flex;gap:8px}
+.styles button{font:inherit;font-size:16px;padding:7px 14px;border-radius:999px;cursor:pointer;
+  color:var(--mute);background:transparent;border:1px solid var(--line);transition:.25s}
+.styles button:hover{color:var(--ink);border-color:var(--accent)}
+.styles button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+html[data-style="baolan"] .styles button.on{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.h1{font-size:96px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.mute{color:var(--mute)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05),transparent 45%),
+                   radial-gradient(circle at 80% 70%,rgba(255,255,255,.04),transparent 45%)}
+
+
+.ta-scene{position:absolute;inset:0;perspective:1800px;overflow:hidden}
+.ta-head{position:absolute;left:130px;top:120px}
+.ta-head h2{font-size:86px;font-weight:800;letter-spacing:-.02em;margin-top:18px}
+.ta-stack{position:absolute;left:150px;top:430px;width:1620px;height:460px;transform-style:preserve-3d;
+  animation:taCam 12s ease-in-out infinite}
+.ta-card{position:absolute;top:0;left:0;width:400px;height:430px;border-radius:26px;
+  background:var(--card);border:1px solid var(--line);padding:34px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:0 60px 90px -50px rgba(0,0,0,.75);
+  animation:taIn 12s cubic-bezier(.2,.8,.2,1) infinite;
+  animation-delay:calc(var(--i) * .13s)}
+.ta-card b{font-size:96px;font-weight:800;color:var(--accent);line-height:1}
+.ta-card span{font-size:34px;font-weight:700}
+.ta-card:nth-child(1){--x:0px;--r:-9deg}
+.ta-card:nth-child(2){--x:400px;--r:-6deg;margin-top:26px}
+.ta-card:nth-child(3){--x:800px;--r:-3deg;margin-top:52px}
+.ta-card:nth-child(4){--x:1200px;--r:0deg;margin-top:78px}
+@keyframes taIn{
+  0%{transform:translate3d(620px,760px,-500px) rotate(34deg) scale(.7);opacity:0}
+  22%{transform:translate3d(var(--x),0,0) rotate(var(--r)) scale(1);opacity:1}
+  82%{transform:translate3d(var(--x),0,0) rotate(var(--r)) scale(1);opacity:1}
+  100%{transform:translate3d(620px,760px,-500px) rotate(34deg) scale(.7);opacity:0}
+}
+@keyframes taCam{0%,100%{transform:rotateY(-13deg) rotateX(4deg)}50%{transform:rotateY(-7deg) rotateX(2deg)}}
+
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="chrome"><b>EP.01</b><span>倾斜摆放</span></div>
+  <div class="styles">
+    <button data-s="baolan">宝蓝</button>
+    <button data-s="orange" class="on">深橙</button>
+    <button data-s="neon">霓虹</button>
+  </div>
+
+<div class="ta-scene">
+  <div class="ta-head">
+    <span class="kicker">TILTED LAYOUT</span>
+    <h2>斜着摆，才有空间</h2>
+  </div>
+  <div class="ta-stack">
+    <div class="ta-card" style="--i:0"><b>01</b><span>选题</span></div>
+    <div class="ta-card" style="--i:1"><b>02</b><span>结构</span></div>
+    <div class="ta-card" style="--i:2"><b>03</b><span>成片</span></div>
+    <div class="ta-card" style="--i:3"><b>04</b><span>复盘</span></div>
+  </div>
+</div>
+  <div class="grain"></div>
+</div>
+<script>
+const s=document.getElementById('stage');
+function fit(){
+  const k=Math.min(innerWidth/1920,innerHeight/1080);
+  s.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';
+}
+fit();addEventListener('resize',fit);
+const q=new URLSearchParams(location.search);
+if(q.has('freeze')){
+  const p=parseFloat(q.get('freeze'))||0.45;
+  requestAnimationFrame(()=>{
+    document.getAnimations().forEach(a=>{
+      try{const d=a.effect.getTiming().duration;a.currentTime=(typeof d==='number'?d:8000)*p;a.pause();}catch(e){}
+    });
+  });
+}
+document.querySelectorAll('.styles button').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.dataset.style=b.dataset.s;
+  document.querySelectorAll('.styles button').forEach(x=>x.classList.toggle('on',x===b));
+}));
+
+
+</script>
+</body>
+</html>

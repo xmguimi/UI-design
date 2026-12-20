@@ -397,5 +397,22 @@
     "mark": "T",
     "thumb": "assets/thumbs/27.jpg",
     "gallery": "static"
+  },
+  {
+    "id": "28",
+    "title": "OpenMotion Cards",
+    "url": "https://openvibe.cc/openmotion/",
+    "external": false,
+    "desc": "把 OpenMotion 96 张动效卡按卡名和作用重写成 20 个可运行的 HTML 动效页，右下角切宝蓝／深橙／霓虹三种配色，无外部依赖，直接预览、源码可复制。",
+    "tags": [
+      "HTML",
+      "CSS",
+      "20 示例",
+      "动效卡"
+    ],
+    "cat": "动效",
+    "mark": "O",
+    "thumb": "assets/thumbs/28.jpg",
+    "gallery": "static"
   }
 ]

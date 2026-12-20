@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-style="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一一对应 · OpenMotion 动效卡 HTML 复刻</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#101116;--ink:#F4F6FA;--mute:rgba(244,246,250,.55);--line:rgba(244,246,250,.16);
+  --accent:#F5A623;--accent2:#FFD79A;--card:rgba(255,255,255,.05);--glow:rgba(245,166,35,.38);
+  --deep:#0A0B0F;
+}
+html[data-style="baolan"]{
+  --bg:#F2F5FC;--ink:#0C1C3D;--mute:rgba(12,28,61,.55);--line:rgba(27,75,224,.18);
+  --accent:#1B4BE0;--accent2:#F5A623;--card:#FFFFFF;--glow:rgba(27,75,224,.20);--deep:#E4EAF8;
+}
+html[data-style="neon"]{
+  --bg:#07031A;--ink:#EDF3FF;--mute:rgba(237,243,255,.5);--line:rgba(120,180,255,.22);
+  --accent:#3BE0FF;--accent2:#FF45DB;--card:rgba(120,80,255,.10);--glow:rgba(59,224,255,.32);--deep:#0A0420;
+}
+html,body{height:100%;background:#05060a}
+body{overflow:hidden;margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+  transform-origin:top left;transition:background .45s ease,color .45s ease}
+.chrome{position:absolute;left:40px;bottom:24px;z-index:90;display:flex;align-items:center;gap:12px;
+  font-size:19px;letter-spacing:.06em;color:var(--mute)}
+.chrome b{color:var(--accent);font-weight:700}
+.styles{position:absolute;right:36px;bottom:20px;z-index:90;display:flex;gap:8px}
+.styles button{font:inherit;font-size:16px;padding:7px 14px;border-radius:999px;cursor:pointer;
+  color:var(--mute);background:transparent;border:1px solid var(--line);transition:.25s}
+.styles button:hover{color:var(--ink);border-color:var(--accent)}
+.styles button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+html[data-style="baolan"] .styles button.on{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.h1{font-size:96px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.mute{color:var(--mute)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05),transparent 45%),
+                   radial-gradient(circle at 80% 70%,rgba(255,255,255,.04),transparent 45%)}
+
+
+.oo-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0}
+.oo-col{display:flex;flex-direction:column;gap:60px;width:520px}
+.oo-left{align-items:flex-end;text-align:right}
+.oo-right{align-items:flex-start}
+.oo-chip{padding:26px 34px;border-radius:18px;border:1px solid var(--line);background:var(--card);
+  font-size:32px;font-weight:700;white-space:nowrap;
+  animation:ooIn 8s ease-in-out infinite;animation-delay:calc(var(--d) * .8s)}
+.oo-chip.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.oo-lines{width:620px;height:420px;overflow:visible}
+.oo-l{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:640;stroke-dashoffset:640;opacity:.9;
+  animation:ooDraw 8s ease-in-out infinite}
+.oo-l.l1{animation-delay:0s}
+.oo-l.l2{animation-delay:.8s}
+.oo-l.l3{animation-delay:1.6s}
+@keyframes ooIn{0%{opacity:0;transform:translateY(18px)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+@keyframes ooDraw{0%{stroke-dashoffset:640}14%{stroke-dashoffset:0}85%{stroke-dashoffset:0}100%{stroke-dashoffset:-640}}
+
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="chrome"><b>EP.04</b><span>一一对应</span></div>
+  <div class="styles">
+    <button data-s="baolan">宝蓝</button>
+    <button data-s="orange" class="on">深橙</button>
+    <button data-s="neon">霓虹</button>
+  </div>
+
+<div class="oo-scene">
+  <div class="oo-col oo-left">
+    <div class="oo-chip" style="--d:0">选题太散</div>
+    <div class="oo-chip" style="--d:1">结构太满</div>
+    <div class="oo-chip" style="--d:2">画面太静</div>
+  </div>
+  <svg class="oo-lines" viewBox="0 0 620 420">
+    <path class="oo-l l1" d="M0 56 C220 56 340 56 620 56"></path>
+    <path class="oo-l l2" d="M0 200 C220 200 340 200 620 200"></path>
+    <path class="oo-l l3" d="M0 344 C220 344 340 344 620 344"></path>
+  </svg>
+  <div class="oo-col oo-right">
+    <div class="oo-chip on" style="--d:0">先砍到一句话</div>
+    <div class="oo-chip on" style="--d:1">三张卡讲完一段</div>
+    <div class="oo-chip on" style="--d:2">每 6 秒动一次</div>
+  </div>
+</div>
+  <div class="grain"></div>
+</div>
+<script>
+const s=document.getElementById('stage');
+function fit(){
+  const k=Math.min(innerWidth/1920,innerHeight/1080);
+  s.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';
+}
+fit();addEventListener('resize',fit);
+const q=new URLSearchParams(location.search);
+if(q.has('freeze')){
+  const p=parseFloat(q.get('freeze'))||0.45;
+  requestAnimationFrame(()=>{
+    document.getAnimations().forEach(a=>{
+      try{const d=a.effect.getTiming().duration;a.currentTime=(typeof d==='number'?d:8000)*p;a.pause();}catch(e){}
+    });
+  });
+}
+document.querySelectorAll('.styles button').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.dataset.style=b.dataset.s;
+  document.querySelectorAll('.styles button').forEach(x=>x.classList.toggle('on',x===b));
+}));
+
+
+</script>
+</body>
+</html>

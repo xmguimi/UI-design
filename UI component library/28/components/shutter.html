@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-style="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快门截取 · OpenMotion 动效卡 HTML 复刻</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#101116;--ink:#F4F6FA;--mute:rgba(244,246,250,.55);--line:rgba(244,246,250,.16);
+  --accent:#F5A623;--accent2:#FFD79A;--card:rgba(255,255,255,.05);--glow:rgba(245,166,35,.38);
+  --deep:#0A0B0F;
+}
+html[data-style="baolan"]{
+  --bg:#F2F5FC;--ink:#0C1C3D;--mute:rgba(12,28,61,.55);--line:rgba(27,75,224,.18);
+  --accent:#1B4BE0;--accent2:#F5A623;--card:#FFFFFF;--glow:rgba(27,75,224,.20);--deep:#E4EAF8;
+}
+html[data-style="neon"]{
+  --bg:#07031A;--ink:#EDF3FF;--mute:rgba(237,243,255,.5);--line:rgba(120,180,255,.22);
+  --accent:#3BE0FF;--accent2:#FF45DB;--card:rgba(120,80,255,.10);--glow:rgba(59,224,255,.32);--deep:#0A0420;
+}
+html,body{height:100%;background:#05060a}
+body{overflow:hidden;margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+  transform-origin:top left;transition:background .45s ease,color .45s ease}
+.chrome{position:absolute;left:40px;bottom:24px;z-index:90;display:flex;align-items:center;gap:12px;
+  font-size:19px;letter-spacing:.06em;color:var(--mute)}
+.chrome b{color:var(--accent);font-weight:700}
+.styles{position:absolute;right:36px;bottom:20px;z-index:90;display:flex;gap:8px}
+.styles button{font:inherit;font-size:16px;padding:7px 14px;border-radius:999px;cursor:pointer;
+  color:var(--mute);background:transparent;border:1px solid var(--line);transition:.25s}
+.styles button:hover{color:var(--ink);border-color:var(--accent)}
+.styles button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+html[data-style="baolan"] .styles button.on{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.h1{font-size:96px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.mute{color:var(--mute)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05),transparent 45%),
+                   radial-gradient(circle at 80% 70%,rgba(255,255,255,.04),transparent 45%)}
+
+
+.sh-scene{position:absolute;inset:0;display:grid;place-items:center}
+.sh-card{width:960px;height:560px;border-radius:26px;border:1px solid var(--line);background:var(--card);
+  padding:78px;display:flex;flex-direction:column;justify-content:center;gap:24px;
+  box-shadow:0 70px 130px -70px rgba(0,0,0,.85);
+  animation:shTake 9s cubic-bezier(.6,0,.3,1) infinite}
+.sh-card h3{font-size:88px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.sh-card p{font-size:28px;color:var(--mute)}
+.sh-frame{position:absolute;width:1060px;height:660px;pointer-events:none;opacity:0;
+  animation:shFrame 9s cubic-bezier(.6,0,.3,1) infinite}
+.sh-frame i{position:absolute;width:78px;height:78px;border:4px solid var(--accent)}
+.sh-frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.sh-frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.sh-frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.sh-frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.sh-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:shFlash 9s linear infinite}
+.sh-thumb{position:absolute;right:120px;bottom:150px;width:230px;height:140px;border-radius:14px;
+  border:1px solid var(--line);background:linear-gradient(140deg,#233055,var(--accent));
+  opacity:0;box-shadow:0 24px 50px -24px rgba(0,0,0,.8);
+  animation:shThumb 9s cubic-bezier(.2,.9,.2,1) infinite}
+@keyframes shTake{
+  0%,10%{opacity:1;transform:none}
+  55%{opacity:1;transform:scale(1)}
+  72%{opacity:1;transform:scale(.2) translate(600px,320px);border-radius:14px}
+  73%,100%{opacity:0;transform:scale(.2) translate(600px,320px)}
+}
+@keyframes shFrame{
+  0%{opacity:0;transform:scale(1.35)}
+  18%{opacity:1;transform:scale(1.35)}
+  40%,58%{opacity:1;transform:scale(1)}
+  70%,100%{opacity:0;transform:scale(.9)}
+}
+@keyframes shFlash{0%,58%{opacity:0}59%{opacity:.95}64%,100%{opacity:0}}
+@keyframes shThumb{0%,70%{opacity:0;transform:scale(.5) rotate(-12deg)}78%{opacity:1;transform:scale(1) rotate(-3deg)}92%,100%{opacity:1;transform:scale(1) rotate(-3deg)}}
+
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="chrome"><b>EP.05</b><span>快门截取</span></div>
+  <div class="styles">
+    <button data-s="baolan">宝蓝</button>
+    <button data-s="orange" class="on">深橙</button>
+    <button data-s="neon">霓虹</button>
+  </div>
+
+<div class="sh-scene">
+  <div class="sh-card">
+    <span class="kicker">FRAME</span>
+    <h3>这一页值得存</h3>
+    <p>快门一闪，它就去相册里了。</p>
+  </div>
+  <div class="sh-frame"><i></i><i></i><i></i><i></i></div>
+  <div class="sh-flash"></div>
+  <div class="sh-thumb"></div>
+</div>
+  <div class="grain"></div>
+</div>
+<script>
+const s=document.getElementById('stage');
+function fit(){
+  const k=Math.min(innerWidth/1920,innerHeight/1080);
+  s.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';
+}
+fit();addEventListener('resize',fit);
+const q=new URLSearchParams(location.search);
+if(q.has('freeze')){
+  const p=parseFloat(q.get('freeze'))||0.45;
+  requestAnimationFrame(()=>{
+    document.getAnimations().forEach(a=>{
+      try{const d=a.effect.getTiming().duration;a.currentTime=(typeof d==='number'?d:8000)*p;a.pause();}catch(e){}
+    });
+  });
+}
+document.querySelectorAll('.styles button').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.dataset.style=b.dataset.s;
+  document.querySelectorAll('.styles button').forEach(x=>x.classList.toggle('on',x===b));
+}));
+
+
+</script>
+</body>
+</html>
