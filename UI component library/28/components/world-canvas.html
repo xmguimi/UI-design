@@ -110,10 +110,11 @@ html[data-style="baolan"] .styles button.on{color:#fff}
   <div class="grain"></div>
 </div>
 <script>
-const s=document.getElementById('stage');
+(function(){
+const stageEl=document.getElementById('stage');
 function fit(){
   const k=Math.min(innerWidth/1920,innerHeight/1080);
-  s.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';
+  stageEl.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';
 }
 fit();addEventListener('resize',fit);
 const q=new URLSearchParams(location.search);
@@ -129,6 +130,7 @@ document.querySelectorAll('.styles button').forEach(b=>b.addEventListener('click
   document.documentElement.dataset.style=b.dataset.s;
   document.querySelectorAll('.styles button').forEach(x=>x.classList.toggle('on',x===b));
 }));
+})();
 
 
 </script>

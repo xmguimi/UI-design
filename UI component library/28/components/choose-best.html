@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-style="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方案择优 · OpenMotion 动效卡 HTML 复刻</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#101116;--ink:#F4F6FA;--mute:rgba(244,246,250,.55);--line:rgba(244,246,250,.16);
+  --accent:#F5A623;--accent2:#FFD79A;--card:rgba(255,255,255,.05);--glow:rgba(245,166,35,.38);
+  --deep:#0A0B0F;
+}
+html[data-style="baolan"]{
+  --bg:#F2F5FC;--ink:#0C1C3D;--mute:rgba(12,28,61,.55);--line:rgba(27,75,224,.18);
+  --accent:#1B4BE0;--accent2:#F5A623;--card:#FFFFFF;--glow:rgba(27,75,224,.20);--deep:#E4EAF8;
+}
+html[data-style="neon"]{
+  --bg:#07031A;--ink:#EDF3FF;--mute:rgba(237,243,255,.5);--line:rgba(120,180,255,.22);
+  --accent:#3BE0FF;--accent2:#FF45DB;--card:rgba(120,80,255,.10);--glow:rgba(59,224,255,.32);--deep:#0A0420;
+}
+html,body{height:100%;background:#05060a}
+body{overflow:hidden;margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+  transform-origin:top left;transition:background .45s ease,color .45s ease}
+.chrome{position:absolute;left:40px;bottom:24px;z-index:90;display:flex;align-items:center;gap:12px;
+  font-size:19px;letter-spacing:.06em;color:var(--mute)}
+.chrome b{color:var(--accent);font-weight:700}
+.styles{position:absolute;right:36px;bottom:20px;z-index:90;display:flex;gap:8px}
+.styles button{font:inherit;font-size:16px;padding:7px 14px;border-radius:999px;cursor:pointer;
+  color:var(--mute);background:transparent;border:1px solid var(--line);transition:.25s}
+.styles button:hover{color:var(--ink);border-color:var(--accent)}
+.styles button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+html[data-style="baolan"] .styles button.on{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.h1{font-size:96px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.mute{color:var(--mute)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05),transparent 45%),
+                   radial-gradient(circle at 80% 70%,rgba(255,255,255,.04),transparent 45%)}
+
+
+.cb2-scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:50px}
+.cb2-card{width:400px;height:420px;border-radius:26px;background:var(--card);border:1px solid var(--line);
+  padding:44px 40px;display:flex;flex-direction:column;gap:26px}
+.cb2-card span{font-size:28px;letter-spacing:.1em;color:var(--mute)}
+.cb2-card b{font-size:78px;font-weight:900;color:var(--ink);line-height:1}
+.cb2-bar{height:14px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.cb2-bar i{display:block;height:100%;border-radius:999px;background:var(--accent);width:0;
+  animation:cb2Fill 9s cubic-bezier(.3,.9,.2,1) infinite}
+.cb2-card.b{border-color:var(--accent);animation:cb2Win 9s cubic-bezier(.3,.9,.2,1) infinite;
+  box-shadow:0 70px 150px -60px var(--glow)}
+.cb2-card.b b{color:var(--accent)}
+.cb2-badge{position:absolute;top:250px;padding:14px 30px;border-radius:999px;background:var(--accent);
+  color:#151007;font-size:22px;font-weight:900;letter-spacing:.1em;
+  animation:cb2Badge 9s cubic-bezier(.3,.9,.2,1) infinite;opacity:0}
+@keyframes cb2Fill{0%{width:0}30%,86%{width:var(--w)}100%{width:0}}
+@keyframes cb2Win{0%,28%{transform:none}44%,86%{transform:translateY(-26px) scale(1.05)}100%{transform:none}}
+@keyframes cb2Badge{0%,30%{opacity:0;transform:translateY(16px)}44%,86%{opacity:1;transform:none}100%{opacity:0}}
+
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="chrome"><b>EP.04</b><span>方案择优</span></div>
+  <div class="styles">
+    <button data-s="baolan">宝蓝</button>
+    <button data-s="orange" class="on">深橙</button>
+    <button data-s="neon">霓虹</button>
+  </div>
+
+<div class="cb2-scene">
+  <div class="cb2-card a"><span>A 方案</span><div class="cb2-bar"><i style="--w:56%"></i></div><b>56</b></div>
+  <div class="cb2-card b"><span>B 方案</span><div class="cb2-bar"><i style="--w:88%"></i></div><b>88</b></div>
+  <div class="cb2-card c"><span>C 方案</span><div class="cb2-bar"><i style="--w:41%"></i></div><b>41</b></div>
+  <div class="cb2-badge">选这个</div>
+</div>
+  <div class="grain"></div>
+</div>
+<script>
+(function(){
+const stageEl=document.getElementById('stage');
+function fit(){
+  const k=Math.min(innerWidth/1920,innerHeight/1080);
+  stageEl.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';
+}
+fit();addEventListener('resize',fit);
+const q=new URLSearchParams(location.search);
+if(q.has('freeze')){
+  const p=parseFloat(q.get('freeze'))||0.45;
+  requestAnimationFrame(()=>{
+    document.getAnimations().forEach(a=>{
+      try{const d=a.effect.getTiming().duration;a.currentTime=(typeof d==='number'?d:8000)*p;a.pause();}catch(e){}
+    });
+  });
+}
+document.querySelectorAll('.styles button').forEach(b=>b.addEventListener('click',()=>{
+  document.documentElement.dataset.style=b.dataset.s;
+  document.querySelectorAll('.styles button').forEach(x=>x.classList.toggle('on',x===b));
+}));
+})();
+
+
+</script>
+</body>
+</html>
