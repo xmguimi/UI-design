@@ -1,0 +1,631 @@
+{
+ "cats": [
+  {
+   "key": "AnimatePresence",
+   "cn": "出入场"
+  },
+  {
+   "key": "Animation",
+   "cn": "基础动画"
+  },
+  {
+   "key": "Benchmark",
+   "cn": "性能对比"
+  },
+  {
+   "key": "Drag",
+   "cn": "拖拽手势"
+  },
+  {
+   "key": "Events",
+   "cn": "事件与手势"
+  }
+ ],
+ "items": [
+  {
+   "key": "AnimatePresence",
+   "name": "AnimatePresence",
+   "compCn": "进出场基础",
+   "descCn": "元素出现与消失时自动播放动画的基础用法",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence.tsx",
+   "src": "import { AnimatePresence, motion } from \"framer-motion\"\nimport { useState } from \"react\"\n\n/**\n * An example of a single-child AnimatePresence animation\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"red\",\n    opacity: 1,\n}\n\nexport const App = () => {\n    const [isVisible, setVisible] = useState(true)\n\n    return (\n        <div\n            onClick={() => setVisible(!isVisible)}\n            style={{ width: 1000, height: 1000, background: \"green\" }}\n        >\n            <AnimatePresence\n                initial={false}\n                onExitComplete={() => console.log(\"rest\")}\n            >\n                {isVisible && (\n                    <motion.div\n                        key=\"a\"\n                        initial={{ opacity: 0 }}\n                        animate={{ opacity: 1 }}\n                        exit={{ opacity: 0 }}\n                        transition={{ duration: 1 }}\n                        style={style}\n                    >\n                        <AnimatePresence propagate initial={false}>\n                            <motion.div\n                                key=\"b\"\n                                exit={{ x: 100 }}\n                                transition={{ duration: 1 }}\n                                style={{\n                                    width: 50,\n                                    height: 50,\n                                    background: \"blue\",\n                                }}\n                            >\n                                Hello\n                            </motion.div>\n                        </AnimatePresence>\n                    </motion.div>\n                )}\n            </AnimatePresence>\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "AnimatePresence-image-gallery",
+   "name": "AnimatePresence-image-gallery",
+   "compCn": "图片画廊切换",
+   "descCn": "缩略图切换大图，图片按方向滑入滑出",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-image-gallery.tsx",
+   "src": "import { motion, AnimatePresence, wrap } from \"framer-motion\"\nimport { useState } from \"react\"\n\n/**\n * An example of a single-image, single-child image gallery using AnimatePresence\n */\n\nconst variants = {\n    enter: (delta: number) => ({\n        x: delta > 0 ? 1000 : -1000,\n        opacity: 0,\n    }),\n    center: {\n        zIndex: 1,\n        x: 0,\n        opacity: 1,\n    },\n    exit: (delta: number) => ({\n        zIndex: 0,\n        x: delta < 0 ? 1000 : -1000,\n        opacity: 0,\n    }),\n}\n\nconst Image = ({ src, paginate, delta }) => (\n    <motion.img\n        src={src}\n        custom={delta}\n        variants={variants}\n        initial=\"enter\"\n        animate=\"center\"\n        exit=\"exit\"\n        drag=\"x\"\n        dragConstraints={{ left: 0, right: 0 }}\n        dragElastic={1}\n        transition={{\n            duration: 2,\n        }}\n        onDragEnd={(e, { offset, velocity }) => {\n            const swipe = Math.abs(offset.x) * velocity.x\n\n            if (swipe < -10000) {\n                paginate(1)\n            } else if (swipe > 10000) {\n                paginate(-1)\n            }\n        }}\n    />\n)\n\nexport const App = () => {\n    const [[page, delta], setPage] = useState([0, 0])\n    const imageIndex = wrap(0, images.length, page)\n\n    const paginate = (newDelta: number) => {\n        setPage([page + newDelta, newDelta])\n    }\n\n    return (\n        <div className=\"example-container\">\n            <AnimatePresence initial={false} custom={delta}>\n                <Image\n                    delta={delta}\n                    paginate={paginate}\n                    src={images[imageIndex]}\n                    key={page}\n                />\n            </AnimatePresence>\n            <div className=\"next\" onClick={() => paginate(1)}>\n                {\">\"}\n            </div>\n            <div className=\"prev\" onClick={() => paginate(-1)}>\n                {\"<\"}\n            </div>\n            <style>{`\n.example-container {\n  width: 100vw;\n  height: 100vh;\n  position: relative;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\n.next,\n.prev {\n  top: 50%;\n  position: absolute;\n  background: white;\n  border-radius: 30px;\n  width: 40px;\n  height: 40px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  user-select: none;\n  cursor: pointer;\n  font-weight: bold;\n  font-size: 18px;\n  z-index: 2;\n}\n\n.next {\n  right: 10px;\n}\n\n.prev {\n  left: 10px;\n}\n\nimg {\n  position: absolute;\n  max-width: 100vw;\n}\n\n.refresh {\n  padding: 10px;\n  position: absolute;\n  background: rgba(0, 0, 0, 0.4);\n  border-radius: 10px;\n  width: 20px;\n  height: 20px;\n  top: 10px;\n  right: 10px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  cursor: pointer;\n}\n`}</style>\n        </div>\n    )\n}\n\nconst images = [\n    \"https://d33wubrfki0l68.cloudfront.net/dd23708ebc4053551bb33e18b7174e73b6e1710b/dea24/static/images/wallpapers/shared-colors@2x.png\",\n    \"https://d33wubrfki0l68.cloudfront.net/49de349d12db851952c5556f3c637ca772745316/cfc56/static/images/wallpapers/bridge-02@2x.png\",\n    \"https://d33wubrfki0l68.cloudfront.net/594de66469079c21fc54c14db0591305a1198dd6/3f4b1/static/images/wallpapers/bridge-01@2x.png\",\n]\n"
+  },
+  {
+   "key": "AnimatePresence-layout-animations-siblings",
+   "name": "AnimatePresence-layout-animations-siblings",
+   "compCn": "布局动画与兄弟元素",
+   "descCn": "展开某项时，相邻元素平滑让位",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-layout-animations-siblings.tsx",
+   "src": "import { motion, AnimatePresence, LayoutGroup } from \"framer-motion\"\nimport { useEffect, useState } from \"react\";\n\n/**\n * An example of an AnimatePresence child animating in and out with shared layout\n * ensuring that layout update is shared with the sibling `motion.div layout`\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    opacity: 1,\n    borderRadius: 20,\n    margin: 20,\n}\n\nfunction ExitComponent() {\n    return (\n        <>\n            <motion.div\n                initial={{ opacity: 0 }}\n                animate={{ opacity: 1 }}\n                exit={{ opacity: 0 }}\n                transition={{ duration: 1 }}\n                style={style}\n            />\n        </>\n    )\n}\n\nexport const App = () => {\n    const [isVisible, setVisible] = useState(true)\n\n    useEffect(() => {\n        setTimeout(() => {\n            setVisible(!isVisible)\n        }, 3000)\n    })\n\n    return (\n        <LayoutGroup>\n            <AnimatePresence initial={false} onRest={() => console.log(\"rest\")}>\n                {isVisible && <ExitComponent />}\n            </AnimatePresence>\n            <motion.div layout style={style} id=\"a\" />\n        </LayoutGroup>\n    )\n}\n"
+  },
+  {
+   "key": "AnimatePresence-notifications-list",
+   "name": "AnimatePresence-notifications-list",
+   "compCn": "通知列表",
+   "descCn": "新通知插入时，列表项依次推移",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-notifications-list.tsx",
+   "src": "import { useState } from \"react\"\nimport { motion, AnimatePresence } from \"framer-motion\"\n\n/**\n * An example of pairing AnimatePresence with layout animations to create a notifications list\n * that correctly animate into their new positions as others are added/removed.\n */\n\nfunction Notification({ id, notifications, setNotifications }) {\n    return (\n        <motion.li\n            id={id}\n            layout\n            drag=\"x\"\n            dragConstraints={{ left: 0, right: 0 }}\n            initial={{ opacity: 0, y: 50, scale: 0 }}\n            animate={{ opacity: 1, y: 0, scale: 1 }}\n            exit={{\n                opacity: 0,\n                scale: 0.5,\n                transition: { duration: 0.2 },\n            }}\n            onDrag={(e, { offset }) => {\n                offset.x > 50 && setNotifications(remove(notifications, id))\n            }}\n            onClick={() => setNotifications(remove(notifications, id))}\n        />\n    )\n}\n\nexport const App = () => {\n    const [notifications, setNotifications] = useState([0])\n\n    return (\n        <div className=\"container\">\n            <ul>\n                <AnimatePresence initial={false}>\n                    {notifications.map((id) => (\n                        <Notification\n                            id={id}\n                            key={id}\n                            notifications={notifications}\n                            setNotifications={setNotifications}\n                        />\n                    ))}\n                </AnimatePresence>\n            </ul>\n            <button onClick={() => setNotifications(add(notifications))}>\n                +\n            </button>\n            <style>{styles}</style>\n        </div>\n    )\n}\n\nconst remove = (arr: number[], item: number) => {\n    const itemIndex = arr.findIndex((i) => i === item)\n\n    const newArr = [...arr]\n    newArr.splice(itemIndex, 1)\n    return newArr\n}\n\nlet newIndex = 0\nconst add = (arr: number[]) => {\n    newIndex++\n    return [...arr, newIndex]\n}\n\nconst styles = `\nbody {\n    width: 100vw;\n    height: 100vh;\n    background: linear-gradient(180deg, #ff008c 0%, rgb(211, 9, 225) 100%);\n    overflow: hidden;\n    padding: 0;\n    margin: 0;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n  }\n  \n  * {\n    box-sizing: border-box;\n  }\n  \n  .container {\n    display: flex;\n    width: 100vw;\n    height: 100vh;\n    flex-direction: column;\n  }\n\n  button {\n      position: fixed;\n      bottom: 10px;\n      left: 10px;\n      border-radius: 50%;\n      width: 50px;\n      height: 50px;\n      border: none;\n      background: white;\n      font-size: 48px;\n  }\n  \n  ul,\n  li {\n    padding: 0;\n    margin: 0;\n  }\n  \n  ul {\n    position: fixed;\n    bottom: 0;\n    right: 0;\n    top: 0;\n    display: flex;\n    flex-direction: column;\n    list-style: none;\n    justify-content: flex-end;\n  }\n  \n  li {\n    width: 300px;\n    background: white;\n    margin: 10px;\n    flex: 0 0 100px;\n    border-radius: 20px;\n  }\n  `\n"
+  },
+  {
+   "key": "AnimatePresence-notifications-list-pop",
+   "name": "AnimatePresence-notifications-list-pop",
+   "compCn": "通知弹出",
+   "descCn": "通知逐条弹出并自动移除",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-notifications-list-pop.tsx",
+   "src": "import { forwardRef, useState } from \"react\";\nimport { motion, AnimatePresence } from \"framer-motion\"\n\nconst Notification = forwardRef(function (\n    { id, notifications, setNotifications, style },\n    ref\n) {\n    return (\n        <motion.li\n            id={id}\n            layout\n            drag=\"x\"\n            ref={ref}\n            dragConstraints={{ left: 0, right: 0 }}\n            initial={{ opacity: 0, y: 50, scale: 0 }}\n            animate={{ opacity: 1, y: 0, scale: 1 }}\n            exit={{\n                opacity: 0,\n                scale: 0.5,\n                transition: { duration: 0.2 },\n            }}\n            onDrag={(e, { offset }) => {\n                offset.x > 50 && setNotifications(remove(notifications, id))\n            }}\n            onClick={() => setNotifications(remove(notifications, id))}\n            style={style}\n        />\n    )\n})\n\nexport const App = () => {\n    const [notifications, setNotifications] = useState([0])\n\n    return (\n        <div className=\"container\">\n            <ul>\n                <AnimatePresence mode=\"popLayout\" initial={false}>\n                    {notifications.map((id) => (\n                        <Notification\n                            id={id}\n                            key={id}\n                            notifications={notifications}\n                            setNotifications={setNotifications}\n                        />\n                    ))}\n                </AnimatePresence>\n            </ul>\n            <button onClick={() => setNotifications(add(notifications))}>\n                +\n            </button>\n            <style>{styles}</style>\n        </div>\n    )\n}\n\nconst remove = (arr: number[], item: number) => {\n    const itemIndex = arr.findIndex((i) => i === item)\n\n    const newArr = [...arr]\n    newArr.splice(itemIndex, 1)\n    return newArr\n}\n\nlet newIndex = 0\nconst add = (arr: number[]) => {\n    newIndex++\n    return [...arr, newIndex]\n}\n\nconst styles = `\nbody {\n    width: 100vw;\n    height: 100vh;\n    background: linear-gradient(180deg, #ff008c 0%, rgb(211, 9, 225) 100%);\n    overflow: hidden;\n    padding: 0;\n    margin: 0;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n  }\n  \n  * {\n    box-sizing: border-box;\n  }\n  \n  .container {\n    display: flex;\n    width: 100vw;\n    height: 100vh;\n    flex-direction: column;\n  }\n\n  button {\n      position: fixed;\n      bottom: 10px;\n      left: 10px;\n      border-radius: 50%;\n      width: 50px;\n      height: 50px;\n      border: none;\n      background: white;\n      font-size: 48px;\n  }\n  \n  ul,\n  li {\n    padding: 0;\n    margin: 0;\n  }\n  \n  ul {\n    position: fixed;\n    bottom: 0;\n    right: 0;\n    top: 0;\n    display: flex;\n    flex-direction: column;\n    list-style: none;\n    justify-content: flex-end;\n  }\n  \n  li {\n    width: 300px;\n    background: white;\n    margin: 10px;\n    flex: 0 0 100px;\n    border-radius: 20px;\n  }\n  `\n"
+  },
+  {
+   "key": "AnimatePresence-parallel-children",
+   "name": "AnimatePresence-parallel-children",
+   "compCn": "并行子元素",
+   "descCn": "多个子元素同时进出场，互不阻塞",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-parallel-children.tsx",
+   "src": "import { motion, AnimatePresence } from \"framer-motion\"\nimport { useEffect, useState } from \"react\";\n\n/**\n * An example of three top-level AnimatePresence children controlling the exit of a single\n * component (in this case, the Fragment)\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"red\",\n    opacity: 1,\n}\n\nexport const App = () => {\n    const [isVisible, setVisible] = useState(true)\n\n    useEffect(() => {\n        setTimeout(() => {\n            setVisible(!isVisible)\n        }, 3000)\n    })\n\n    return (\n        <AnimatePresence initial={false} onRest={() => console.log(\"rest\")}>\n            {isVisible && (\n                <>\n                    <motion.div\n                        initial={{ opacity: 0 }}\n                        animate={{ opacity: 1 }}\n                        exit={{ opacity: 0 }}\n                        transition={{ duration: 1 }}\n                        style={style}\n                    />\n                    <motion.div\n                        initial={{ opacity: 0 }}\n                        animate={{ opacity: 1 }}\n                        transition={{ duration: 2 }}\n                        style={{ ...style, background: \"green\" }}\n                    />\n                    <motion.div\n                        initial={{ opacity: 0 }}\n                        animate={{ opacity: 1 }}\n                        exit={{ opacity: 0 }}\n                        transition={{ duration: 2 }}\n                        style={{ ...style, background: \"blue\" }}\n                    />\n                </>\n            )}\n        </AnimatePresence>\n    )\n}\n"
+  },
+  {
+   "key": "AnimatePresence-siblings",
+   "name": "AnimatePresence-siblings",
+   "compCn": "兄弟元素切换",
+   "descCn": "同级元素交替出场入场",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-siblings.tsx",
+   "src": "import { motion, AnimatePresence, LayoutGroup } from \"framer-motion\"\nimport { useState } from \"react\"\n\n/**\n * An example of an AnimatePresence child animating in and out with shared layout\n * ensuring that layout update is shared with the sibling `motion.div layout`\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    opacity: 1,\n    borderRadius: 20,\n    margin: 20,\n}\n\nfunction ExitComponent({ id }) {\n    return (\n        <motion.div\n            key={id}\n            initial={{ opacity: 0 }}\n            animate={{ opacity: 1 }}\n            exit={{ opacity: 0 }}\n            transition={{ duration: 1 }}\n            style={style}\n            id={id}\n        />\n    )\n}\n\nexport const App = () => {\n    const [isVisible, setVisible] = useState(true)\n\n    return (\n        <LayoutGroup>\n            <AnimatePresence\n                initial={false}\n                onExitComplete={() => console.log(\"rest a\")}\n            >\n                {isVisible && <ExitComponent id=\"a\" />}\n            </AnimatePresence>\n            <AnimatePresence\n                initial={false}\n                onExitComplete={() => console.log(\"rest b\")}\n            >\n                {isVisible && <ExitComponent id=\"b\" />}\n            </AnimatePresence>\n            <motion.div\n                layout\n                style={style}\n                id=\"c\"\n                onClick={() => setVisible(!isVisible)}\n            />\n        </LayoutGroup>\n    )\n}\n"
+  },
+  {
+   "key": "AnimatePresence-switch",
+   "name": "AnimatePresence-switch",
+   "compCn": "内容切换",
+   "descCn": "切换面板时旧内容退出、新内容进入",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-switch.tsx",
+   "src": "import { motion, AnimatePresence } from \"framer-motion\"\nimport { useState } from \"react\"\n\n/**\n * An example of a single-child AnimatePresence animation\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"red\",\n    opacity: 1,\n}\n\nexport const App = () => {\n    const [key, setKey] = useState(\"a\")\n\n    return (\n        <div\n            onClick={() => {\n                setKey(key === \"a\" ? \"b\" : \"a\")\n            }}\n        >\n            <AnimatePresence\n                initial={false}\n                onExitComplete={() => console.log(\"rest\")}\n            >\n                <motion.div\n                    key={key}\n                    initial={{ opacity: 0 }}\n                    animate={{ opacity: 1 }}\n                    exit={{ opacity: 0 }}\n                    transition={{ duration: 1 }}\n                    style={{\n                        ...style,\n                        background: key === \"a\" ? \"green\" : \"blue\",\n                    }}\n                />\n            </AnimatePresence>\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "AnimatePresence-variants",
+   "name": "AnimatePresence-variants",
+   "compCn": "变体驱动进出场",
+   "descCn": "用 variants 统一编排进出场状态",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-variants.tsx",
+   "src": "import { AnimatePresence, motion, stagger } from \"framer-motion\"\nimport { useEffect, useState } from \"react\"\n\n/**\n * An example of AnimatePresence with exit defined as a variant through a tree.\n */\n\nconst style = {\n    width: 200,\n    height: 200,\n    background: \"white\",\n    opacity: 1,\n}\n\nconst item = {\n    width: 100,\n    height: 100,\n    background: \"red\",\n}\n\nconst itemVariants = {\n    open: { opacity: 1 },\n    closed: { opacity: 0 },\n}\n\nconst listVariants = {\n    open: {\n        opacity: 1,\n        transition: { delayChildren: stagger(1), when: \"beforeChildren\" },\n    },\n    closed: {\n        opacity: 0,\n        transition: {\n            when: \"afterChildren\",\n            delayChildren: stagger(0.3, { from: \"last\" }),\n        },\n    },\n}\n\nexport const App = () => {\n    const [isVisible, setVisible] = useState(true)\n\n    useEffect(() => {\n        setTimeout(() => {\n            setVisible(!isVisible)\n        }, 3000)\n    })\n\n    return (\n        <AnimatePresence initial={false} onRest={() => console.log(\"rest\")}>\n            {isVisible && (\n                <motion.ul\n                    key=\"a\"\n                    initial={\"closed\"}\n                    exit={\"closed\"}\n                    animate=\"open\"\n                    variants={listVariants}\n                    transition={{ duration: 1 }}\n                    style={style}\n                >\n                    <motion.li variants={itemVariants} style={item}>\n                        Test\n                    </motion.li>\n                    <motion.li variants={itemVariants} style={item}>\n                        Test\n                    </motion.li>\n                    <motion.li variants={itemVariants} style={item}>\n                        Test\n                    </motion.li>\n                </motion.ul>\n            )}\n        </AnimatePresence>\n    )\n}\n"
+  },
+  {
+   "key": "AnimatePresence-wait",
+   "name": "AnimatePresence-wait",
+   "compCn": "等待模式",
+   "descCn": "旧内容完全退出后再让新内容入场",
+   "cat": "AnimatePresence",
+   "catCn": "出入场",
+   "comp": "motion",
+   "file": "examples/AnimatePresence-wait.tsx",
+   "src": "import { AnimatePresence, motion } from \"framer-motion\"\nimport { useState } from \"react\"\n\n/**\n * An example of a single-child AnimatePresence animation\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"red\",\n    opacity: 1,\n}\n\nexport const App = () => {\n    const [key, setKey] = useState(0)\n\n    return (\n        <div\n            onClick={() => {\n                setKey(key + 1)\n            }}\n        >\n            <AnimatePresence\n                initial={false}\n                mode=\"wait\"\n                onExitComplete={() => console.log(\"rest\")}\n            >\n                <motion.div\n                    key={key}\n                    initial={{ opacity: 0 }}\n                    animate={{ opacity: 1 }}\n                    exit={{ opacity: 0 }}\n                    transition={{ duration: 1 }}\n                    style={{\n                        ...style,\n                        background: `hsla(${key * 15}, 100%, 50%, 1)`,\n                    }}\n                />\n            </AnimatePresence>\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-CSS-variables",
+   "name": "Animation-CSS-variables",
+   "compCn": "驱动 CSS 变量",
+   "descCn": "动画值直接写入 CSS 变量供样式使用",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-CSS-variables.tsx",
+   "src": "import { useRef, useEffect } from \"react\";\nimport { motion } from \"framer-motion\"\n\n/**\n * An example of Motion's CSS variable support, including fallback support\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"var(--from)\",\n    x: \"var(--x)\",\n}\n\nexport const App = () => {\n    const transition = {\n        type: \"tween\",\n        ease: \"anticipate\",\n        duration: 1,\n    }\n\n    const ref = useRef<HTMLDivElement>(null)\n    useEffect(() => {\n        function changeToVar() {\n            ref.current.style.setProperty(\"--to\", \"cyan\")\n        }\n        const timer = setTimeout(changeToVar, 2000)\n        return () => clearTimeout(timer)\n    })\n\n    return (\n        <div ref={ref}>\n            <motion.div\n                initial={{\n                    background: `var(--token-31a8b72b-4f05-4fb3-b778-63a7fb0d9454, hsl(224, 78%, 54%)) /* {\"name\":\"Midnight Blue\"} */`,\n                }}\n                animate={{\n                    background: `var(--token-666a5765-0e05-4d0e-b396-a6c555d9cdb3, hsl(125, 74%, 43%)) /* {\"name\":\"Goblin Green\"} */`,\n                    \"--x\": \"100px\",\n                }}\n                transition={transition}\n                onUpdate={(v) => console.log(v)}\n                style={style}\n            />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-animate",
+   "name": "Animation-animate",
+   "compCn": "animate 基础",
+   "descCn": "通过 animate 属性驱动元素位移与缩放",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-animate.tsx",
+   "src": "import { motion } from \"framer-motion\"\nimport { useEffect, useState } from \"react\"\n\n/**\n * An example of the tween transition type\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n}\nexport const App = () => {\n    const [state, setState] = useState(false)\n    useEffect(() => {\n        setTimeout(() => {\n            setState(true)\n        }, 300)\n    }, [state])\n\n    return (\n        <motion.div\n            animate={{ x: state ? 0 : 100 }}\n            transition={{ duration: 1 }}\n            style={style}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Animation-batch-read-writes",
+   "name": "Animation-batch-read-writes",
+   "compCn": "批量读写优化",
+   "descCn": "合并读写操作，减少布局抖动",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-batch-read-writes.tsx",
+   "src": "import { MotionConfig, motion } from \"framer-motion\"\n\nconst style = {\n    width: 100,\n    height: 100,\n    backgroundColor: \"#f00\",\n    x: 0,\n    borderRadius: 20,\n    color: \"rgba(0,0,0,0)\",\n}\n\nwindow.MotionHandoffAnimation = () => 0\n\nexport const App = () => {\n    return (\n        <MotionConfig transition={{ duration: 2 }}>\n            <div\n                style={\n                    { \"--a\": \"#00F\", \"--b\": \"360deg\", \"--c\": \"100px\" } as any\n                }\n            >\n                <motion.div\n                    animate={{ backgroundColor: \"var(--a)\" }}\n                    style={style}\n                >\n                    a\n                </motion.div>\n                <motion.div animate={{ y: 100 }} style={style}>\n                    a\n                </motion.div>\n                <svg>\n                    <motion.circle />\n                </svg>\n                <motion.div animate={{ opacity: 0.5 }} style={style}>\n                    a\n                </motion.div>\n                <motion.div\n                    animate={{ rotate: \"var(--b)\", top: \"200px\" }}\n                    style={style}\n                >\n                    a\n                </motion.div>\n                <svg>\n                    <motion.circle />\n                </svg>\n                <motion.div animate={{ x: \"var(--c)\" }} style={style}>\n                    a\n                </motion.div>\n            </div>\n        </MotionConfig>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-between-value-types",
+   "name": "Animation-between-value-types",
+   "compCn": "不同类型间插值",
+   "descCn": "在数值、颜色、百分比之间平滑过渡",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-between-value-types.tsx",
+   "src": "import * as React from \"react\"\nimport { motion, useCycle } from \"framer-motion\"\n\n/**\n * An example of animating between different value types\n */\n\nexport const App = () => {\n    const [width, nextWidth] = useCycle(0, \"100%\", \"calc(50% + 100px)\")\n\n    return (\n        <div style={stretch} onClick={() => nextWidth()}>\n            <motion.div\n                initial={false}\n                animate={{ width }}\n                transition={{ duration: 5 }}\n                style={style}\n            />\n        </div>\n    )\n}\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n}\n\nconst stretch: React.CSSProperties = {\n    position: \"absolute\",\n    top: 0,\n    left: 0,\n    right: 0,\n    bottom: 0,\n    inset: 0,\n    display: \"flex\",\n    justifyContent: \"center\",\n    alignItems: \"center\",\n}\n"
+  },
+  {
+   "key": "Animation-between-value-types-x",
+   "name": "Animation-between-value-types-x",
+   "compCn": "不同类型间插值（横向）",
+   "descCn": "横向排布的多种值类型过渡示例",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-between-value-types-x.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\n/**\n * An example of animating between different value types\n */\n\nexport const App = () => {\n    const [x, cycleX] = useCycle(0, \"calc(3 * var(--width))\")\n\n    return (\n        <motion.div\n            initial={false}\n            animate={{ x }}\n            transition={{ duration: 5, ease: () => 0.5 }}\n            style={{\n                width: 100,\n                height: 100,\n                background: \"white\",\n                \"--width\": \"100px\",\n            }}\n            onClick={() => cycleX()}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Animation-boxShadow",
+   "name": "Animation-boxShadow",
+   "compCn": "阴影动画",
+   "descCn": "多层 box-shadow 之间的平滑插值",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-boxShadow.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\n/**\n * An example of animating the boxShadow property.\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    opacity: 1,\n    boxShadow: \"5px 5px 50px #000\",\n}\n\nexport const App = () => {\n    const [elevation, cycle] = useCycle(\n        { boxShadow: \"5px 5px 50px #fff\" },\n        { boxShadow: \"5px 5px 5px #000\" }\n    )\n\n    return (\n        <motion.div\n            animate={elevation}\n            transition={{ duration: 2 }}\n            onTap={() => cycle()}\n            style={style}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Animation-cleanup",
+   "name": "Animation-cleanup",
+   "compCn": "动画清理",
+   "descCn": "组件卸载时正确清理动画与监听",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-cleanup.tsx",
+   "src": "import { useState } from \"react\";\nimport { motion } from \"framer-motion\"\n\nexport const App = () => {\n    const [open, setOpen] = useState(true)\n    return (\n        <div>\n            {open && (\n                <motion.div\n                    style={{\n                        position: \"absolute\",\n                        backgroundColor: \"black\",\n                        width: \"10px\",\n                        height: \"10px\",\n                    }}\n                    animate={{ left: [0, 100, 0] }}\n                    transition={{\n                        duration: 1,\n                        repeat: Infinity,\n                        times: [0, 0.5, 1],\n                        ease: \"easeInOut\",\n                    }}\n                ></motion.div>\n            )}\n            <button onClick={() => setOpen(false)}>Disable animation</button>\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-display-visibility",
+   "name": "Animation-display-visibility",
+   "compCn": "display 与 visibility",
+   "descCn": "切换 display / visibility 时的过渡表现",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-display-visibility.tsx",
+   "src": "import { useState } from \"react\"\nimport { MotionConfig, motion } from \"framer-motion\"\n\n/**\n * An example of the tween transition type\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n}\n\nexport const App = () => {\n    const [state, setState] = useState(true)\n\n    return (\n        <MotionConfig transition={{ duration: 1 }}>\n            <motion.div\n                initial={{ display: \"block\" }}\n                animate={{\n                    display: state ? \"block\" : \"none\",\n                    visibility: state ? \"visible\" : \"hidden\",\n                    opacity: state ? 1 : 0.2,\n                }}\n                onUpdate={(latest: any) => console.log(latest)}\n                style={style}\n            />\n            <button onClick={() => setState(!state)}>Toggle</button>\n        </MotionConfig>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-filter",
+   "name": "Animation-filter",
+   "compCn": "滤镜动画",
+   "descCn": "模糊、亮度等滤镜参数的动画",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-filter.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\n/**\n * An example of animating the filter property.\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    opacity: 1,\n    // filter: \"brightness(100%)\",\n}\n\nexport const App = () => {\n    return (\n        <motion.div\n            animate={{ filter: \"brightness(0.5)\" }}\n            transition={{ duration: 2 }}\n            style={style}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Animation-height-auto-display-none",
+   "name": "Animation-height-auto-display-none",
+   "compCn": "height auto 展开",
+   "descCn": "从 0 过渡到内容高度并处理 display",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-height-auto-display-none.tsx",
+   "src": "import { useState } from \"react\"\nimport { mix, motion } from \"framer-motion\"\n\n/**\n * This is an example of animating height: auto from a component that was display: none\n *\n * Currently broken\n */\n\nconst Accordion = ({ i, expanded, setExpanded }) => {\n    const isOpen = i === expanded\n\n    // By using `AnimatePresence` to mount and unmount the contents, we can animate\n    // them in and out while also only rendering the contents of open accordions\n    return (\n        <>\n            <motion.header\n                initial={false}\n                animate={{ backgroundColor: isOpen ? \"#FF0088\" : \"#0055FF\" }}\n                onClick={() => setExpanded(isOpen ? false : i)}\n            />\n            <motion.section\n                initial=\"collapsed\"\n                animate={isOpen ? \"open\" : \"collapsed\"}\n                variants={{\n                    open: { display: \"block\", opacity: 1, height: \"auto\" },\n                    collapsed: {\n                        opacity: 0,\n                        height: 0,\n                        transitionEnd: { display: \"none\" },\n                    },\n                }}\n                transition={{ duration: 0.8, ease: [0.04, 0.62, 0.23, 0.98] }}\n            >\n                <ContentPlaceholder />\n            </motion.section>\n        </>\n    )\n}\n\nexport const App = () => {\n    // This approach is if you only want max one section open at a time. If you want multiple\n    // sections to potentially be open simultaneously, they can all be given their own `useState`.\n    const [expanded, setExpanded] = useState<false | number>(0)\n\n    return (\n        <div className=\"example-container\">\n            {[0, 1, 2, 3].map((i) => (\n                <Accordion\n                    i={i}\n                    expanded={expanded}\n                    setExpanded={setExpanded}\n                />\n            ))}\n            <style>{styles}</style>\n        </div>\n    )\n}\n\nconst styles = `body {\n  background-repeat: no-repeat;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  justify-content: flex-start;\n  align-items: flex-start;\n}\n\n.example-container {\n  width: 320px;\n  padding: 20px;\n}\n\n.content-placeholder {\n  padding: 20px;\n  transform-origin: top center;\n}\n\nheader {\n  background: #0055ff;\n  border-radius: 10px;\n  color: white;\n  cursor: pointer;\n  height: 40px;\n  margin-bottom: 20px;\n}\n\n.word {\n  height: 18px;\n  border-radius: 10px;\n  display: inline-block;\n  margin-bottom: 8px;\n  margin-right: 8px;\n  background: #0055ff;\n  border-radius: 10px;\n  display: inline-block;\n}\n\n.paragraph {\n  margin-bottom: 20px;\n}\n\nsection {\n  overflow: hidden;\n}\n\n@media (max-width: 600px) {\n  .content-placeholder {\n    padding-left: 20px;\n  }\n\n  .header .word {\n    height: 30px;\n  }\n\n  .word {\n    height: 14px;\n    margin-bottom: 5px;\n    margin-right: 5px;\n  }\n\n  .paragraph {\n    margin-bottom: 20px;\n  }\n}`\n\nconst randomInt = (min, max) => Math.round(mix(min, max, Math.random()))\nconst generateParagraphLength = () => randomInt(5, 20)\nconst generateWordLength = () => randomInt(20, 100)\n\n// Randomly generate some paragraphs of word lengths\nconst paragraphs = Array(3)\n    .fill(1)\n    .map(() => {\n        return Array(generateParagraphLength()).fill(1).map(generateWordLength)\n    })\n\nexport const Word = ({ width }) => <div className=\"word\" style={{ width }} />\n\nconst Paragraph = ({ words }) => (\n    <div className=\"paragraph\">\n        {words.map((width) => (\n            <Word width={width} />\n        ))}\n    </div>\n)\n\nexport const ContentPlaceholder = () => (\n    <motion.div\n        variants={{ collapsed: { scale: 0.8 }, open: { scale: 1 } }}\n        transition={{ duration: 0.8 }}\n        className=\"content-placeholder\"\n    >\n        {paragraphs.map((words) => (\n            <Paragraph words={words} />\n        ))}\n    </motion.div>\n)\n"
+  },
+  {
+   "key": "Animation-height-auto-padding",
+   "name": "Animation-height-auto-padding",
+   "compCn": "高度与内边距联动",
+   "descCn": "展开时高度与 padding 同步变化不跳动",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-height-auto-padding.tsx",
+   "src": "import { useState } from \"react\"\nimport { motion, AnimatePresence } from \"framer-motion\"\n\nexport const App = () => {\n    const [isExpanded, setExpanded] = useState(false)\n\n    return (\n        <div className=\"example-container\">\n            <AnimatePresence>\n                {isExpanded ? (\n                    <motion.div\n                        animate={{\n                            height: \"auto\",\n                            opacity: 1,\n                            paddingTop: 30,\n                            paddingBottom: 30,\n                        }}\n                        exit={{\n                            height: 0,\n                            opacity: 0,\n                            paddingTop: 0,\n                            paddingBottom: 0,\n                        }}\n                        initial={{\n                            height: 0,\n                            opacity: 0,\n                            paddingTop: 0,\n                            paddingBottom: 0,\n                        }}\n                        style={{ background: \"white\", width: 200 }}\n                    >\n                        Test\n                    </motion.div>\n                ) : null}\n            </AnimatePresence>\n            <button style={{}} onClick={() => setExpanded(!isExpanded)}>\n                Toggle\n            </button>\n            <style>{styles}</style>\n        </div>\n    )\n}\n\nconst styles = `body {\n  background: white!important;\n  background-repeat: no-repeat;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  justify-content: flex-start;\n  align-items: flex-start;\n}\n\n.example-container {\n  width: 320px;\n  padding: 20px;\n}\n}`\n"
+  },
+  {
+   "key": "Animation-height-auto-rotate-scale",
+   "name": "Animation-height-auto-rotate-scale",
+   "compCn": "展开加旋转缩放",
+   "descCn": "展开折叠时同时旋转与缩放",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-height-auto-rotate-scale.tsx",
+   "src": "import { useState } from \"react\"\nimport { motion, mix } from \"framer-motion\"\n\n/**\n * This is an example of animating height: auto while also animation scale and rotate on the same element\n */\n\nconst Accordion = ({ i, expanded, setExpanded }) => {\n    const isOpen = i === expanded\n\n    // By using `AnimatePresence` to mount and unmount the contents, we can animate\n    // them in and out while also only rendering the contents of open accordions\n    return (\n        <>\n            <motion.header\n                initial={false}\n                animate={{ backgroundColor: isOpen ? \"#FF0088\" : \"#0055FF\" }}\n                onClick={() => setExpanded(isOpen ? false : i)}\n            />\n            <motion.section\n                initial=\"collapsed\"\n                animate={isOpen ? \"open\" : \"collapsed\"}\n                variants={{\n                    open: { scale: 1, rotate: 0, opacity: 1, height: \"auto\" },\n                    collapsed: {\n                        scale: 0.5,\n                        rotate: 45,\n                        opacity: 0,\n                        height: 0,\n                    },\n                }}\n                transition={{ duration: 0.8, ease: [0.04, 0.62, 0.23, 0.98] }}\n            >\n                <ContentPlaceholder />\n            </motion.section>\n        </>\n    )\n}\n\nexport const App = () => {\n    // This approach is if you only want max one section open at a time. If you want multiple\n    // sections to potentially be open simultaneously, they can all be given their own `useState`.\n    const [expanded, setExpanded] = useState<false | number>(0)\n\n    return (\n        <div className=\"example-container\">\n            {[0, 1, 2, 3].map((i) => (\n                <Accordion\n                    i={i}\n                    expanded={expanded}\n                    setExpanded={setExpanded}\n                />\n            ))}\n            <style>{styles}</style>\n        </div>\n    )\n}\n\nconst styles = `body {\n  background-repeat: no-repeat;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  justify-content: flex-start;\n  align-items: flex-start;\n}\n\n.example-container {\n  width: 320px;\n  padding: 20px;\n}\n\n.content-placeholder {\n  padding: 20px;\n  transform-origin: top center;\n}\n\nheader {\n  background: #0055ff;\n  border-radius: 10px;\n  color: white;\n  cursor: pointer;\n  height: 40px;\n  margin-bottom: 20px;\n}\n\n.word {\n  height: 18px;\n  border-radius: 10px;\n  display: inline-block;\n  margin-bottom: 8px;\n  margin-right: 8px;\n  background: #0055ff;\n  border-radius: 10px;\n  display: inline-block;\n}\n\n.paragraph {\n  margin-bottom: 20px;\n}\n\nsection {\n  overflow: hidden;\n}\n\n@media (max-width: 600px) {\n  .content-placeholder {\n    padding-left: 20px;\n  }\n\n  .header .word {\n    height: 30px;\n  }\n\n  .word {\n    height: 14px;\n    margin-bottom: 5px;\n    margin-right: 5px;\n  }\n\n  .paragraph {\n    margin-bottom: 20px;\n  }\n}`\n\nconst randomInt = (min, max) => Math.round(mix(min, max, Math.random()))\nconst generateParagraphLength = () => randomInt(5, 20)\nconst generateWordLength = () => randomInt(20, 100)\n\n// Randomly generate some paragraphs of word lengths\nconst paragraphs = Array(3)\n    .fill(1)\n    .map(() => {\n        return Array(generateParagraphLength()).fill(1).map(generateWordLength)\n    })\n\nexport const Word = ({ width }) => <div className=\"word\" style={{ width }} />\n\nconst Paragraph = ({ words }) => (\n    <div className=\"paragraph\">\n        {words.map((width) => (\n            <Word width={width} />\n        ))}\n    </div>\n)\n\nexport const ContentPlaceholder = () => (\n    <motion.div transition={{ duration: 0.8 }} className=\"content-placeholder\">\n        {paragraphs.map((words) => (\n            <Paragraph words={words} />\n        ))}\n    </motion.div>\n)\n"
+  },
+  {
+   "key": "Animation-keyframes",
+   "name": "Animation-keyframes",
+   "compCn": "关键帧序列",
+   "descCn": "用数组定义多段关键帧动画",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-keyframes.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\n/**\n * An example of the Motion keyframes syntax.\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    x: 0,\n    borderRadius: 20,\n}\n\nexport const App = () => {\n    const [animate, cycle] = useCycle(\"a\", \"b\")\n    return (\n        <motion.div\n            initial={false}\n            animate={animate}\n            variants={{\n                a: { x: [0, 200] },\n                b: { x: [0, 200] },\n            }}\n            onClick={() => cycle()}\n            transition={{\n                duration: 2,\n                easings: [\"circOut\", \"circOut\", \"circOut\"],\n                times: [0, 0.1, 0.9, 1],\n            }}\n            style={style}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Animation-layout-delay-children",
+   "name": "Animation-layout-delay-children",
+   "compCn": "布局动画延迟子元素",
+   "descCn": "子元素按顺序延迟跟随布局变化",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-delay-children.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\nexport const App = () => {\n    const [isOpen, toggleIsOpen] = useCycle(false, true)\n\n    return (\n        <div style={overlay}>\n            <h1 style={label}>After</h1>\n            <motion.div\n                id=\"parent\"\n                layout\n                initial={false}\n                animate={{ borderRadius: isOpen ? 0 : 20 }}\n                style={isOpen ? containerOpen : containerClosed}\n                onClick={toggleIsOpen}\n                transition={{\n                    default: { duration: 0.5, type: \"spring\", bounce: 0 },\n                    borderRadius: { duration: 0.4, ease: \"linear\" },\n                }}\n            >\n                <motion.div\n                    id=\"child\"\n                    layout\n                    style={isOpen ? avatarOpen : avatarClosed}\n                    transition={{\n                        delay: 0.5,\n                        duration: 0.7,\n                        type: \"spring\",\n                        bounce: 0.3,\n                    }}\n                />\n            </motion.div>\n        </div>\n    )\n}\n\nconst label = {\n    color: \"white\",\n    position: \"absolute\",\n    top: 30,\n    left: 50,\n    lineHeight: \"50px\",\n    fontSize: 36,\n    fontFamily: \"GT Walsheim\",\n}\n\nconst container = {\n    background: \"#363636\",\n    position: \"absolute\",\n    padding: 20,\n    cursor: \"pointer\",\n    WebkitTapHighlightColor: \"transparent\",\n}\n\nconst containerOpen = {\n    ...container,\n    top: 0,\n    right: 0,\n    bottom: 0,\n    width: 250,\n}\n\nconst containerClosed = {\n    ...container,\n    bottom: 50,\n    left: \"calc(50% - 150px)\",\n    width: 300,\n}\n\nconst avatar = {\n    borderRadius: \"50%\",\n    background: \"#22cc88\",\n    width: 60,\n    height: 60,\n}\n\nconst avatarOpen = {\n    ...avatar,\n    width: 180,\n    height: 180,\n    position: \"relative\",\n    left: 30,\n    top: 30,\n}\n\nconst avatarClosed = {\n    ...avatar,\n}\n\nconst overlay = {\n    position: \"fixed\",\n    top: 0,\n    left: 0,\n    right: 0,\n    bottom: 0,\n    background: \"#191919\",\n}\n"
+  },
+  {
+   "key": "Animation-layout-nested-position",
+   "name": "Animation-layout-nested-position",
+   "compCn": "嵌套布局定位",
+   "descCn": "嵌套容器内的定位与布局动画",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-nested-position.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\n/**\n * This example demonstrates that nested components automatically factor in parent size deltas\n */\nconst transition = { duration: 3, ease: \"circIn\" }\n\nexport const App = () => {\n    const [isOpen, toggleIsOpen] = useCycle(true, false)\n    const childStyles = isOpen ? openChild : closedChild\n    return (\n        <motion.div\n            layout\n            transition={transition}\n            style={isOpen ? openParent : closedParent}\n            onClick={() => toggleIsOpen()}\n            onLayoutAnimationStart={() => console.log(\"start\")}\n            onLayoutAnimationComplete={() => console.log(\"complete\")}\n            id=\"parent\"\n        >\n            {/* {!isOpen && (\n                <motion.div\n                    layout\n                    style={{\n                        ...childStyles,\n                        height: \"30%\",\n                        backgroundColor: isOpen ? \"red\" : \"yellow\",\n                        width: isOpen ? \"50%\" : \"100%\",\n                    }}\n                    id=\"superkid\"\n                />\n            )} */}\n            <motion.div\n                layout\n                transition={transition}\n                style={childStyles}\n                id=\"child\"\n            >\n                <motion.div\n                    layout\n                    transition={transition}\n                    style={{\n                        ...childStyles,\n                        height: \"30%\",\n                        backgroundColor: isOpen ? \"yellow\" : \"red\",\n                        width: isOpen ? \"50%\" : \"100%\",\n                    }}\n                    id=\"yr\"\n                ></motion.div>\n            </motion.div>\n        </motion.div>\n    )\n}\n\nconst parent = {\n    position: \"absolute\",\n    backgroundColor: \"white\",\n    display: \"flex\",\n    alignItems: \"center\",\n    justifyContent: \"center\",\n}\n\nconst openParent = {\n    ...parent,\n    width: 400,\n    height: 400,\n    left: 400,\n    top: 0,\n    alignItems: \"flex-end\",\n    justifyContent: \"flex-end\",\n}\n\nconst closedParent = {\n    ...parent,\n    width: 200,\n    height: 200,\n    left: 0,\n    top: 0,\n    alignItems: \"flex-start\",\n    justifyContent: \"flex-start\",\n}\n\nconst child = {\n    width: 150,\n    height: 150,\n    backgroundColor: \"blue\",\n    display: \"flex\",\n}\n\nconst openChild = {\n    ...child,\n    alignItems: \"center\",\n    justifyContent: \"center\",\n}\n\nconst closedChild = {\n    ...child,\n    alignItems: \"flex-start\",\n    justifyContent: \"flex-start\",\n}\n"
+  },
+  {
+   "key": "Animation-layout-scale-correction",
+   "name": "Animation-layout-scale-correction",
+   "compCn": "缩放矫正",
+   "descCn": "父级缩放时自动矫正子元素变形",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-scale-correction.tsx",
+   "src": "import { motion } from \"framer-motion\"\nimport { useEffect, useState } from \"react\"\n\n/**\n * This demonstrates child scale correction working through a muggle motion\n * component.\n */\nconst transition = { duration: 10 }\nexport const App = () => {\n    const [isOn, setIsOn] = useState(false)\n\n    // Double render to ensure it doesn't matter if we trigger a animate transition mid-animation\n    useEffect(() => {\n        isOn && setTimeout(() => setIsOn(isOn), 500)\n    }, [isOn])\n\n    return (\n        <motion.div\n            layout\n            onClick={() => setIsOn(!isOn)}\n            transition={transition}\n            style={{\n                background: \"white\",\n                width: isOn ? \"500px\" : \"200px\",\n                height: isOn ? \"500px\" : \"200px\",\n                display: \"flex\",\n                justifyContent: \"center\",\n                alignItems: \"center\",\n            }}\n        >\n            <motion.div>\n                <motion.div\n                    layout\n                    transition={transition}\n                    style={{\n                        background: \"red\",\n                        width: \"100px\",\n                        height: \"100px\",\n                    }}\n                />\n            </motion.div>\n        </motion.div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-layout-seperate-children",
+   "name": "Animation-layout-seperate-children",
+   "compCn": "分离子元素布局",
+   "descCn": "子元素独立做布局动画互不影响",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-seperate-children.tsx",
+   "src": "import { useState } from \"react\"\nimport { motion } from \"framer-motion\"\n\n/**\n * An example of auto animation by setting `animate` to `true`.\n */\n\nexport const App = () => {\n    const [isOpen, setIsOpen] = useState(false)\n    const style = isOpen ? open : closed\n\n    return (\n        <motion.div\n            style={{\n                position: \"absolute\",\n                backgroundColor: \"white\",\n                ...style,\n            }}\n            transition={{\n                x: {\n                    duration: 0.65,\n                    ease: isOpen ? [0.4, 0, 0.1, 1] : [0.4, 0, 0.1, 1],\n                },\n                y: {\n                    delay: isOpen ? 0.1 : 0,\n                    duration: isOpen ? 0.55 : 0.25,\n                    ease: isOpen ? \"easeInOut\" : [0.4, 0, 0.1, 1],\n                },\n            }}\n            layout\n            onClick={() => setIsOpen(!isOpen)}\n        >\n            <motion.div layout style={ball} transition={{ duration: 0.5 }} />\n        </motion.div>\n    )\n}\n\nconst ball = {\n    position: \"relative\",\n    top: 10,\n    left: 10,\n    width: 50,\n    height: 50,\n    backgroundColor: \"red\",\n    borderRadius: 25,\n}\n\nconst open = {\n    top: 0,\n    right: 0,\n    bottom: 0,\n    width: 200,\n}\n\nconst closed = {\n    bottom: 20,\n    left: 20,\n    width: 120,\n    height: 40,\n}\n"
+  },
+  {
+   "key": "Animation-layout-size",
+   "name": "Animation-layout-size",
+   "compCn": "尺寸布局动画",
+   "descCn": "元素宽高变化时的连续布局过渡",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-size.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\n/**\n * An example of animating the boxShadow property.\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n}\n\nexport const App = () => {\n    const [open, cycle] = useCycle(false, true)\n\n    return (\n        <div\n            onClick={() => cycle()}\n            style={{\n                position: \"fixed\",\n                top: 0,\n                left: 0,\n                right: 0,\n                bottom: 0,\n                display: \"flex\",\n                alignItems: \"center\",\n                justifyContent: \"center\",\n            }}\n        >\n            <motion.div\n                layout\n                transition={{ duration: 2 }}\n                initial={{ borderRadius: 20 }}\n                style={{\n                    ...style,\n                    height: open ? 300 : 100,\n                }}\n            />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-layout-text-size",
+   "name": "Animation-layout-text-size",
+   "compCn": "文字尺寸布局",
+   "descCn": "字号变化时文字与容器一起过渡",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-text-size.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\nexport const App = () => {\n    const [isOn, toggleOn] = useCycle(false, true)\n\n    return (\n        <div style={{ color: \"white\" }} onClick={() => toggleOn()}>\n            <motion.p\n                layout\n                style={{\n                    fontSize: isOn ? 100 : 24,\n                    fontWeight: \"bold\",\n                    fontFamily: \"Helvetica\",\n                }}\n            >\n                TEXT\n            </motion.p>\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-layout-transform-template",
+   "name": "Animation-layout-transform-template",
+   "compCn": "transform 模板",
+   "descCn": "自定义 transform 模板参与布局动画",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-transform-template.tsx",
+   "src": "import { motion } from \"framer-motion\"\nimport { useState } from \"react\"\n\n/**\n * This example replicates the centering technique of Framer which applies a `transformTemplate` prop\n * that adds `transform(-50% -50%)`\n */\n\nexport const App = () => {\n    const [isOn, setIsOn] = useState(false)\n\n    return (\n        <motion.div\n            onClick={() => setIsOn(!isOn)}\n            transformTemplate={(_, generated) =>\n                `translate(-50%, -50%) ${generated}`\n            }\n            layout\n            style={{\n                boxSizing: \"border-box\",\n                width: \"170px\",\n                height: \"100px\",\n                borderRadius: \"100px\",\n                padding: \"10px\",\n                backgroundColor: isOn ? \"#09f\" : \"#bbb\",\n            }}\n        >\n            <motion.div\n                layout\n                style={{\n                    width: \"80px\",\n                    height: \"80px\",\n                    backgroundColor: \"#ffffff\",\n                    borderRadius: \"200px\",\n                    float: isOn ? \"right\" : \"left\",\n                }}\n            />\n        </motion.div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-layout-update-stress",
+   "name": "Animation-layout-update-stress",
+   "compCn": "布局压力测试",
+   "descCn": "大量元素同时更新布局的性能表现",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-layout-update-stress.tsx",
+   "src": "import { motion, useCycle } from \"framer-motion\"\n\n/**\n * This is an example used to stress-test the updateDelta algorithm\n */\n\nconst maxChildren = 4\nconst maxDepth = 2\nfunction layoutChildren(currentDepth: number) {\n    const children = []\n\n    for (let i = 0; i < maxChildren; i++) {\n        children.push(\n            <motion.div\n                layout\n                key={i}\n                style={{\n                    display: \"flex\",\n                    alignItems: \"stretch\",\n                    justifyContent: \"stretch\",\n                    backgroundColor:\n                        currentDepth === 0\n                            ? \"red\"\n                            : currentDepth === 1\n                            ? \"blue\"\n                            : \"green\",\n                    width: \"25%\",\n                    height: \"25%\",\n                }}\n            >\n                {currentDepth < maxDepth && layoutChildren(currentDepth + 1)}\n            </motion.div>\n        )\n    }\n\n    return children\n}\n\nexport const App = () => {\n    const [isOpen, toggleIsOpen] = useCycle(true, false)\n\n    return (\n        <motion.div\n            layout\n            onClick={() => toggleIsOpen()}\n            style={{\n                width: \"500px\",\n                height: \"500px\",\n                background: \"white\",\n                display: \"flex\",\n                alignItems: isOpen ? \"flex-end\" : \"stretch\",\n                justifyContent: \"stretch\",\n            }}\n        >\n            {layoutChildren(0)}\n        </motion.div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-repeat-spring",
+   "name": "Animation-repeat-spring",
+   "compCn": "弹簧重复动画",
+   "descCn": "spring 缓动配合重复循环",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-repeat-spring.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\n/**\n * An example of the Motion keyframes syntax.\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    x: 0,\n    borderRadius: 20,\n}\n\nexport const App = () => {\n    return (\n        <motion.div\n            initial={{ x: -300 }}\n            animate={{ x: 300 }}\n            transition={{\n                type: \"spring\",\n                delay: 1,\n                repeat: 2,\n                repeatDelay: 1,\n                repeatType: \"reverse\",\n            }}\n            style={style}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Animation-reverse",
+   "name": "Animation-reverse",
+   "compCn": "反向播放",
+   "descCn": "动画反向执行回到初始状态",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-reverse.tsx",
+   "src": "import { useAnimate } from \"framer-motion\"\n\nexport const App = () => {\n    const [scope, animate] = useAnimate()\n\n    return (\n        <div className=\"App\" ref={scope}>\n            <div\n                className=\"four\"\n                style={{ width: 50, height: 50, backgroundColor: \"blue\" }}\n            ></div>\n            <p>reverse</p>\n            <button\n                onClick={() => {\n                    const animation = animate([\n                        \"my label\",\n                        [\".four\", { x: 90 }, { duration: 2 }],\n                    ])\n\n                    animation.time = animation.duration\n                    animation.speed = -1\n                }}\n            >\n                play\n            </button>\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-spring-css",
+   "name": "Animation-spring-css",
+   "compCn": "CSS 弹簧动画",
+   "descCn": "把弹簧参数映射为 CSS 动画",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-spring-css.tsx",
+   "src": "import { spring } from \"framer-motion/dom\"\nimport { motion } from \"framer-motion\"\nimport { useEffect, useState } from \"react\"\n\nconst height = 100\nconst width = 500\nconst margin = 10\n\nexport function SpringVisualiser({ transition }: any) {\n    const { duration, bounce } = {\n        duration: transition.duration * 1000,\n        bounce: transition.bounce,\n    }\n    const springResolver = spring({\n        bounce,\n        visualDuration: duration,\n        keyframes: [0, 1],\n    })\n\n    let curveLine = `M${margin} ${margin + height}`\n    let perceptualMarker = \"\"\n\n    const step = 10\n    for (let i = 0; i <= width; i++) {\n        const t = i * step\n\n        if (t > duration && perceptualMarker === \"\") {\n            perceptualMarker = `M${margin + i} ${margin} L${margin + i} ${\n                margin + height\n            }`\n        }\n\n        curveLine += `L${margin + i} ${\n            margin + (height - springResolver.next(t).value * (height / 2))\n        }`\n    }\n\n    return (\n        <svg\n            xmlns=\"http://www.w3.org/2000/svg\"\n            width={width + margin * 2}\n            height={height + margin * 2}\n        >\n            <path\n                d={curveLine}\n                fill=\"transparent\"\n                strokeWidth=\"2\"\n                stroke=\"#AAAAAA\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n            ></path>\n            <path\n                d={perceptualMarker}\n                fill=\"transparent\"\n                strokeWidth=\"2\"\n                stroke=\"#AAAAAA\"\n                strokeLinecap=\"round\"\n                strokeLinejoin=\"round\"\n            ></path>\n        </svg>\n    )\n}\n\n/**\n * An example of the tween transition type\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n}\nexport const App = () => {\n    const [state, setState] = useState(false)\n\n    const [duration, setDuration] = useState(1)\n    const [bounce, setBounce] = useState(0.2)\n\n    useEffect(() => {\n        setTimeout(() => {\n            setState(true)\n        }, 300)\n    }, [state])\n\n    return (\n        <>\n            <div\n                style={{\n                    ...style,\n                    transform: state ? \"translateX(200px)\" : \"none\",\n                    transition: \"transform \" + spring(duration, bounce),\n                }}\n            />\n            <motion.div\n                animate={{\n                    transform: state ? \"translateX(200px)\" : \"translateX(0)\",\n                }}\n                transition={{\n                    visualDuration: duration,\n                    bounce,\n                    type: \"spring\",\n                }}\n                style={style}\n            />\n            <SpringVisualiser\n                transition={{\n                    duration,\n                    type: \"spring\",\n                    bounce,\n                    durationBasedSpring: true,\n                }}\n            />\n            <input\n                type=\"range\"\n                min=\"0\"\n                max=\"1\"\n                step=\"0.01\"\n                value={bounce}\n                onChange={(e) => setBounce(Number(e.target.value))}\n            />\n            <input\n                type=\"range\"\n                min=\"0\"\n                max=\"10\"\n                step=\"0.1\"\n                value={duration}\n                onChange={(e) => setDuration(Number(e.target.value))}\n            />\n        </>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-stagger",
+   "name": "Animation-stagger",
+   "compCn": "交错动画",
+   "descCn": "子元素按顺序错开时间依次入场",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-stagger.tsx",
+   "src": "import * as React from \"react\"\nimport { useState } from \"react\"\nimport { motion } from \"framer-motion\"\n\nconst sidebarStyle = {\n    width: 100,\n    position: \"absolute\",\n    top: 0,\n    left: 0,\n    bottom: 0,\n    background: \"white\",\n    listStyle: \"none\",\n    padding: 40,\n    margin: 0,\n}\n\nconst itemStyle = {\n    width: 100,\n    height: 100,\n    background: \"red\",\n    padding: 0,\n    margin: 0,\n}\n\nexport const App = () => {\n    const [isOpen, setIsOpen] = useState(true)\n    const [items, setItems] = React.useState([0, 1, 2, 3, 4, 5])\n    const sidebarPoses = {\n        open: {\n            x: 0,\n            transition: {\n                when: \"beforeChildren\",\n                staggerChildren: 0.05,\n                staggerDirection: -1,\n            },\n        },\n        closed: {\n            x: -180,\n            transition: {\n                when: \"afterChildren\",\n                staggerChildren: 0.05,\n            },\n        },\n    }\n\n    const itemPoses = {\n        open: {\n            scale: 1,\n            opacity: 1,\n            transition: {\n                scale: {\n                    type: \"spring\",\n                    stiffness: 400,\n                    velocity: 40,\n                    damping: 20,\n                },\n            },\n        },\n        closed: { scale: 0.5, opacity: 0.1, duration: 1 },\n    }\n\n    return (\n        <motion.ul\n            variants={sidebarPoses}\n            initial=\"closed\"\n            animate={isOpen ? \"open\" : \"closed\"}\n            style={sidebarStyle}\n            onClick={() => setIsOpen(!isOpen)}\n        >\n            {shuffle(items).map((i) => {\n                return (\n                    <motion.li key={i} variants={itemPoses} style={itemStyle} />\n                )\n            })}\n        </motion.ul>\n    )\n}\nfunction shuffle(array: any[]) {\n    let currentIndex = array.length,\n        temporaryValue,\n        randomIndex\n\n    // While there remain elements to shuffle...\n    while (0 !== currentIndex) {\n        // Pick a remaining element...\n        randomIndex = Math.floor(Math.random() * currentIndex)\n        currentIndex -= 1\n\n        // And swap it with the current element.\n        temporaryValue = array[currentIndex]\n        array[currentIndex] = array[randomIndex]\n        array[randomIndex] = temporaryValue\n    }\n\n    return array\n}\n"
+  },
+  {
+   "key": "Animation-stagger-custom",
+   "name": "Animation-stagger-custom",
+   "compCn": "自定义交错",
+   "descCn": "用函数自定义每个子元素的交错延迟",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-stagger-custom.tsx",
+   "src": "import { useState, useEffect } from \"react\"\nimport { useAnimation, distance2D, wrap } from \"framer-motion\"\nimport { motion } from \"framer-motion\"\n\nconst count = 100\nconst len = Math.floor(Math.sqrt(count))\nconst max = Math.hypot(len, len)\nconst col = (v) => wrap(0, len, v)\nconst row = (i) => Math.floor(i / len)\nconst stagger = 0.1\n\nlet interval\n\nexport const App = () => {\n    const [center, setCenter] = useState({ x: len / 2, y: len / 2 })\n\n    const cells = Array.from(Array(count).keys()).map((i) => {\n        return (\n            <Cell\n                center={center}\n                i={i}\n                onClick={() => setCenter({ x: col(i), y: row(i) })}\n            />\n        )\n    })\n\n    return (\n        <div>\n            <div\n                style={{\n                    display: \"grid\",\n                    gridTemplateColumns: `repeat(${len}, 1fr)`,\n                    gridGap: 8,\n                    height: 320,\n                    width: 320,\n                    margin: \"32px auto\",\n                }}\n            >\n                {cells}\n            </div>\n            click to ripple\n        </div>\n    )\n}\n\nconst Cell = ({ center, i, onClick }) => {\n    const x = col(i)\n    const y = row(i)\n    const d = distance2D({ x, y }, center)\n    const n = Math.max(d / max, 0.05) // normalized\n\n    const animation = useAnimation()\n\n    const animate = async () => {\n        await animation.start({\n            scale: 1,\n            y: 0,\n            opacity: 1,\n            transition: { duration: 0.15 },\n        })\n\n        await animation.start({\n            scale: Math.min(1, 0.2 + n),\n            y: Math.max(0, (0.5 - n) * 50),\n            opacity: 0.5,\n            transition: {\n                delay: d * stagger,\n                type: \"tween\",\n                ease: \"easeInOut\",\n                duration: 0.5,\n                repeat: Infinity,\n                repeatType: \"reverse\",\n            },\n        })\n    }\n\n    useEffect(() => {\n        animate()\n    })\n\n    return (\n        <div style={{ height: \"100%\", width: \"100%\" }} onClick={onClick}>\n            <motion.div\n                style={{\n                    height: \"100%\",\n                    width: \"100%\",\n                    borderRadius: \"50%\",\n                    background: \"white\",\n                }}\n                animate={animation}\n                key={`cell_${i}`}\n            />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-stress-mount",
+   "name": "Animation-stress-mount",
+   "compCn": "挂载压力测试",
+   "descCn": "大量元素同时挂载动画的性能示例",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-stress-mount.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\n/**\n * An example of the tween transition type\n *\n * Base effect time at 6x CPU throttle with no pregenerated WAAPI animations - 130-160ms\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    \"--number\": 0,\n}\nconst Box = () => {\n    return (\n        <motion.div\n            animate={{\n                backgroundColor: \"var(--color)\",\n                rotate: 90,\n                opacity: [0, 1],\n                x: \"50%\",\n                y: \"50%\",\n                filter: [null, \"blur(1px)\"],\n                \"--number\": 1,\n            }}\n            initial={{ x: 1, y: 0 }}\n            transition={{ duration: 1 }}\n            style={style}\n        />\n    )\n}\n\nexport const App = () => {\n    return (\n        <div\n            style={{\n                width: 1000,\n                display: \"flex\",\n                flexWrap: \"wrap\",\n                \"--color\": \"#f00\",\n            }}\n        >\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n            <Box />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-transition-tween",
+   "name": "Animation-transition-tween",
+   "compCn": "补间过渡",
+   "descCn": "tween 缓动与时长、延迟参数演示",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-transition-tween.tsx",
+   "src": "import { useState } from \"react\"\nimport { motion } from \"framer-motion\"\n\n/**\n * An example of the tween transition type\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n}\n\nexport const App = () => {\n    const [count, setCount] = useState(0)\n    const transition = {\n        type: \"spring\",\n        duration: 0.4,\n        dampingRatio: 0.4,\n    }\n\n    return (\n        <motion.div\n            initial={false}\n            animate={count === 0 || count % 3 ? { x: count * 100 } : undefined}\n            whileHover={{ x: 100, opacity: 0.5 }}\n            transition={transition}\n            style={style}\n            onTap={() => setCount(count + 1)}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Animation-useAnimate-initial-transform",
+   "name": "Animation-useAnimate-initial-transform",
+   "compCn": "useAnimate 初始变换",
+   "descCn": "用 useAnimate 控制初始 transform",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-useAnimate-initial-transform.tsx",
+   "src": "import { useAnimate } from \"framer-motion\"\n\nexport const App = () => {\n    const [scope, animate] = useAnimate()\n\n    return (\n        <div className=\"App\" ref={scope}>\n            <div\n                className=\"four\"\n                style={{\n                    width: 50,\n                    height: 50,\n                    opacity: 0.5,\n                    backgroundColor: \"hotpink\",\n                    transform: \"scale(0.1)\",\n                }}\n            ></div>\n            <p>Take in original transform</p>\n            <button\n                onClick={() => {\n                    animate([\n                        [\n                            \".four\",\n                            { x: 90, scale: 2, opacity: 1 },\n                            { duration: 2 },\n                        ],\n                    ])\n                }}\n            >\n                play\n            </button>\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Animation-variants",
+   "name": "Animation-variants",
+   "compCn": "变体动画",
+   "descCn": "父级切换 variants，子级自动跟随",
+   "cat": "Animation",
+   "catCn": "基础动画",
+   "comp": "motion",
+   "file": "examples/Animation-variants.tsx",
+   "src": "import { Fragment, useState } from \"react\"\nimport { motion, useMotionValue } from \"framer-motion\"\n\nconst MotionFragment = motion.create(Fragment)\n\nexport function App() {\n    const backgroundColor = useMotionValue(\"#f00\")\n    const [isActive, setIsActive] = useState(true)\n    return (\n        <MotionFragment initial=\"initial\" animate={isActive ? \"to\" : \"initial\"}>\n            <motion.div>\n                <motion.div\n                    variants={{\n                        initial: {\n                            backgroundColor: \"#f00\",\n                        },\n                        to: {\n                            backgroundColor: \"#00f\",\n                        },\n                    }}\n                    onClick={() => setIsActive(!isActive)}\n                    style={{ ...box, backgroundColor }}\n                />\n            </motion.div>\n        </MotionFragment>\n    )\n}\n\nconst box = {\n    width: 100,\n    height: 100,\n    backgroundColor: \"#fff\",\n}\n"
+  },
+  {
+   "key": "Benchmark-cold-start-motion",
+   "name": "Benchmark-cold-start-motion",
+   "compCn": "冷启动对比 · Motion",
+   "descCn": "Motion 冷启动耗时的基准测试",
+   "cat": "Benchmark",
+   "catCn": "性能对比",
+   "comp": "motion",
+   "file": "examples/Benchmark-cold-start-motion.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\n/**\n    Cold Start: Motion\n\n    This benchmarks cold start - when an animation library has to\n    read values from the DOM.\n\n    Run in private browsing mode to avoid browser plugins interfering with\n    benchmark.\n */\n\nconst box = {\n    width: 10,\n    height: 100,\n    backgroundColor: \"#fff\",\n}\n\nconst boxContainer = {\n    width: 100,\n    height: 100,\n}\n\nconst num = 100\nconst transition = {\n    easing: \"linear\",\n    duration: 1,\n}\n\nfunction Box() {\n    return (\n        <div style={boxContainer}>\n            <motion.div\n                style={box}\n                animate={{\n                    rotate: Math.random() * 360,\n                    backgroundColor: \"#f00\",\n                    width: Math.random() * 100 + \"%\",\n                    x: 5,\n                }}\n                transition={transition}\n            />\n        </div>\n    )\n}\n\nexport const App = () => {\n    const children = []\n\n    for (let i = 0; i < num; i++) {\n        children.push(<Box />)\n    }\n\n    return (\n        <div\n            style={{\n                padding: 100,\n                width: \"100%\",\n                display: \"flex\",\n                flexWrap: \"wrap\",\n            }}\n        >\n            {children}\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-SharedLayout",
+   "name": "Drag-SharedLayout",
+   "compCn": "拖拽与共享布局",
+   "descCn": "拖动后位置与共享布局动画衔接",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-SharedLayout.tsx",
+   "src": "import { Box, motion } from \"framer-motion\"\nimport { useEffect, useRef, useState } from \"react\"\n\n/**\n * This is an example of transferring drag status by tagging a component with layoutId\n */\n\ninterface TargetProps {\n    onProjectionUpdate: (box: Box) => void\n}\n\nfunction Target({ onProjectionUpdate }: TargetProps) {\n    return (\n        <motion.div\n            style={{\n                background: \"rgba(255, 255, 255, 0.5)\",\n                width: \"100px\",\n                height: \"100px\",\n                borderRadius: \"20px\",\n            }}\n        >\n            <motion.div\n                drag\n                dragConstraints={{ top: 0, left: 0, right: 0, bottom: 0 }}\n                dragElastic={1}\n                onLayoutMeasure={onProjectionUpdate}\n                layoutId=\"a\"\n                style={{\n                    background: \"white\",\n                    width: \"100px\",\n                    height: \"100px\",\n                    borderRadius: \"20px\",\n                    display: \"flex\",\n                    alignItems: \"center\",\n                    justifyContent: \"center\",\n                }}\n            >\n                <motion.div\n                    layoutId=\"dot\"\n                    style={{\n                        background: \"rgb(255, 0, 136)\",\n                        width: \"20px\",\n                        height: \"20px\",\n                        borderRadius: \"10px\",\n                    }}\n                />\n            </motion.div>\n        </motion.div>\n    )\n}\n\nfunction DragDrop() {\n    const viewportWidth = useRef(0)\n    const [is, setIs] = useState(true)\n\n    useEffect(() => {\n        viewportWidth.current = window.innerWidth\n    }, [])\n\n    return (\n        <>\n            <div\n                style={{\n                    display: \"flex\",\n                    alignItems: \"center\",\n                    justifyContent: \"center\",\n                    width: \"50%\",\n                    height: \"100%\",\n                }}\n            >\n                {is && (\n                    <Target\n                        onProjectionUpdate={(box: Box) => {\n                            if (box.x.min > viewportWidth.current / 2 + 100) {\n                                setIs(false)\n                            }\n                        }}\n                    />\n                )}\n            </div>\n            <div\n                style={{\n                    display: \"flex\",\n                    alignItems: \"center\",\n                    justifyContent: \"center\",\n                    width: \"50%\",\n                    height: \"100%\",\n                }}\n            >\n                {!is && (\n                    <Target\n                        onProjectionUpdate={(box: Box) => {\n                            if (box.x.min < viewportWidth.current / 2 - 100) {\n                                setIs(true)\n                            }\n                        }}\n                    />\n                )}\n            </div>\n        </>\n    )\n}\n\nexport const App = () => {\n    return (\n        <div\n            style={{\n                width: \"100vw\",\n                height: \"100vh\",\n                position: \"absolute\",\n                display: \"flex\",\n                alignItems: \"stretch\",\n                justifyContent: \"stretch\",\n            }}\n        >\n            <DragDrop />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-block-viewport-conditionally",
+   "name": "Drag-block-viewport-conditionally",
+   "compCn": "条件阻止移出视口",
+   "descCn": "满足条件时才阻止元素被拖出视口",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-block-viewport-conditionally.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\nconst styleA = {\n    width: 200,\n    height: 200,\n    background: \"white\",\n    borderRadius: 20,\n}\n\n/**\n * This demo needs to be used in mobile emulation mode\n */\nexport const App = () => {\n    return (\n        <div style={{ height: \"500vh\", paddingTop: 100 }}>\n            <motion.div dragDirectionLock drag=\"x\" style={styleA} />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-constraints-ref",
+   "name": "Drag-constraints-ref",
+   "compCn": "拖拽边界约束",
+   "descCn": "拖动被限制在指定容器范围内",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-constraints-ref.tsx",
+   "src": "import { useEffect, useRef, useState } from \"react\"\nimport { motion } from \"framer-motion\"\n\nconst container = {\n    width: \"50%\",\n    height: 300,\n    background: \"rgba(255,255,255,0.5)\",\n    borderRadius: 20,\n    display: \"flex\",\n    justifyContent: \"center\",\n    alignItems: \"center\",\n}\n\nconst child = {\n    width: 200,\n    height: 200,\n    background: \"white\",\n    borderRadius: 20,\n}\n\n/**\n * This sibling layout animation is designed to fuzz/stress the drag constraints\n * measurements. Remeasuring the constraints during drag would previously mess\n * up the position of the draggable element.\n */\nconst SiblingLayoutAnimation = () => {\n    const [state, setState] = useState(false)\n\n    useEffect(() => {\n        const timer = setTimeout(() => setState(!state), 500)\n\n        return () => clearTimeout(timer)\n    }, [state])\n\n    return (\n        <motion.div\n            layout\n            style={{\n                ...child,\n                background: \"blue\",\n                position: \"relative\",\n                left: state ? \"100px\" : \"0\",\n            }}\n        />\n    )\n}\n\nexport const App = () => {\n    const ref = useRef(null)\n    const [count, setCount] = useState(0)\n    return (\n        <>\n            <div ref={ref} style={container}>\n                <motion.div\n                    drag\n                    dragConstraints={ref}\n                    whileTap={{ scale: 0.95 }}\n                    whileHover={{ scale: 1.1 }}\n                    style={child}\n                    onClick={() => setCount(count + 1)}\n                    id=\"draggable\"\n                />\n            </div>\n            <SiblingLayoutAnimation />\n        </>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-constraints-ref-small-container",
+   "name": "Drag-constraints-ref-small-container",
+   "compCn": "小容器约束",
+   "descCn": "拖拽范围限制在较小的参照容器内",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-constraints-ref-small-container.tsx",
+   "src": "import { useRef } from \"react\"\nimport { motion } from \"framer-motion\"\n\nconst container = {\n    width: 200,\n    height: 200,\n    background: \"rgba(255,255,255,0.5)\",\n    borderRadius: 20,\n}\n\nconst child = {\n    width: \"50vw\",\n    height: 300,\n    background: \"white\",\n    borderRadius: 20,\n}\n\nexport const App = () => {\n    const ref = useRef(null)\n    return (\n        <div ref={ref} style={container}>\n            <motion.div\n                drag\n                dragConstraints={ref}\n                whileTap={{ scale: 0.95 }}\n                style={child}\n            />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-constraints-ref-small-container-layout",
+   "name": "Drag-constraints-ref-small-container-layout",
+   "compCn": "小容器约束与布局",
+   "descCn": "约束容器随布局动画变化时仍正确限制",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-constraints-ref-small-container-layout.tsx",
+   "src": "import { useRef } from \"react\"\nimport { motion } from \"framer-motion\"\n\nconst container = {\n    width: 200,\n    height: 200,\n    background: \"rgba(255,255,255,0.5)\",\n    borderRadius: 20,\n}\n\nconst child = {\n    width: \"50vw\",\n    height: 300,\n    background: \"white\",\n    borderRadius: 20,\n}\n\nexport const App = () => {\n    const ref = useRef(null)\n    return (\n        <div ref={ref} style={container}>\n            <motion.div\n                drag\n                dragConstraints={ref}\n                layout\n                whileTap={{ scale: 0.95 }}\n                style={child}\n            />\n        </div>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-constraints-relative",
+   "name": "Drag-constraints-relative",
+   "compCn": "相对约束",
+   "descCn": "相对当前位置计算的可拖动范围",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-constraints-relative.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\nconst styleA = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n    borderRadius: 20,\n}\n\nexport const App = () => {\n    return (\n        <motion.div\n            drag\n            dragElastic\n            dragConstraints={{ top: -100, left: -100, right: 300, bottom: 300 }}\n            whileTap={{ scale: 0.95 }}\n            whileHover={{ scale: 1.1 }}\n            style={styleA}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Drag-constraints-resize",
+   "name": "Drag-constraints-resize",
+   "compCn": "窗口缩放下的约束",
+   "descCn": "容器尺寸变化后约束范围自动更新",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-constraints-resize.tsx",
+   "src": "import { useState, useEffect } from \"react\";\nimport { motion } from \"framer-motion\"\n\nconst styleA = {\n    width: 200,\n    height: 200,\n    borderRadius: 20,\n}\n\nexport function App() {\n    const [backgroundColor, setBackgroundColor] = useState(\"darkgray\")\n    useEffect(() => {\n        const listener = () => {\n            // The re-render will have updateBlockedByResize as true and cause clearMeasurements() to be called.\n            setBackgroundColor(\"pink\")\n        }\n        window.addEventListener(\"resize\", listener)\n        return () => window.removeEventListener(\"resize\", listener)\n    }, [backgroundColor])\n\n    return (\n        <motion.div\n            drag=\"x\"\n            dragConstraints={{ right: 0, left: 0 }}\n            style={{ ...styleA, backgroundColor }}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Drag-draggable",
+   "name": "Drag-draggable",
+   "compCn": "基础拖拽",
+   "descCn": "drag 属性让元素可自由拖动",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-draggable.tsx",
+   "src": "import { motion } from \"framer-motion\"\nimport { useRef, useState } from \"react\"\n\nconst styleA = {\n    width: 200,\n    height: 200,\n    background: \"white\",\n    borderRadius: 20,\n}\n\nexport const App = () => {\n    const ref = useRef(null)\n    const [isTap, setTap] = useState(false)\n    const [isDrag, setDrag] = useState(false)\n    const [isHover, setHover] = useState(false)\n    const [dragCount, setDragCount] = useState(0)\n\n    return (\n        <motion.div\n            drag\n            dragConstraints={{ left: 0, right: 100, top: 0, bottom: 100 }}\n            ref={ref}\n            dragElastic={0}\n            whileTap={{ scale: 0.95 }}\n            onTap={() => setTap(false)}\n            onTapStart={() => setTap(true)}\n            onTapCancel={() => setTap(false)}\n            onDrag={() => setDragCount(dragCount + 1)}\n            onDragStart={() => setDrag(true)}\n            onDragEnd={() => setDrag(false)}\n            onHoverStart={() => {\n                console.log(\"hover start\")\n                setHover(true)\n            }}\n            onHoverEnd={() => {\n                console.log(\"hover end\")\n                setHover(false)\n            }}\n            style={styleA}\n        />\n    )\n}\n"
+  },
+  {
+   "key": "Drag-external-handlers",
+   "name": "Drag-external-handlers",
+   "compCn": "外部拖拽句柄",
+   "descCn": "在元素外部区域也能触发拖拽",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-external-handlers.tsx",
+   "src": "import * as React from \"react\"\nimport { useEffect, useRef } from \"react\"\nimport {\n    motion,\n    useMotionValue,\n    useMotionTemplate,\n    useTransform,\n} from \"framer-motion\"\n\nconst parent = {\n    background: \"rgba(255,255,255,0.2)\",\n    width: \"50%\",\n    height: 300,\n    display: \"flex\",\n    justifyContent: \"stretch\",\n    alignItems: \"stretch\",\n}\n\nconst container = {\n    width: 600,\n    height: 300,\n    background: \"rgba(255,255,255,0.5)\",\n    borderRadius: 20,\n    display: \"flex\",\n    justifyContent: \"flex-start\",\n    alignItems: \"center\",\n}\n\nconst child: React.CSSProperties = {\n    width: 200,\n    height: 200,\n    borderRadius: 20,\n}\n\nexport const App = () => {\n    const ref = useRef()\n    const x = useMotionValue(0)\n    const y = useMotionValue(0)\n    const transform = useMotionTemplate`translate3d(${x}px, ${y}px, 0)`\n    const color = useTransform(\n        x,\n        [0, 100, 200, 300],\n        [\"#f00\", \"#ff0\", \"#0f0\", \"#00f\"]\n    )\n\n    useEffect(() => {\n        return transform.on(\"change\", (v) => console.log(v))\n    })\n\n    return (\n        <motion.div ref={ref} style={container}>\n            <motion.div\n                drag={\"x\"}\n                _dragX={x}\n                _dragY={y}\n                dragConstraints={ref}\n                onMeasureDragConstraints={(constraints) => constraints}\n                style={{\n                    backgroundColor: color,\n                    ...child,\n                    // x,\n                    // y,\n                }}\n            />\n            <motion.div\n                style={{\n                    transform,\n                    backgroundColor: color,\n                    ...child,\n                }}\n            />\n        </motion.div>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-nested",
+   "name": "Drag-nested",
+   "compCn": "嵌套拖拽",
+   "descCn": "内外层元素同时可拖动，事件互不冲突",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-nested.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\nconst scroll = {\n    width: 200,\n    height: 600,\n    background: \"rgba(255,255,255,0.5)\",\n    borderRadius: 20,\n    padding: 20,\n}\n\nconst carousel = {\n    width: 600,\n    height: 200,\n    background: \"white\",\n    borderRadius: 10,\n}\n\nexport const App = () => {\n    return (\n        <motion.div drag=\"y\" style={scroll}>\n            <motion.div drag=\"x\" style={carousel} />\n        </motion.div>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-svg",
+   "name": "Drag-svg",
+   "compCn": "拖拽 SVG 元素",
+   "descCn": "SVG 图形元素的拖拽实现",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-svg.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\nexport const App = () => {\n    return (\n        <svg\n            viewBox=\"0 0 500 500\"\n            style={{\n                width: 500,\n                height: 500,\n                border: \"2px solid white\",\n                borderRadius: 20,\n            }}\n        >\n            <motion.circle\n                cx={300}\n                cy={300}\n                r={50}\n                fill={\"white\"}\n                drag\n                dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}\n            />\n        </svg>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-svg-viewbox",
+   "name": "Drag-svg-viewbox",
+   "compCn": "拖拽与 SVG viewBox",
+   "descCn": "viewBox 坐标系下的拖拽换算",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-svg-viewbox.tsx",
+   "src": "import { useRef } from \"react\"\nimport { motion, MotionConfig, transformViewBoxPoint } from \"framer-motion\"\n\n/**\n * Example demonstrating SVG drag with mismatched viewBox and dimensions.\n *\n * This example shows how to use `transformViewBoxPoint` to correctly\n * handle drag within an SVG where the viewBox coordinates differ from\n * the rendered pixel dimensions.\n *\n * Without transformViewBoxPoint, dragging would move the element 5x\n * faster than expected because the viewBox is 100x100 but rendered at 500x500.\n */\nexport const App = () => {\n    const svgRef = useRef<SVGSVGElement>(null)\n\n    return (\n        <MotionConfig transformPagePoint={transformViewBoxPoint(svgRef)}>\n            <svg\n                ref={svgRef}\n                viewBox=\"0 0 100 100\"\n                style={{\n                    width: 500,\n                    height: 500,\n                    border: \"2px solid white\",\n                    borderRadius: 20,\n                }}\n            >\n                <motion.circle\n                    cx={50}\n                    cy={50}\n                    r={10}\n                    fill=\"white\"\n                    drag\n                    dragConstraints={{\n                        left: -40,\n                        right: 40,\n                        top: -40,\n                        bottom: 40,\n                    }}\n                    dragElastic={0.1}\n                />\n            </svg>\n        </MotionConfig>\n    )\n}\n"
+  },
+  {
+   "key": "Drag-to-reorder",
+   "name": "Drag-to-reorder",
+   "compCn": "拖拽排序",
+   "descCn": "拖动列表项重新排序并平滑让位",
+   "cat": "Drag",
+   "catCn": "拖拽手势",
+   "comp": "motion",
+   "file": "examples/Drag-to-reorder.tsx",
+   "src": "import { useEffect, useState } from \"react\"\nimport { Reorder, useMotionValue, animate } from \"framer-motion\"\n\nconst inactiveShadow = \"0px 0px 0px rgba(0,0,0,0.8)\"\n\nconst Item = ({ item, axis }) => {\n    const y = useMotionValue(0)\n    const boxShadow = useMotionValue(inactiveShadow)\n\n    return (\n        <Reorder.Item\n            value={item}\n            id={item}\n            style={{ boxShadow, y }}\n            transition={{ duration: 0.1 }}\n        >\n            <span>{item}</span>\n            <ReorderIcon />\n        </Reorder.Item>\n    )\n}\n\nexport const App = () => {\n    const [items, setItems] = useState(initialItems)\n    const axis = \"y\"\n\n    return (\n        <Reorder.Group\n            axis=\"y\"\n            onReorder={setItems}\n            style={axis === \"y\" ? verticalList : horizontalList}\n            values={items}\n        >\n            {items.map((item) => (\n                <Item axis={axis} key={item} item={item} />\n            ))}\n            <style>{styles}</style>\n        </Reorder.Group>\n    )\n}\n\nconst initialItems = [\"Tomato\", \"Cucumber\", \"Mustard\", \"Chicken\"]\nexport interface Position {\n    top: number\n    height: number\n}\n\nfunction ReorderIcon() {\n    return (\n        <svg\n            xmlns=\"http://www.w3.org/2000/svg\"\n            viewBox=\"0 0 39 39\"\n            width=\"39\"\n            height=\"39\"\n            // onPointerDown={(e) => {\n            //     dragControls.start(e)\n            // }}\n        >\n            <path\n                d=\"M 5 0 C 7.761 0 10 2.239 10 5 C 10 7.761 7.761 10 5 10 C 2.239 10 0 7.761 0 5 C 0 2.239 2.239 0 5 0 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 19 0 C 21.761 0 24 2.239 24 5 C 24 7.761 21.761 10 19 10 C 16.239 10 14 7.761 14 5 C 14 2.239 16.239 0 19 0 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 33 0 C 35.761 0 38 2.239 38 5 C 38 7.761 35.761 10 33 10 C 30.239 10 28 7.761 28 5 C 28 2.239 30.239 0 33 0 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 33 14 C 35.761 14 38 16.239 38 19 C 38 21.761 35.761 24 33 24 C 30.239 24 28 21.761 28 19 C 28 16.239 30.239 14 33 14 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 19 14 C 21.761 14 24 16.239 24 19 C 24 21.761 21.761 24 19 24 C 16.239 24 14 21.761 14 19 C 14 16.239 16.239 14 19 14 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 5 14 C 7.761 14 10 16.239 10 19 C 10 21.761 7.761 24 5 24 C 2.239 24 0 21.761 0 19 C 0 16.239 2.239 14 5 14 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 5 28 C 7.761 28 10 30.239 10 33 C 10 35.761 7.761 38 5 38 C 2.239 38 0 35.761 0 33 C 0 30.239 2.239 28 5 28 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 19 28 C 21.761 28 24 30.239 24 33 C 24 35.761 21.761 38 19 38 C 16.239 38 14 35.761 14 33 C 14 30.239 16.239 28 19 28 Z\"\n                fill=\"#CCC\"\n            ></path>\n            <path\n                d=\"M 33 28 C 35.761 28 38 30.239 38 33 C 38 35.761 35.761 38 33 38 C 30.239 38 28 35.761 28 33 C 28 30.239 30.239 28 33 28 Z\"\n                fill=\"#CCC\"\n            ></path>\n        </svg>\n    )\n}\n\nconst verticalList = {}\n\nconst horizontalList = {\n    display: \"flex\",\n}\n\nconst styles = `body {\n  width: 100vw;\n  height: 100vh;\n  background: #ffaa00;\n  overflow: hidden;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}\n\nnav {\n  position: absolute;\n  top: 0;\n  left: 0;\n  bottom: 0;\n  width: 300px;\n}\n\nul,\nli {\n  list-style: none;\n  padding: 0;\n  margin: 0;\n    font-family: GT Walsheim, sans serif;\n    font-weight: 700;\n    font-size: 24px;\n}\n\nul {\n  position: relative;\n  width: 300px;\n}\n\nli {\n  border-radius: 10px;\n  margin-bottom: 10px;\n  width: 100%;\n  padding: 20px;\n  position: relative;\n  background: white;\n  border-radius: 5px;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  flex-shrink: 0;\n}\n\nli svg {\n    width: 18px;\n    height: 18px;\n    cursor: grab;\n}\n\n.background {\n  position: absolute;\n  top: 0;\n  left: 0;\n  bottom: 0;\n  width: 300px;\n  background: #fff;\n}\n\n.refresh {\n  padding: 10px;\n  position: absolute;\n  background: rgba(0, 0, 0, 0.4);\n  border-radius: 10px;\n  width: 20px;\n  height: 20px;\n  top: 10px;\n  right: 10px;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  cursor: pointer;\n}\n`\n"
+  },
+  {
+   "key": "Events-whileFocus-variants",
+   "name": "Events-whileFocus-variants",
+   "compCn": "聚焦态变体",
+   "descCn": "元素获得焦点时切换到对应 variants",
+   "cat": "Events",
+   "catCn": "事件与手势",
+   "comp": "motion",
+   "file": "examples/Events-whileFocus-variants.tsx",
+   "src": "import { motion } from \"framer-motion\"\n\n/**\n * An example of using whileHover to convert between different value types\n */\n\nconst style = {\n    width: 100,\n    height: 100,\n    background: \"white\",\n}\n\nconst container = {\n    hidden: { width: 10 },\n    visible: {\n        width: \"100%\",\n    },\n}\n\nexport const App = () => {\n    return (\n        <motion.div\n            variants={container}\n            initial=\"hidden\"\n            whileFocus=\"visible\"\n            style={style}\n        />\n    )\n}\n"
+  }
+ ]
+}

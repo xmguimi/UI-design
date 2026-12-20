@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中心膨胀 · puff-in-center</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .box{width:56px;height:56px;border-radius:14px;background:#111;}
+  @keyframes puff-in-center { 0% { transform: scale(2); filter: blur(4px); opacity: 0; } 100% { transform: scale(1); filter: blur(0); opacity: 1; } }
+  .box { animation: puff-in-center 1.2s cubic-bezier(.25,.8,.25,1) infinite both; }
+</style>
+</head>
+<body>
+<div class="box"></div>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

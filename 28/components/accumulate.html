@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-style="neon" data-pal="neon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>持续累格 · OpenMotion 动效卡 HTML 复刻</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#101116;--ink:#F4F6FA;--mute:rgba(244,246,250,.55);--line:rgba(244,246,250,.16);
+  --accent:#F5A623;--accent2:#FFD79A;--card:rgba(255,255,255,.05);--glow:rgba(245,166,35,.38);
+  --deep:#0A0B0F;
+}
+html[data-style="baolan"]{
+  --bg:#F2F5FC;--ink:#0C1C3D;--mute:rgba(12,28,61,.55);--line:rgba(27,75,224,.18);
+  --accent:#1B4BE0;--accent2:#F5A623;--card:#FFFFFF;--glow:rgba(27,75,224,.20);--deep:#E4EAF8;
+}
+html[data-style="neon"]{
+  --bg:#070C1A;--ink:#E9F2FF;--mute:rgba(200,225,255,.55);
+  --accent:#35E6FF;--accent2:#FF4FD8;--deep:#081022;
+  --line:color-mix(in srgb,var(--accent) 26%,transparent);
+  --card:color-mix(in srgb,var(--accent) 14%,rgba(10,20,44,.76));
+  --glow:color-mix(in srgb,var(--accent) 45%,transparent);
+}
+html[data-style="neon"] #stage{
+  background:
+    radial-gradient(1100px 700px at 82% 6%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),
+    radial-gradient(900px 760px at 8% 96%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 62%),
+    radial-gradient(700px 520px at 50% 50%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),
+    linear-gradient(180deg,#070C1B 0%,#05070F 60%,#04060C 100%);
+}
+html[data-style="neon"] .grain{opacity:.85;mix-blend-mode:normal;
+  background-image:
+    linear-gradient(color-mix(in srgb,var(--accent) 8%,transparent) 1px,transparent 1px),
+    linear-gradient(90deg,color-mix(in srgb,var(--accent) 8%,transparent) 1px,transparent 1px),
+    radial-gradient(circle at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%);
+  background-size:80px 80px,80px 80px,100% 100%}
+html[data-style="neon"] .card{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 20%,rgba(10,20,44,.86)),rgba(8,16,34,.88));
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 10%,transparent),0 30px 90px -50px var(--glow),inset 0 1px 0 rgba(190,240,255,.16);
+  backdrop-filter:blur(6px)}
+html[data-style="neon"] .kicker{color:var(--accent);text-shadow:0 0 22px rgba(53,230,255,.55)}
+html,body{height:100%;background:#05060a}
+body{overflow:hidden;margin:0;
+  font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);color:var(--ink);
+  transform-origin:top left;transition:background .45s ease,color .45s ease}
+.chrome{position:absolute;left:40px;bottom:24px;z-index:90;display:flex;align-items:center;gap:12px;
+  font-size:19px;letter-spacing:.06em;color:var(--mute)}
+.chrome b{color:var(--accent);font-weight:700}
+.styles{position:absolute;right:36px;bottom:20px;z-index:90;display:flex;gap:8px}
+.styles button{font:inherit;font-size:16px;padding:7px 14px;border-radius:999px;cursor:pointer;
+  color:var(--mute);background:transparent;border:1px solid var(--line);transition:.25s}
+.styles button:hover{color:var(--ink);border-color:var(--accent)}
+.styles button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+html[data-style="baolan"] .styles button.on{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px}
+.hud{position:absolute;left:40px;right:40px;top:26px;z-index:90;display:flex;align-items:center;gap:10px;
+  font-size:15px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+.hud em,.hud i{font-style:normal;opacity:.5}
+.hud b{font-size:15px;letter-spacing:.14em;color:var(--accent);border:1px solid var(--line);
+  border-radius:999px;padding:3px 10px;margin-left:6px}
+.hud-r{margin-left:auto;letter-spacing:.18em}
+.hud-logo{color:var(--ink);font-weight:700;letter-spacing:.34em}
+.kicker{font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.h1{font-size:96px;line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.mute{color:var(--mute)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+  background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05),transparent 45%),
+                   radial-gradient(circle at 80% 70%,rgba(255,255,255,.04),transparent 45%)}
+
+html[data-pal="neon"]{--accent:#35E6FF;--accent2:#FF4FD8;--pal-hue:0deg}
+html[data-pal="shamo"]{--accent:#4C7C9B;--accent2:#F2A8C0;--pal-hue:16deg}
+html[data-pal="kongque"]{--accent:#12708F;--accent2:#D9C3A5;--pal-hue:7deg}
+html[data-pal="xigua"]{--accent:#F1554C;--accent2:#A8D96B;--pal-hue:176deg}
+html[data-pal="songmo"]{--accent:#3C5B49;--accent2:#B08A4A;--pal-hue:-42deg}
+html[data-pal="yulin"]{--accent:#1F6E8E;--accent2:#F7C6D6;--pal-hue:10deg}
+html[data-pal="zhusha"]{--accent:#C8102E;--accent2:#7EC8E3;--pal-hue:163deg}
+html[data-pal="zhenzhu"]{--accent:#E2452F;--accent2:#F3D3DE;--pal-hue:-180deg}
+html[data-pal="ganlan"]{--accent:#6B7A3A;--accent2:#E6D3A3;--pal-hue:-113deg}
+html[data-pal="dingxiang"]{--accent:#B9A6D9;--accent2:#7E8B9B;--pal-hue:75deg}
+html[data-pal="qinglan"]{--accent:#4A90C2;--accent2:#F7C6D6;--pal-hue:18deg}
+html[data-pal="niuyouguo"]{--accent:#9CBF3B;--accent2:#D9D9D9;--pal-hue:-112deg}
+html[data-pal="jucheng"]{--accent:#F07A1A;--accent2:#4A5A50;--pal-hue:-161deg}
+html[data-pal="hermes"]{--accent:#F37021;--accent2:#6B6B6B;--pal-hue:-165deg}
+html[data-pal="mizhi"]{--accent:#F2C230;--accent2:#7FB069;--pal-hue:-142deg}
+html[data-pal="tuoyan"]{--accent:#E88C9A;--accent2:#2A2A2A;--pal-hue:163deg}
+
+.pal{position:absolute;right:34px;bottom:18px;z-index:96;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.pal-toggle{font:inherit;font-size:15px;letter-spacing:.08em;padding:8px 16px;border-radius:999px;cursor:pointer;
+  color:var(--ink);background:rgba(8,14,30,.72);border:1px solid var(--line);backdrop-filter:blur(8px);transition:.25s}
+.pal-toggle:hover{border-color:var(--accent);box-shadow:0 0 24px var(--glow)}
+.pal-toggle i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px;vertical-align:middle;background:var(--accent)}
+.pal-toggle i+i{background:var(--accent2)}
+.pal-panel{display:none;grid-template-columns:repeat(2,auto);gap:6px;padding:12px;border-radius:18px;
+  background:rgba(6,11,24,.94);border:1px solid var(--line);backdrop-filter:blur(14px);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.9);max-height:560px;overflow:auto}
+.pal.open .pal-panel{display:grid}
+.pal-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;cursor:pointer;
+  font:inherit;font-size:14px;color:var(--mute);background:transparent;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.pal-item:hover{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.04)}
+.pal-item.on{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.08)}
+.pal-item s{text-decoration:none;display:inline-flex;gap:3px}
+.pal-item s b{width:12px;height:12px;border-radius:50%;display:block}
+
+
+.ac-scene{position:absolute;inset:0;display:flex;align-items:center;gap:110px;padding:0 160px}
+.ac-grid{flex:none;display:grid;grid-template-columns:repeat(12,86px);gap:12px}
+.ac-grid i{width:86px;height:86px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);
+  border:1px solid var(--line);opacity:0;animation:acFill .5s ease forwards}
+.ac-side{flex:1}
+.ac-side b{font-size:180px;font-weight:900;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.ac-side span{font-size:44px;color:var(--accent);margin-left:8px}
+.ac-side p{font-size:26px;color:var(--mute);margin-top:16px;letter-spacing:.08em}
+@keyframes acFill{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none;background:var(--accent);border-color:var(--accent)}}
+
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="hud"><span class="hud-logo">OPEN MOTION</span><i>·</i><span>HTML EDITION</span><b>96</b><span class="hud-r">BEAT SYNC · 30 FPS</span></div>
+  <div class="chrome"><b>EP.04</b><span>持续累格</span></div>
+  <div class="pal" id="pal">
+    <button class="pal-toggle" id="palToggle" title="切换配色"><i></i><i></i><span id="palName">霓虹青 · 品红</span></button>
+    <div class="pal-panel"><button class="pal-item on" data-p="neon"><s><b style="background:#35E6FF"></b><b style="background:#FF4FD8"></b></s>霓虹青 · 品红</button><button class="pal-item" data-p="shamo"><s><b style="background:#4C7C9B"></b><b style="background:#F2A8C0"></b></s>沙漠蓝 · 蔷薇粉</button><button class="pal-item" data-p="kongque"><s><b style="background:#12708F"></b><b style="background:#D9C3A5"></b></s>孔雀蓝 · 浅驼</button><button class="pal-item" data-p="xigua"><s><b style="background:#F1554C"></b><b style="background:#A8D96B"></b></s>西瓜红 · 浅果绿</button><button class="pal-item" data-p="songmo"><s><b style="background:#3C5B49"></b><b style="background:#B08A4A"></b></s>松墨绿 · 古铜金</button><button class="pal-item" data-p="yulin"><s><b style="background:#1F6E8E"></b><b style="background:#F7C6D6"></b></s>雨林蓝 · 樱花粉</button><button class="pal-item" data-p="zhusha"><s><b style="background:#C8102E"></b><b style="background:#7EC8E3"></b></s>朱砂红 · 天青蓝</button><button class="pal-item" data-p="zhenzhu"><s><b style="background:#E2452F"></b><b style="background:#F3D3DE"></b></s>真朱 · 薄花</button><button class="pal-item" data-p="ganlan"><s><b style="background:#6B7A3A"></b><b style="background:#E6D3A3"></b></s>橄榄绿 · 燕麦黄</button><button class="pal-item" data-p="dingxiang"><s><b style="background:#B9A6D9"></b><b style="background:#7E8B9B"></b></s>丁香紫 · 烟灰蓝</button><button class="pal-item" data-p="qinglan"><s><b style="background:#4A90C2"></b><b style="background:#F7C6D6"></b></s>晴岚蓝 · 樱花粉</button><button class="pal-item" data-p="niuyouguo"><s><b style="background:#9CBF3B"></b><b style="background:#D9D9D9"></b></s>牛油果绿 · 浅灰</button><button class="pal-item" data-p="jucheng"><s><b style="background:#F07A1A"></b><b style="background:#4A5A50"></b></s>橘橙 · 深灰绿</button><button class="pal-item" data-p="hermes"><s><b style="background:#F37021"></b><b style="background:#6B6B6B"></b></s>爱马仕橙 · 深灰</button><button class="pal-item" data-p="mizhi"><s><b style="background:#F2C230"></b><b style="background:#7FB069"></b></s>蜜汁黄 · 豆苗绿</button><button class="pal-item" data-p="tuoyan"><s><b style="background:#E88C9A"></b><b style="background:#2A2A2A"></b></s>酡颜粉 · 碳素黑</button></div>
+  </div>
+
+<div class="ac-scene">
+  <div class="ac-grid" id="acGrid"></div>
+  <div class="ac-side"><b class="ac-val">0</b><span>条</span><p>一天一条，攒出来的</p></div>
+</div>
+  <div class="grain"></div>
+</div>
+<script>
+(function(){
+const stageEl=document.getElementById('stage');
+function fit(){
+  const k=Math.min(innerWidth/1920,innerHeight/1080);
+  stageEl.style.transform='translate('+((innerWidth-1920*k)/2)+'px,'+((innerHeight-1080*k)/2)+'px) scale('+k+')';
+}
+fit();addEventListener('resize',fit);
+const q=new URLSearchParams(location.search);
+if(q.has('freeze')){
+  const p=parseFloat(q.get('freeze'))||0.45;
+  requestAnimationFrame(()=>{
+    document.getAnimations().forEach(a=>{
+      try{const d=a.effect.getTiming().duration;a.currentTime=(typeof d==='number'?d:8000)*p;a.pause();}catch(e){}
+    });
+  });
+}
+const pal=document.getElementById('pal'), palToggle=document.getElementById('palToggle'), palName=document.getElementById('palName');
+const palItems=[...document.querySelectorAll('.pal-item')];
+function setPal(k,save){
+  const btn=palItems.find(x=>x.dataset.p===k)||palItems[0];
+  document.documentElement.dataset.pal=btn.dataset.p;
+  palItems.forEach(x=>x.classList.toggle('on',x===btn));
+  if(palName) palName.textContent=btn.textContent.trim();
+  if(save){try{localStorage.setItem('om28pal',btn.dataset.p)}catch(e){}}
+}
+try{const saved=localStorage.getItem('om28pal'); if(saved) setPal(saved,false);}catch(e){}
+if(q.has('pal')) setPal(q.get('pal'),false);
+if(palToggle) palToggle.addEventListener('click',e=>{e.stopPropagation();pal.classList.toggle('open');});
+palItems.forEach(x=>x.addEventListener('click',()=>{setPal(x.dataset.p,true);pal.classList.remove('open');}));
+document.addEventListener('click',e=>{if(pal&&!pal.contains(e.target))pal.classList.remove('open');});
+})();
+
+
+const g=document.getElementById('acGrid');
+let h='';
+for(let i=0;i<96;i++){ h+='<i style="animation-delay:'+((i%12+Math.floor(i/12))*0.02).toFixed(2)+'s"></i>'; }
+g.innerHTML=h;
+const v=document.querySelector('.ac-val');
+(function t(now){ v.textContent=Math.round(96*Math.min(1,(now%9000)/7000)); requestAnimationFrame(t); })(0);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta 云海</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }
+  #v { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="v"></div>
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/vanta.clouds2.min.js"></script>
+<script>
+  VANTA.CLOUDS2({
+    el: '#v',
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 120,
+    minWidth: 120,
+    scale: 1,
+    scaleMobile: 1,
+    backgroundColor: 723724,
+    skyColor: 1053206,
+    cloudColor: 2764083,
+    speed: 0.8
+  });
+</script>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

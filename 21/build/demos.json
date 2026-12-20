@@ -1,0 +1,887 @@
+[
+  {
+    "cat": "animated-beam",
+    "file": "AnimatedBeamDemo.vue",
+    "key": "animated-beam/AnimatedBeamDemo"
+  },
+  {
+    "cat": "animated-beam",
+    "file": "AnimatedBeamDemo2.vue",
+    "key": "animated-beam/AnimatedBeamDemo2"
+  },
+  {
+    "cat": "animated-beam",
+    "file": "AnimatedBeamDemo3.vue",
+    "key": "animated-beam/AnimatedBeamDemo3"
+  },
+  {
+    "cat": "animated-circular-progressbar",
+    "file": "AnimatedCircularProgressBarDemo.vue",
+    "key": "animated-circular-progressbar/AnimatedCircularProgressBarDemo"
+  },
+  {
+    "cat": "animated-list",
+    "file": "AnimatedListDemo.vue",
+    "key": "animated-list/AnimatedListDemo"
+  },
+  {
+    "cat": "animated-modal",
+    "file": "AnimatedModalDemo.vue",
+    "key": "animated-modal/AnimatedModalDemo"
+  },
+  {
+    "cat": "animated-testimonials",
+    "file": "AnimatedTestimonialsDemo.vue",
+    "key": "animated-testimonials/AnimatedTestimonialsDemo"
+  },
+  {
+    "cat": "animated-tooltip",
+    "file": "AnimatedTooltipDemo.vue",
+    "key": "animated-tooltip/AnimatedTooltipDemo"
+  },
+  {
+    "cat": "apple-card-carousel",
+    "file": "AppleCardCarouselDemo.vue",
+    "key": "apple-card-carousel/AppleCardCarouselDemo"
+  },
+  {
+    "cat": "aurora-background",
+    "file": "AuroraBackgroundDemo.vue",
+    "key": "aurora-background/AuroraBackgroundDemo"
+  },
+  {
+    "cat": "balance-slider",
+    "file": "BalanceSliderDemo.vue",
+    "key": "balance-slider/BalanceSliderDemo"
+  },
+  {
+    "cat": "bending-gallery",
+    "file": "BendingGalleryDemo.vue",
+    "key": "bending-gallery/BendingGalleryDemo"
+  },
+  {
+    "cat": "bg-black-hole",
+    "file": "BlackHoleBackgroundDemo.vue",
+    "key": "bg-black-hole/BlackHoleBackgroundDemo"
+  },
+  {
+    "cat": "bg-bubbles",
+    "file": "BubblesBgDemo.vue",
+    "key": "bg-bubbles/BubblesBgDemo"
+  },
+  {
+    "cat": "bg-bubbles",
+    "file": "BubblesBgDemo2.vue",
+    "key": "bg-bubbles/BubblesBgDemo2"
+  },
+  {
+    "cat": "bg-falling-stars",
+    "file": "FallingStarsBgDemo.vue",
+    "key": "bg-falling-stars/FallingStarsBgDemo"
+  },
+  {
+    "cat": "bg-neural",
+    "file": "NeuralBgDemo.vue",
+    "key": "bg-neural/NeuralBgDemo"
+  },
+  {
+    "cat": "bg-particle-whirlpool",
+    "file": "ParticleWhirlpoolBgDemo.vue",
+    "key": "bg-particle-whirlpool/ParticleWhirlpoolBgDemo"
+  },
+  {
+    "cat": "bg-particle-whirlpool",
+    "file": "ParticleWhirlpoolBgDemo2.vue",
+    "key": "bg-particle-whirlpool/ParticleWhirlpoolBgDemo2"
+  },
+  {
+    "cat": "bg-particle-whirlpool",
+    "file": "ParticleWhirlpoolBgDemo3.vue",
+    "key": "bg-particle-whirlpool/ParticleWhirlpoolBgDemo3"
+  },
+  {
+    "cat": "bg-silk",
+    "file": "SilkBackgroundDemo.vue",
+    "key": "bg-silk/SilkBackgroundDemo"
+  },
+  {
+    "cat": "bg-singularity",
+    "file": "SingularityBackgroundDemo.vue",
+    "key": "bg-singularity/SingularityBackgroundDemo"
+  },
+  {
+    "cat": "bg-stars",
+    "file": "StarsBackgroundDemo.vue",
+    "key": "bg-stars/StarsBackgroundDemo"
+  },
+  {
+    "cat": "bg-stractium",
+    "file": "StractiumBackgroundDemo.vue",
+    "key": "bg-stractium/StractiumBackgroundDemo"
+  },
+  {
+    "cat": "bg-thunderstorm",
+    "file": "ThunderstormBackgroundDemo.vue",
+    "key": "bg-thunderstorm/ThunderstormBackgroundDemo"
+  },
+  {
+    "cat": "blur-reveal",
+    "file": "BlurRevealDemo.vue",
+    "key": "blur-reveal/BlurRevealDemo"
+  },
+  {
+    "cat": "book",
+    "file": "BookDemo.vue",
+    "key": "book/BookDemo"
+  },
+  {
+    "cat": "border-beam",
+    "file": "BorderBeamDemo.vue",
+    "key": "border-beam/BorderBeamDemo"
+  },
+  {
+    "cat": "box-reveal",
+    "file": "BoxRevealDemo.vue",
+    "key": "box-reveal/BoxRevealDemo"
+  },
+  {
+    "cat": "breathing-text",
+    "file": "BreathingTextDemo.vue",
+    "key": "breathing-text/BreathingTextDemo"
+  },
+  {
+    "cat": "card-spotlight",
+    "file": "CardSpotlightDemo.vue",
+    "key": "card-spotlight/CardSpotlightDemo"
+  },
+  {
+    "cat": "carousel-3d",
+    "file": "Carousel3dDemo.vue",
+    "key": "carousel-3d/Carousel3dDemo"
+  },
+  {
+    "cat": "color-picker",
+    "file": "ColorPickerDemo.vue",
+    "key": "color-picker/ColorPickerDemo"
+  },
+  {
+    "cat": "colourful-text",
+    "file": "ColourfulTextDemo.vue",
+    "key": "colourful-text/ColourfulTextDemo"
+  },
+  {
+    "cat": "compare",
+    "file": "CompareAutoplayDemo.vue",
+    "key": "compare/CompareAutoplayDemo"
+  },
+  {
+    "cat": "compare",
+    "file": "CompareCustomContentDemo.vue",
+    "key": "compare/CompareCustomContentDemo"
+  },
+  {
+    "cat": "compare",
+    "file": "CompareDemo.vue",
+    "key": "compare/CompareDemo"
+  },
+  {
+    "cat": "compare",
+    "file": "CompareDragDemo.vue",
+    "key": "compare/CompareDragDemo"
+  },
+  {
+    "cat": "confetti",
+    "file": "ConfettiBasicDemo.vue",
+    "key": "confetti/ConfettiBasicDemo"
+  },
+  {
+    "cat": "confetti",
+    "file": "ConfettiCannonsDemo.vue",
+    "key": "confetti/ConfettiCannonsDemo"
+  },
+  {
+    "cat": "confetti",
+    "file": "ConfettiDemo.vue",
+    "key": "confetti/ConfettiDemo"
+  },
+  {
+    "cat": "confetti",
+    "file": "ConfettiFireworksDemo.vue",
+    "key": "confetti/ConfettiFireworksDemo"
+  },
+  {
+    "cat": "confetti",
+    "file": "ConfettiRandomDirectionDemo.vue",
+    "key": "confetti/ConfettiRandomDirectionDemo"
+  },
+  {
+    "cat": "container-scroll",
+    "file": "ContainerScrollDemo.vue",
+    "key": "container-scroll/ContainerScrollDemo"
+  },
+  {
+    "cat": "container-text-flip",
+    "file": "ContainerTextFlipDemo.vue",
+    "key": "container-text-flip/ContainerTextFlipDemo"
+  },
+  {
+    "cat": "container-text-flip",
+    "file": "ContainerTextFlipHeroDemo.vue",
+    "key": "container-text-flip/ContainerTextFlipHeroDemo"
+  },
+  {
+    "cat": "container-text-flip",
+    "file": "ContainerTextFlipStandardDemo.vue",
+    "key": "container-text-flip/ContainerTextFlipStandardDemo"
+  },
+  {
+    "cat": "cosmic-portal",
+    "file": "CosmicPortalDemo.vue",
+    "key": "cosmic-portal/CosmicPortalDemo"
+  },
+  {
+    "cat": "design-testimonials",
+    "file": "DesignTestimonialsDemo.vue",
+    "key": "design-testimonials/DesignTestimonialsDemo"
+  },
+  {
+    "cat": "direction-aware-hover",
+    "file": "DirectionAwareHoverDemo.vue",
+    "key": "direction-aware-hover/DirectionAwareHoverDemo"
+  },
+  {
+    "cat": "dock",
+    "file": "DockDemo.vue",
+    "key": "dock/DockDemo"
+  },
+  {
+    "cat": "dock",
+    "file": "DockDemo2.vue",
+    "key": "dock/DockDemo2"
+  },
+  {
+    "cat": "encrypted-text",
+    "file": "EncryptedTextDemo.vue",
+    "key": "encrypted-text/EncryptedTextDemo"
+  },
+  {
+    "cat": "expandable-gallery",
+    "file": "ExpandableGalleryDemo.vue",
+    "key": "expandable-gallery/ExpandableGalleryDemo"
+  },
+  {
+    "cat": "file-tree",
+    "file": "FileTreeDemo.vue",
+    "key": "file-tree/FileTreeDemo"
+  },
+  {
+    "cat": "file-upload",
+    "file": "FileUploadDemo.vue",
+    "key": "file-upload/FileUploadDemo"
+  },
+  {
+    "cat": "flickering-grid",
+    "file": "FlickeringGridDemo.vue",
+    "key": "flickering-grid/FlickeringGridDemo"
+  },
+  {
+    "cat": "flip-card",
+    "file": "FlipCardDemo.vue",
+    "key": "flip-card/FlipCardDemo"
+  },
+  {
+    "cat": "flip-card",
+    "file": "FlipCardHorizontalDemo.vue",
+    "key": "flip-card/FlipCardHorizontalDemo"
+  },
+  {
+    "cat": "flip-words",
+    "file": "FlipWordsDemo.vue",
+    "key": "flip-words/FlipWordsDemo"
+  },
+  {
+    "cat": "float",
+    "file": "FloatDemo.vue",
+    "key": "float/FloatDemo"
+  },
+  {
+    "cat": "fluid-cursor",
+    "file": "FluidCursorDemo.vue",
+    "key": "fluid-cursor/FluidCursorDemo"
+  },
+  {
+    "cat": "focus",
+    "file": "FocusAutoDemo.vue",
+    "key": "focus/FocusAutoDemo"
+  },
+  {
+    "cat": "focus",
+    "file": "FocusDemo.vue",
+    "key": "focus/FocusDemo"
+  },
+  {
+    "cat": "focus",
+    "file": "FocusManualDemo.vue",
+    "key": "focus/FocusManualDemo"
+  },
+  {
+    "cat": "github-globe",
+    "file": "GithubGlobeDemo.vue",
+    "key": "github-globe/GithubGlobeDemo"
+  },
+  {
+    "cat": "glare-card",
+    "file": "GlareCardDemo.vue",
+    "key": "glare-card/GlareCardDemo"
+  },
+  {
+    "cat": "glare-card",
+    "file": "GlareMultiCardDemo.vue",
+    "key": "glare-card/GlareMultiCardDemo"
+  },
+  {
+    "cat": "globe",
+    "file": "GlobeDemo.vue",
+    "key": "globe/GlobeDemo"
+  },
+  {
+    "cat": "glow-border",
+    "file": "GlowBorderDemo.vue",
+    "key": "glow-border/GlowBorderDemo"
+  },
+  {
+    "cat": "glowing-effect",
+    "file": "GlowingEffectDemo.vue",
+    "key": "glowing-effect/GlowingEffectDemo"
+  },
+  {
+    "cat": "gradient-button",
+    "file": "GradientButtonDemo.vue",
+    "key": "gradient-button/GradientButtonDemo"
+  },
+  {
+    "cat": "halo-search",
+    "file": "HaloSearchDemo.vue",
+    "key": "halo-search/HaloSearchDemo"
+  },
+  {
+    "cat": "highlight-text",
+    "file": "HighlightTextDemo.vue",
+    "key": "highlight-text/HighlightTextDemo"
+  },
+  {
+    "cat": "html-ascii",
+    "file": "HtmlAsciiDemo.vue",
+    "key": "html-ascii/HtmlAsciiDemo"
+  },
+  {
+    "cat": "html-blaze",
+    "file": "HtmlBlazeDemo.vue",
+    "key": "html-blaze/HtmlBlazeDemo"
+  },
+  {
+    "cat": "html-chromatic",
+    "file": "HtmlChromaticDemo.vue",
+    "key": "html-chromatic/HtmlChromaticDemo"
+  },
+  {
+    "cat": "html-cloth",
+    "file": "HtmlClothDemo.vue",
+    "key": "html-cloth/HtmlClothDemo"
+  },
+  {
+    "cat": "html-drag",
+    "file": "HtmlDragDemo.vue",
+    "key": "html-drag/HtmlDragDemo"
+  },
+  {
+    "cat": "html-in-canvas",
+    "file": "HtmlEffectDemoSurface.vue",
+    "key": "html-in-canvas/HtmlEffectDemoSurface"
+  },
+  {
+    "cat": "html-in-canvas",
+    "file": "HtmlInCanvasDemo.vue",
+    "key": "html-in-canvas/HtmlInCanvasDemo"
+  },
+  {
+    "cat": "html-liquid",
+    "file": "HtmlLiquidDemo.vue",
+    "key": "html-liquid/HtmlLiquidDemo"
+  },
+  {
+    "cat": "hyper-text",
+    "file": "HyperTextDemo.vue",
+    "key": "hyper-text/HyperTextDemo"
+  },
+  {
+    "cat": "icon-cloud",
+    "file": "IconCloudDemo.vue",
+    "key": "icon-cloud/IconCloudDemo"
+  },
+  {
+    "cat": "image-trail-cursor",
+    "file": "ImageTrailCursorDemo.vue",
+    "key": "image-trail-cursor/ImageTrailCursorDemo"
+  },
+  {
+    "cat": "images-badge",
+    "file": "ImagesBadgeDemo.vue",
+    "key": "images-badge/ImagesBadgeDemo"
+  },
+  {
+    "cat": "images-slider",
+    "file": "ImagesSliderDemo.vue",
+    "key": "images-slider/ImagesSliderDemo"
+  },
+  {
+    "cat": "infinite-grid",
+    "file": "InfiniteGridDemo.vue",
+    "key": "infinite-grid/InfiniteGridDemo"
+  },
+  {
+    "cat": "input",
+    "file": "InputDemo.vue",
+    "key": "input/InputDemo"
+  },
+  {
+    "cat": "interactive-grid-pattern",
+    "file": "InteractiveGridPatternColoredDemo.vue",
+    "key": "interactive-grid-pattern/InteractiveGridPatternColoredDemo"
+  },
+  {
+    "cat": "interactive-grid-pattern",
+    "file": "InteractiveGridPatternDemo.vue",
+    "key": "interactive-grid-pattern/InteractiveGridPatternDemo"
+  },
+  {
+    "cat": "interactive-hover-button",
+    "file": "InteractiveHoverButtonDemo.vue",
+    "key": "interactive-hover-button/InteractiveHoverButtonDemo"
+  },
+  {
+    "cat": "iphone-mockup",
+    "file": "iPhone15ProMockupDemo.vue",
+    "key": "iphone-mockup/iPhone15ProMockupDemo"
+  },
+  {
+    "cat": "lamp-effect",
+    "file": "LampEffectDemo.vue",
+    "key": "lamp-effect/LampEffectDemo"
+  },
+  {
+    "cat": "lens",
+    "file": "Beams.vue",
+    "key": "lens/Beams"
+  },
+  {
+    "cat": "lens",
+    "file": "LensDemo.vue",
+    "key": "lens/LensDemo"
+  },
+  {
+    "cat": "lens",
+    "file": "Rays.vue",
+    "key": "lens/Rays"
+  },
+  {
+    "cat": "lens",
+    "file": "StaticLensDemo.vue",
+    "key": "lens/StaticLensDemo"
+  },
+  {
+    "cat": "letter-pullup",
+    "file": "LetterPullupDemo.vue",
+    "key": "letter-pullup/LetterPullupDemo"
+  },
+  {
+    "cat": "letter-swap",
+    "file": "LetterSwapDemo.vue",
+    "key": "letter-swap/LetterSwapDemo"
+  },
+  {
+    "cat": "line-shadow-text",
+    "file": "LineShadowTextDemo.vue",
+    "key": "line-shadow-text/LineShadowTextDemo"
+  },
+  {
+    "cat": "link-preview",
+    "file": "LinkPreviewDemo.vue",
+    "key": "link-preview/LinkPreviewDemo"
+  },
+  {
+    "cat": "liquid-background",
+    "file": "LiquidBackgroundDemo.vue",
+    "key": "liquid-background/LiquidBackgroundDemo"
+  },
+  {
+    "cat": "liquid-logo",
+    "file": "LiquidLogoDemo.vue",
+    "key": "liquid-logo/LiquidLogoDemo"
+  },
+  {
+    "cat": "logo-cloud",
+    "file": "AnimatedLogoCloudDemo.vue",
+    "key": "logo-cloud/AnimatedLogoCloudDemo"
+  },
+  {
+    "cat": "logo-cloud",
+    "file": "IconLogoCloudDemo.vue",
+    "key": "logo-cloud/IconLogoCloudDemo"
+  },
+  {
+    "cat": "logo-cloud",
+    "file": "StaticLogoCloudDemo.vue",
+    "key": "logo-cloud/StaticLogoCloudDemo"
+  },
+  {
+    "cat": "logo-origami",
+    "file": "LogoOrigamiDemo.vue",
+    "key": "logo-origami/LogoOrigamiDemo"
+  },
+  {
+    "cat": "marquee",
+    "file": "MarqueeDemo.vue",
+    "key": "marquee/MarqueeDemo"
+  },
+  {
+    "cat": "media-text",
+    "file": "MediaTextDemo.vue",
+    "key": "media-text/MediaTextDemo"
+  },
+  {
+    "cat": "meteors",
+    "file": "MeteorsDemo.vue",
+    "key": "meteors/MeteorsDemo"
+  },
+  {
+    "cat": "morphing-tabs",
+    "file": "MorphingTabsDemo.vue",
+    "key": "morphing-tabs/MorphingTabsDemo"
+  },
+  {
+    "cat": "morphing-text",
+    "file": "MorphingTextDemo.vue",
+    "key": "morphing-text/MorphingTextDemo"
+  },
+  {
+    "cat": "multi-step-loader",
+    "file": "MultiStepLoaderDemo.vue",
+    "key": "multi-step-loader/MultiStepLoaderDemo"
+  },
+  {
+    "cat": "neon-border",
+    "file": "NeonBorderDemo.vue",
+    "key": "neon-border/NeonBorderDemo"
+  },
+  {
+    "cat": "number-ticker",
+    "file": "NumberTickerDemo.vue",
+    "key": "number-ticker/NumberTickerDemo"
+  },
+  {
+    "cat": "particle-image",
+    "file": "ParticleImageDemo.vue",
+    "key": "particle-image/ParticleImageDemo"
+  },
+  {
+    "cat": "particles-bg",
+    "file": "ParticlesBgDemo.vue",
+    "key": "particles-bg/ParticlesBgDemo"
+  },
+  {
+    "cat": "path-marquee",
+    "file": "PathMarqueeDemo.vue",
+    "key": "path-marquee/PathMarqueeDemo"
+  },
+  {
+    "cat": "photo-gallery",
+    "file": "PhotoGalleryDemo.vue",
+    "key": "photo-gallery/PhotoGalleryDemo"
+  },
+  {
+    "cat": "progressive-blur",
+    "file": "ProgressiveBlurDemo.vue",
+    "key": "progressive-blur/ProgressiveBlurDemo"
+  },
+  {
+    "cat": "radiant-text",
+    "file": "RadiantTextDemo.vue",
+    "key": "radiant-text/RadiantTextDemo"
+  },
+  {
+    "cat": "rainbow-button",
+    "file": "RainbowButtonDemo.vue",
+    "key": "rainbow-button/RainbowButtonDemo"
+  },
+  {
+    "cat": "ribbon-background",
+    "file": "RibbonBackgroundDemo.vue",
+    "key": "ribbon-background/RibbonBackgroundDemo"
+  },
+  {
+    "cat": "ripple",
+    "file": "RippleDemo.vue",
+    "key": "ripple/RippleDemo"
+  },
+  {
+    "cat": "ripple",
+    "file": "RippleDemoBlobed.vue",
+    "key": "ripple/RippleDemoBlobed"
+  },
+  {
+    "cat": "ripple",
+    "file": "RippleDemoLinesOnly.vue",
+    "key": "ripple/RippleDemoLinesOnly"
+  },
+  {
+    "cat": "ripple",
+    "file": "RippleDemoSquared.vue",
+    "key": "ripple/RippleDemoSquared"
+  },
+  {
+    "cat": "ripple-button",
+    "file": "RippleButtonDemo.vue",
+    "key": "ripple-button/RippleButtonDemo"
+  },
+  {
+    "cat": "safari-mockup",
+    "file": "SafariMockupDemo.vue",
+    "key": "safari-mockup/SafariMockupDemo"
+  },
+  {
+    "cat": "scales",
+    "file": "ScalesDemo.vue",
+    "key": "scales/ScalesDemo"
+  },
+  {
+    "cat": "scratch-to-reveal",
+    "file": "ScratchToRevealDemo.vue",
+    "key": "scratch-to-reveal/ScratchToRevealDemo"
+  },
+  {
+    "cat": "screw-text",
+    "file": "ScrewTextDemo.vue",
+    "key": "screw-text/ScrewTextDemo"
+  },
+  {
+    "cat": "scroll-island",
+    "file": "ScrollIslandDemo.vue",
+    "key": "scroll-island/ScrollIslandDemo"
+  },
+  {
+    "cat": "scroll-swap-text",
+    "file": "ScrollSwapTextDemo.vue",
+    "key": "scroll-swap-text/ScrollSwapTextDemo"
+  },
+  {
+    "cat": "shader-toy",
+    "file": "ShaderToyDemo.vue",
+    "key": "shader-toy/ShaderToyDemo"
+  },
+  {
+    "cat": "shimmer-button",
+    "file": "ShimmerButtonDemo.vue",
+    "key": "shimmer-button/ShimmerButtonDemo"
+  },
+  {
+    "cat": "sleek-line-cursor",
+    "file": "SleekLineCursorDemo.vue",
+    "key": "sleek-line-cursor/SleekLineCursorDemo"
+  },
+  {
+    "cat": "smooth-cursor",
+    "file": "SmoothCursorDemo.vue",
+    "key": "smooth-cursor/SmoothCursorDemo"
+  },
+  {
+    "cat": "snowfall-bg",
+    "file": "SnowfallBgDemo.vue",
+    "key": "snowfall-bg/SnowfallBgDemo"
+  },
+  {
+    "cat": "sparkles",
+    "file": "SparklesDemo.vue",
+    "key": "sparkles/SparklesDemo"
+  },
+  {
+    "cat": "sparkles",
+    "file": "SparklesFullPageDemo.vue",
+    "key": "sparkles/SparklesFullPageDemo"
+  },
+  {
+    "cat": "sparkles-text",
+    "file": "SparklesTextDemo.vue",
+    "key": "sparkles-text/SparklesTextDemo"
+  },
+  {
+    "cat": "spinning-text",
+    "file": "SpinningTextDemo.vue",
+    "key": "spinning-text/SpinningTextDemo"
+  },
+  {
+    "cat": "spinning-text",
+    "file": "SpinningTextDemoReverse.vue",
+    "key": "spinning-text/SpinningTextDemoReverse"
+  },
+  {
+    "cat": "spline",
+    "file": "SplineDemo.vue",
+    "key": "spline/SplineDemo"
+  },
+  {
+    "cat": "spring-calendar",
+    "file": "SpringCalendarDemo.vue",
+    "key": "spring-calendar/SpringCalendarDemo"
+  },
+  {
+    "cat": "svg-mask",
+    "file": "SvgMaskDemo.vue",
+    "key": "svg-mask/SvgMaskDemo"
+  },
+  {
+    "cat": "tailed-cursor",
+    "file": "TailedCursorDemo.vue",
+    "key": "tailed-cursor/TailedCursorDemo"
+  },
+  {
+    "cat": "testimonial-slider",
+    "file": "TestimonialSliderDemo.vue",
+    "key": "testimonial-slider/TestimonialSliderDemo"
+  },
+  {
+    "cat": "tetris",
+    "file": "TetrisDemo.vue",
+    "key": "tetris/TetrisDemo"
+  },
+  {
+    "cat": "text-3d",
+    "file": "Text3dDemo.vue",
+    "key": "text-3d/Text3dDemo"
+  },
+  {
+    "cat": "text-generate-effect",
+    "file": "TextGenerateDemo.vue",
+    "key": "text-generate-effect/TextGenerateDemo"
+  },
+  {
+    "cat": "text-generate-effect",
+    "file": "TextGenerateEffectDemoDelayed.vue",
+    "key": "text-generate-effect/TextGenerateEffectDemoDelayed"
+  },
+  {
+    "cat": "text-glitch",
+    "file": "TextGlitchDemo.vue",
+    "key": "text-glitch/TextGlitchDemo"
+  },
+  {
+    "cat": "text-highlight",
+    "file": "TextHighlightDemo.vue",
+    "key": "text-highlight/TextHighlightDemo"
+  },
+  {
+    "cat": "text-highlight",
+    "file": "TextHighlightDemoColorsFromCssVariable.vue",
+    "key": "text-highlight/TextHighlightDemoColorsFromCssVariable"
+  },
+  {
+    "cat": "text-highlight",
+    "file": "TextHighlightDemoDelayed.vue",
+    "key": "text-highlight/TextHighlightDemoDelayed"
+  },
+  {
+    "cat": "text-highlight",
+    "file": "TextHighlightDemoRounded.vue",
+    "key": "text-highlight/TextHighlightDemoRounded"
+  },
+  {
+    "cat": "text-highlight",
+    "file": "TextHighlightDemoTextColorChange.vue",
+    "key": "text-highlight/TextHighlightDemoTextColorChange"
+  },
+  {
+    "cat": "text-hover-effect",
+    "file": "TextHoverEffectDemo.vue",
+    "key": "text-hover-effect/TextHoverEffectDemo"
+  },
+  {
+    "cat": "text-reveal",
+    "file": "TextRevealDemo.vue",
+    "key": "text-reveal/TextRevealDemo"
+  },
+  {
+    "cat": "text-reveal-card",
+    "file": "TextRevealCardDemo.vue",
+    "key": "text-reveal-card/TextRevealCardDemo"
+  },
+  {
+    "cat": "text-scroll-reveal",
+    "file": "TextScrollRevealDemo.vue",
+    "key": "text-scroll-reveal/TextScrollRevealDemo"
+  },
+  {
+    "cat": "timeline",
+    "file": "TimelineDemo.vue",
+    "key": "timeline/TimelineDemo"
+  },
+  {
+    "cat": "tracing-beam",
+    "file": "TracingBeamDemo.vue",
+    "key": "tracing-beam/TracingBeamDemo"
+  },
+  {
+    "cat": "typewriter-text",
+    "file": "TypewriterTextDemo.vue",
+    "key": "typewriter-text/TypewriterTextDemo"
+  },
+  {
+    "cat": "underline-text",
+    "file": "UnderlineTextDemo.vue",
+    "key": "underline-text/UnderlineTextDemo"
+  },
+  {
+    "cat": "vanishing-input",
+    "file": "VanishingInputDemo.vue",
+    "key": "vanishing-input/VanishingInputDemo"
+  },
+  {
+    "cat": "variable-letter-text",
+    "file": "VariableLetterTextDemo.vue",
+    "key": "variable-letter-text/VariableLetterTextDemo"
+  },
+  {
+    "cat": "variable-text",
+    "file": "VariableTextDemo.vue",
+    "key": "variable-text/VariableTextDemo"
+  },
+  {
+    "cat": "video-text",
+    "file": "VideoTextDemo.vue",
+    "key": "video-text/VideoTextDemo"
+  },
+  {
+    "cat": "vortex",
+    "file": "VortexDemo.vue",
+    "key": "vortex/VortexDemo"
+  },
+  {
+    "cat": "vortex",
+    "file": "VortexFullPageDemo.vue",
+    "key": "vortex/VortexFullPageDemo"
+  },
+  {
+    "cat": "warp-background",
+    "file": "WarpBackgroundDemo.vue",
+    "key": "warp-background/WarpBackgroundDemo"
+  },
+  {
+    "cat": "wavy-background",
+    "file": "WavyBackgroundDemo.vue",
+    "key": "wavy-background/WavyBackgroundDemo"
+  },
+  {
+    "cat": "world-map",
+    "file": "WorldMapDemo.vue",
+    "key": "world-map/WorldMapDemo"
+  }
+]

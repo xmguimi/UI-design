@@ -1,0 +1,977 @@
+[
+ {
+  "key": "3d-MarqueewithCustomComponents",
+  "exp": "ThreeDCompMarquee",
+  "file": "3d-MarqueewithCustomComponents"
+ },
+ {
+  "key": "3d-carousel",
+  "exp": "default",
+  "file": "3d-carousel"
+ },
+ {
+  "key": "3d-hover-gallery",
+  "exp": "default",
+  "file": "3d-hover-gallery"
+ },
+ {
+  "key": "3d-image-carousel",
+  "exp": "ThreeDImageCarousel",
+  "file": "3d-image-carousel"
+ },
+ {
+  "key": "3d-image-gallery",
+  "exp": "default",
+  "file": "3d-image-gallery"
+ },
+ {
+  "key": "3d-image-ring",
+  "exp": "ThreeDImageRing",
+  "file": "3d-image-ring"
+ },
+ {
+  "key": "3d-image-slider",
+  "exp": "ImageSlider3D",
+  "file": "3d-image-slider"
+ },
+ {
+  "key": "3d-marquee",
+  "exp": "ThreeDMarquee",
+  "file": "3d-marquee"
+ },
+ {
+  "key": "3d-model-viewer",
+  "exp": "default",
+  "file": "3d-model-viewer"
+ },
+ {
+  "key": "3d-perspective-card",
+  "exp": "default",
+  "file": "3d-perspective-card"
+ },
+ {
+  "key": "3d-scroll-trigger",
+  "exp": "ThreeDScrollTriggerContainer",
+  "file": "3d-scroll-trigger"
+ },
+ {
+  "key": "3d-slider",
+  "exp": "default",
+  "file": "3d-slider"
+ },
+ {
+  "key": "CinematicScroll",
+  "exp": "CinematicScroll",
+  "file": "CinematicScroll"
+ },
+ {
+  "key": "Dock",
+  "exp": "Dock",
+  "file": "Dock"
+ },
+ {
+  "key": "HangingIdCard",
+  "exp": "HangingIdCard",
+  "file": "HangingIdCard"
+ },
+ {
+  "key": "ScrollSnapCarouselPin",
+  "exp": "default",
+  "file": "ScrollSnapCarouselPin"
+ },
+ {
+  "key": "ScrollVelocityContainer",
+  "exp": "ScrollVelocityContainer",
+  "file": "ScrollVelocityContainer"
+ },
+ {
+  "key": "SparkleCursor",
+  "exp": "SparkleCursor",
+  "file": "SparkleCursor"
+ },
+ {
+  "key": "SpectrumLoader",
+  "exp": "SpectrumLoader",
+  "file": "SpectrumLoader"
+ },
+ {
+  "key": "ThreeDImageCarousel",
+  "exp": "ThreeDImageCarousel",
+  "file": "ThreeDImageCarousel"
+ },
+ {
+  "key": "accordion",
+  "exp": "Accordion",
+  "file": "accordion"
+ },
+ {
+  "key": "ai-prompt",
+  "exp": "AiInput",
+  "file": "ai-prompt"
+ },
+ {
+  "key": "alert-dialog",
+  "exp": "AlertDialog",
+  "file": "alert-dialog"
+ },
+ {
+  "key": "alert",
+  "exp": "Alert",
+  "file": "alert"
+ },
+ {
+  "key": "angled-slider",
+  "exp": "AngledSlider",
+  "file": "angled-slider"
+ },
+ {
+  "key": "animated-blob-background",
+  "exp": "AnimatedBlobBackground",
+  "file": "animated-blob-background"
+ },
+ {
+  "key": "animated-bubble-particles",
+  "exp": "AnimatedBubbleParticles",
+  "file": "animated-bubble-particles"
+ },
+ {
+  "key": "animated-copy-button",
+  "exp": "AnimatedCopyButton",
+  "file": "animated-copy-button"
+ },
+ {
+  "key": "animated-notification",
+  "exp": "default",
+  "file": "animated-notification"
+ },
+ {
+  "key": "animated-ocean-waves",
+  "exp": "AnimatedOceanWaves",
+  "file": "animated-ocean-waves"
+ },
+ {
+  "key": "animated-range-input",
+  "exp": "default",
+  "file": "animated-range-input"
+ },
+ {
+  "key": "animated-wave",
+  "exp": "AnimatedWave",
+  "file": "animated-wave"
+ },
+ {
+  "key": "ascii-wave",
+  "exp": "default",
+  "file": "ascii-wave"
+ },
+ {
+  "key": "aspect-ratio",
+  "exp": "AspectRatio",
+  "file": "aspect-ratio"
+ },
+ {
+  "key": "aurora-background",
+  "exp": "AuroraBackground",
+  "file": "aurora-background"
+ },
+ {
+  "key": "aurora-shader",
+  "exp": "AuroraShader",
+  "file": "aurora-shader"
+ },
+ {
+  "key": "aurora-text-effect",
+  "exp": "AuroraTextEffect",
+  "file": "aurora-text-effect"
+ },
+ {
+  "key": "avatar",
+  "exp": "Avatar",
+  "file": "avatar"
+ },
+ {
+  "key": "badge",
+  "exp": "Badge",
+  "file": "badge"
+ },
+ {
+  "key": "beam-circle",
+  "exp": "default",
+  "file": "beam-circle"
+ },
+ {
+  "key": "beam-grid-background",
+  "exp": "default",
+  "file": "beam-grid-background"
+ },
+ {
+  "key": "border-beam",
+  "exp": "BorderBeam",
+  "file": "border-beam"
+ },
+ {
+  "key": "breadcrumb",
+  "exp": "Breadcrumb",
+  "file": "breadcrumb"
+ },
+ {
+  "key": "button",
+  "exp": "Button",
+  "file": "button"
+ },
+ {
+  "key": "calendar",
+  "exp": "Calendar",
+  "file": "calendar"
+ },
+ {
+  "key": "canvas-confetti-cursor",
+  "exp": "CanvasConfettiCursor",
+  "file": "canvas-confetti-cursor"
+ },
+ {
+  "key": "card",
+  "exp": "Card",
+  "file": "card"
+ },
+ {
+  "key": "carousel",
+  "exp": "Carousel",
+  "file": "carousel"
+ },
+ {
+  "key": "chain-carousel",
+  "exp": "default",
+  "file": "chain-carousel"
+ },
+ {
+  "key": "chart",
+  "exp": "ChartContainer",
+  "file": "chart"
+ },
+ {
+  "key": "checkbox",
+  "exp": "Checkbox",
+  "file": "checkbox"
+ },
+ {
+  "key": "code-hover-cards",
+  "exp": "default",
+  "file": "code-hover-cards"
+ },
+ {
+  "key": "collapsible",
+  "exp": "Collapsible",
+  "file": "collapsible"
+ },
+ {
+  "key": "command",
+  "exp": "Command",
+  "file": "command"
+ },
+ {
+  "key": "confetti-button",
+  "exp": "ConfettiButton",
+  "file": "confetti-button"
+ },
+ {
+  "key": "connection-graph",
+  "exp": "default",
+  "file": "connection-graph"
+ },
+ {
+  "key": "context-menu",
+  "exp": "ContextMenu",
+  "file": "context-menu"
+ },
+ {
+  "key": "cool-slide-gallery",
+  "exp": "default",
+  "file": "cool-slide-gallery"
+ },
+ {
+  "key": "cool-theme-toggle",
+  "exp": "CoolThemeToggle",
+  "file": "cool-theme-toggle"
+ },
+ {
+  "key": "cosmic-dust",
+  "exp": "CosmicDust",
+  "file": "cosmic-dust"
+ },
+ {
+  "key": "cosmic-singularity-background",
+  "exp": "CosmicSingularityBackground",
+  "file": "cosmic-singularity-background"
+ },
+ {
+  "key": "count-up",
+  "exp": "CountUp",
+  "file": "count-up"
+ },
+ {
+  "key": "cyber-hive-background",
+  "exp": "CyberHiveBackground",
+  "file": "cyber-hive-background"
+ },
+ {
+  "key": "dialog",
+  "exp": "Dialog",
+  "file": "dialog"
+ },
+ {
+  "key": "dot-grid-background",
+  "exp": "default",
+  "file": "dot-grid-background"
+ },
+ {
+  "key": "dot-pattern",
+  "exp": "DotPattern",
+  "file": "dot-pattern"
+ },
+ {
+  "key": "drag-order-list",
+  "exp": "DragOrderList",
+  "file": "drag-order-list"
+ },
+ {
+  "key": "draggable-reorder-list",
+  "exp": "DraggableReorderList",
+  "file": "draggable-reorder-list"
+ },
+ {
+  "key": "drawer",
+  "exp": "Drawer",
+  "file": "drawer"
+ },
+ {
+  "key": "dropdown-menu",
+  "exp": "DropdownMenu",
+  "file": "dropdown-menu"
+ },
+ {
+  "key": "electro-border",
+  "exp": "ElectroBorder",
+  "file": "electro-border"
+ },
+ {
+  "key": "ether-waves-background",
+  "exp": "EtherWavesBackground",
+  "file": "ether-waves-background"
+ },
+ {
+  "key": "expandable-search-bar",
+  "exp": "ExpandableSearchBar",
+  "file": "expandable-search-bar"
+ },
+ {
+  "key": "expandable-speed-dial",
+  "exp": "ExpandableSpeedDial",
+  "file": "expandable-speed-dial"
+ },
+ {
+  "key": "fall-beam-background",
+  "exp": "default",
+  "file": "fall-beam-background"
+ },
+ {
+  "key": "fluid-action-panel",
+  "exp": "FluidActionPanel",
+  "file": "fluid-action-panel"
+ },
+ {
+  "key": "fluid-button",
+  "exp": "FluidButton",
+  "file": "fluid-button"
+ },
+ {
+  "key": "fluid-chrome-background",
+  "exp": "FluidChromeBackground",
+  "file": "fluid-chrome-background"
+ },
+ {
+  "key": "form",
+  "exp": "Form",
+  "file": "form"
+ },
+ {
+  "key": "glass-coin-carousel",
+  "exp": "GlassCoinCarousel",
+  "file": "glass-coin-carousel"
+ },
+ {
+  "key": "glass-folder",
+  "exp": "default",
+  "file": "glass-folder"
+ },
+ {
+  "key": "glitch-button",
+  "exp": "GlitchButton",
+  "file": "glitch-button"
+ },
+ {
+  "key": "globe",
+  "exp": "default",
+  "file": "globe"
+ },
+ {
+  "key": "glowing-background",
+  "exp": "default",
+  "file": "glowing-background"
+ },
+ {
+  "key": "glowing-cards",
+  "exp": "GlowingCard",
+  "file": "glowing-cards"
+ },
+ {
+  "key": "glowing-lights",
+  "exp": "GradientButton",
+  "file": "glowing-lights"
+ },
+ {
+  "key": "gradient-background",
+  "exp": "default",
+  "file": "gradient-background"
+ },
+ {
+  "key": "gradient-btn-home",
+  "exp": "GradientButton",
+  "file": "gradient-btn-home"
+ },
+ {
+  "key": "gradient-button",
+  "exp": "GradientButton",
+  "file": "gradient-button"
+ },
+ {
+  "key": "grid-dot-backgrounds",
+  "exp": "GridBackground",
+  "file": "grid-dot-backgrounds"
+ },
+ {
+  "key": "hamburger-menu-overlay",
+  "exp": "HamburgerMenuOverlay",
+  "file": "hamburger-menu-overlay"
+ },
+ {
+  "key": "hell-background",
+  "exp": "default",
+  "file": "hell-background"
+ },
+ {
+  "key": "holo-button",
+  "exp": "HoloButton",
+  "file": "holo-button"
+ },
+ {
+  "key": "holographic-wave",
+  "exp": "HolographicWave",
+  "file": "holographic-wave"
+ },
+ {
+  "key": "hover-card",
+  "exp": "HoverCard",
+  "file": "hover-card"
+ },
+ {
+  "key": "image-reveal",
+  "exp": "default",
+  "file": "image-reveal"
+ },
+ {
+  "key": "image-sliding-marquee",
+  "exp": "default",
+  "file": "image-sliding-marquee"
+ },
+ {
+  "key": "image-trail-effect",
+  "exp": "ImageTrailEffect",
+  "file": "image-trail-effect"
+ },
+ {
+  "key": "infinite-drift",
+  "exp": "InfiniteDrift",
+  "file": "infinite-drift"
+ },
+ {
+  "key": "input",
+  "exp": "Input",
+  "file": "input"
+ },
+ {
+  "key": "interactive-card-gallery",
+  "exp": "InteractiveCardGallery",
+  "file": "interactive-card-gallery"
+ },
+ {
+  "key": "interactive-card",
+  "exp": "InteractiveCard",
+  "file": "interactive-card"
+ },
+ {
+  "key": "interactive-gradient-card",
+  "exp": "InteractiveGradient",
+  "file": "interactive-gradient-card"
+ },
+ {
+  "key": "interactive-grid-background",
+  "exp": "default",
+  "file": "interactive-grid-background"
+ },
+ {
+  "key": "iphone16-pro",
+  "exp": "Iphone16Pro",
+  "file": "iphone16-pro"
+ },
+ {
+  "key": "knowledge-convergence",
+  "exp": "KnowledgeConvergence",
+  "file": "knowledge-convergence"
+ },
+ {
+  "key": "label",
+  "exp": "Label",
+  "file": "label"
+ },
+ {
+  "key": "lens",
+  "exp": "Lens",
+  "file": "lens"
+ },
+ {
+  "key": "liquid-fluid",
+  "exp": "LiquidFluid",
+  "file": "liquid-fluid"
+ },
+ {
+  "key": "liquid-surface",
+  "exp": "LiquidSurface",
+  "file": "liquid-surface"
+ },
+ {
+  "key": "looping-words",
+  "exp": "LoopingWords",
+  "file": "looping-words"
+ },
+ {
+  "key": "magic-card",
+  "exp": "MagicCard",
+  "file": "magic-card"
+ },
+ {
+  "key": "magic-loader",
+  "exp": "default",
+  "file": "magic-loader"
+ },
+ {
+  "key": "magnetic-button",
+  "exp": "MagneticButton",
+  "file": "magnetic-button"
+ },
+ {
+  "key": "magnetic-field-background",
+  "exp": "default",
+  "file": "magnetic-field-background"
+ },
+ {
+  "key": "marquee-menu",
+  "exp": "default",
+  "file": "marquee-menu"
+ },
+ {
+  "key": "menubar",
+  "exp": "Menubar",
+  "file": "menubar"
+ },
+ {
+  "key": "morphing-navigation",
+  "exp": "MorphingNavigation",
+  "file": "morphing-navigation"
+ },
+ {
+  "key": "nav-effect",
+  "exp": "default",
+  "file": "nav-effect"
+ },
+ {
+  "key": "navigation-menu",
+  "exp": "NavigationMenu",
+  "file": "navigation-menu"
+ },
+ {
+  "key": "nebula-flow",
+  "exp": "default",
+  "file": "nebula-flow"
+ },
+ {
+  "key": "neural-link-background",
+  "exp": "default",
+  "file": "neural-link-background"
+ },
+ {
+  "key": "orbit-card",
+  "exp": "default",
+  "file": "orbit-card"
+ },
+ {
+  "key": "pagination",
+  "exp": "Pagination",
+  "file": "pagination"
+ },
+ {
+  "key": "particle-orbit-effect",
+  "exp": "default",
+  "file": "particle-orbit-effect"
+ },
+ {
+  "key": "particles-background",
+  "exp": "default",
+  "file": "particles-background"
+ },
+ {
+  "key": "plasma-globe",
+  "exp": "PlasmaGlobe",
+  "file": "plasma-globe"
+ },
+ {
+  "key": "popover",
+  "exp": "Popover",
+  "file": "popover"
+ },
+ {
+  "key": "progress",
+  "exp": "Progress",
+  "file": "progress"
+ },
+ {
+  "key": "quantum-field",
+  "exp": "default",
+  "file": "quantum-field"
+ },
+ {
+  "key": "radio-group",
+  "exp": "RadioGroup",
+  "file": "radio-group"
+ },
+ {
+  "key": "rays-background",
+  "exp": "default",
+  "file": "rays-background"
+ },
+ {
+  "key": "reflect-background",
+  "exp": "default",
+  "file": "reflect-background"
+ },
+ {
+  "key": "resizable",
+  "exp": "ResizablePanelGroup",
+  "file": "resizable"
+ },
+ {
+  "key": "ripple-button",
+  "exp": "default",
+  "file": "ripple-button"
+ },
+ {
+  "key": "ripple-loader",
+  "exp": "default",
+  "file": "ripple-loader"
+ },
+ {
+  "key": "rolling-text-3d",
+  "exp": "RollingText3D",
+  "file": "rolling-text-3d"
+ },
+ {
+  "key": "satin-flow",
+  "exp": "default",
+  "file": "satin-flow"
+ },
+ {
+  "key": "scroll-area",
+  "exp": "ScrollArea",
+  "file": "scroll-area"
+ },
+ {
+  "key": "scroll-cards",
+  "exp": "ScrollCards",
+  "file": "scroll-cards"
+ },
+ {
+  "key": "scroll-carousel",
+  "exp": "ScrollCarousel",
+  "file": "scroll-carousel"
+ },
+ {
+  "key": "scroll-list",
+  "exp": "default",
+  "file": "scroll-list"
+ },
+ {
+  "key": "scroll-para-3d",
+  "exp": "ScrollPara3D",
+  "file": "scroll-para-3d"
+ },
+ {
+  "key": "scroll-para",
+  "exp": "ScrollPara",
+  "file": "scroll-para"
+ },
+ {
+  "key": "scroll-reveal",
+  "exp": "ScrollReveal",
+  "file": "scroll-reveal"
+ },
+ {
+  "key": "scroll-timeline",
+  "exp": "ScrollTimeline",
+  "file": "scroll-timeline"
+ },
+ {
+  "key": "scroll-trigger-carousel",
+  "exp": "default",
+  "file": "scroll-trigger-carousel"
+ },
+ {
+  "key": "seasonal-hover-cards",
+  "exp": "SeasonalHoverCards",
+  "file": "seasonal-hover-cards"
+ },
+ {
+  "key": "select",
+  "exp": "Select",
+  "file": "select"
+ },
+ {
+  "key": "separator",
+  "exp": "Separator",
+  "file": "separator"
+ },
+ {
+  "key": "shader-background",
+  "exp": "default",
+  "file": "shader-background"
+ },
+ {
+  "key": "sheet",
+  "exp": "Sheet",
+  "file": "sheet"
+ },
+ {
+  "key": "shine-button",
+  "exp": "ShineButton",
+  "file": "shine-button"
+ },
+ {
+  "key": "shiny-text",
+  "exp": "ShinyText",
+  "file": "shiny-text"
+ },
+ {
+  "key": "sidebar",
+  "exp": "SidebarProvider",
+  "file": "sidebar"
+ },
+ {
+  "key": "skeleton",
+  "exp": "Skeleton",
+  "file": "skeleton"
+ },
+ {
+  "key": "slide-to-confirm",
+  "exp": "SlideToConfirm",
+  "file": "slide-to-confirm"
+ },
+ {
+  "key": "slider",
+  "exp": "Slider",
+  "file": "slider"
+ },
+ {
+  "key": "sliding-cards",
+  "exp": "default",
+  "file": "sliding-cards"
+ },
+ {
+  "key": "sliding-logo-marquee",
+  "exp": "SlidingLogoMarquee",
+  "file": "sliding-logo-marquee"
+ },
+ {
+  "key": "smokey-background",
+  "exp": "default",
+  "file": "smokey-background"
+ },
+ {
+  "key": "smokey-cursor-hero",
+  "exp": "SmokeyCursorHero",
+  "file": "smokey-cursor-hero"
+ },
+ {
+  "key": "smokey-cursor",
+  "exp": "SmokeyCursor",
+  "file": "smokey-cursor"
+ },
+ {
+  "key": "smooth-cursor",
+  "exp": "SmoothCursor",
+  "file": "smooth-cursor"
+ },
+ {
+  "key": "sparkle-navbar",
+  "exp": "default",
+  "file": "sparkle-navbar"
+ },
+ {
+  "key": "sparkle-particles",
+  "exp": "SparkleParticles",
+  "file": "sparkle-particles"
+ },
+ {
+  "key": "stack-list",
+  "exp": "StackList",
+  "file": "stack-list"
+ },
+ {
+  "key": "stardust-button",
+  "exp": "StardustButton",
+  "file": "stardust-button"
+ },
+ {
+  "key": "stepper",
+  "exp": "Stepper",
+  "file": "stepper"
+ },
+ {
+  "key": "stripes-background",
+  "exp": "default",
+  "file": "stripes-background"
+ },
+ {
+  "key": "stylish-carousel",
+  "exp": "default",
+  "file": "stylish-carousel"
+ },
+ {
+  "key": "switch",
+  "exp": "Switch",
+  "file": "switch"
+ },
+ {
+  "key": "table",
+  "exp": "Table",
+  "file": "table"
+ },
+ {
+  "key": "tabs",
+  "exp": "Tabs",
+  "file": "tabs"
+ },
+ {
+  "key": "team-carousel",
+  "exp": "TeamCarousel",
+  "file": "team-carousel"
+ },
+ {
+  "key": "terminal-card",
+  "exp": "default",
+  "file": "terminal-card"
+ },
+ {
+  "key": "text-scroll-marquee",
+  "exp": "TextScrollMarquee",
+  "file": "text-scroll-marquee"
+ },
+ {
+  "key": "textarea",
+  "exp": "Textarea",
+  "file": "textarea"
+ },
+ {
+  "key": "toast",
+  "exp": "ToastProvider",
+  "file": "toast"
+ },
+ {
+  "key": "toaster",
+  "exp": "Toaster",
+  "file": "toaster"
+ },
+ {
+  "key": "toggle-group",
+  "exp": "ToggleGroup",
+  "file": "toggle-group"
+ },
+ {
+  "key": "toggle-theme",
+  "exp": "ToggleTheme",
+  "file": "toggle-theme"
+ },
+ {
+  "key": "toggle",
+  "exp": "Toggle",
+  "file": "toggle"
+ },
+ {
+  "key": "tooltip",
+  "exp": "Tooltips",
+  "file": "tooltip"
+ },
+ {
+  "key": "top-loader",
+  "exp": "TopLoader",
+  "file": "top-loader"
+ },
+ {
+  "key": "top-sticky-bar",
+  "exp": "default",
+  "file": "top-sticky-bar"
+ },
+ {
+  "key": "trial-button",
+  "exp": "TrialButton",
+  "file": "trial-button"
+ },
+ {
+  "key": "trusted-users",
+  "exp": "TrustedUsers",
+  "file": "trusted-users"
+ },
+ {
+  "key": "typing-text",
+  "exp": "TypingText",
+  "file": "typing-text"
+ },
+ {
+  "key": "vector-flow",
+  "exp": "default",
+  "file": "vector-flow"
+ },
+ {
+  "key": "video-modal",
+  "exp": "VideoModal",
+  "file": "video-modal"
+ },
+ {
+  "key": "video-text",
+  "exp": "VideoText",
+  "file": "video-text"
+ },
+ {
+  "key": "wave-background",
+  "exp": "default",
+  "file": "wave-background"
+ },
+ {
+  "key": "wavy-ripple-background",
+  "exp": "WavyRippleBackground",
+  "file": "wavy-ripple-background"
+ },
+ {
+  "key": "woofy-hover-image",
+  "exp": "default",
+  "file": "woofy-hover-image"
+ }
+]

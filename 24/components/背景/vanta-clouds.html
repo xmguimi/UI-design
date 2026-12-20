@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta 云层</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }
+  #v { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="v"></div>
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/vanta.clouds.min.js"></script>
+<script>
+  VANTA.CLOUDS({
+    el: '#v',
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 120,
+    minWidth: 120,
+    scale: 1,
+    scaleMobile: 1,
+    backgroundColor: 723724,
+    skyColor: 1316378,
+    cloudColor: 3816772,
+    cloudShadowColor: 526603,
+    sunColor: 16119284,
+    sunGlareColor: 10132122,
+    sunlightColor: 9079434,
+    speed: 0.9
+  });
+</script>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

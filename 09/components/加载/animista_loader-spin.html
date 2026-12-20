@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旋转环 · loader-spin</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .ring{width:44px;height:44px;border-radius:50%;border:3px solid #e3e3e3;border-top-color:#111;}
+  @keyframes loader-spin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+  .ring { animation: loader-spin .9s cubic-bezier(.25,.8,.25,1) infinite both; }
+</style>
+</head>
+<body>
+<div class="ring"></div>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

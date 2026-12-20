@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路径绘制 · svg-draw</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+svg{overflow:visible}
+</style>
+</head>
+<body>
+<svg width="180" height="120" viewBox="0 0 180 120" fill="none">
+  <path class="draw" d="M12 96 C40 96 44 20 74 20 C104 20 104 96 132 96 C152 96 160 76 168 58"
+        stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+  document.write('<script src="' + V + 'DrawSVGPlugin.min.js"><\/script>');
+</script>
+<script>
+gsap.registerPlugin(DrawSVGPlugin);
+gsap.fromTo('.draw', { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.6, ease: 'power2.inOut', repeat: -1, repeatDelay: .5 });
+</script>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

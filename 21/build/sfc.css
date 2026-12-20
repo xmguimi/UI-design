@@ -1,0 +1,10 @@
+
+ .blobed {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+
+
+
+.my-amazing-class {
+  background-image: linear-gradient(45deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+}
