@@ -31,13 +31,13 @@ export default [
     css: `
 .mi2-scene{position:absolute;inset:0;overflow:hidden;perspective:1800px}
 .mi2-dome{position:absolute;left:50%;top:44%;width:1600px;height:1000px;transform:translate(-50%,-50%);
-  background:radial-gradient(ellipse at 50% 58%,rgba(126,96,255,.44),rgba(70,40,160,.16) 44%,transparent 70%);
+  background:radial-gradient(ellipse at 50% 58%,color-mix(in srgb,var(--accent2) 30%,transparent),color-mix(in srgb,var(--accent) 12%,transparent) 44%,transparent 70%);
   filter:blur(6px)}
 .mi2-ring{position:absolute;left:430px;top:762px;width:1060px;height:200px;
-  background:conic-gradient(from 200deg,rgba(120,240,255,.95),rgba(200,120,255,.92),rgba(255,90,210,.95),rgba(120,240,255,.95));
+  background:conic-gradient(from 200deg,var(--accent),color-mix(in srgb,var(--accent) 45%,var(--accent2)),var(--accent2),var(--accent));
   -webkit-mask:radial-gradient(ellipse at center,transparent 61%,#000 63%,#000 68%,transparent 70%);
   mask:radial-gradient(ellipse at center,transparent 61%,#000 63%,#000 68%,transparent 70%);
-  filter:drop-shadow(0 0 30px rgba(70,200,255,.6)) drop-shadow(0 -10px 40px rgba(220,90,255,.35))}
+  filter:drop-shadow(0 0 30px var(--glow)) drop-shadow(0 -10px 40px color-mix(in srgb,var(--accent2) 45%,transparent))}
 .mi2-ticks{position:absolute;left:406px;top:748px;width:1108px;height:228px;border-radius:50%;
   border:1px dashed rgba(140,220,255,.26)}
 .mi2-lab{position:absolute;font-size:12px;letter-spacing:.18em;color:rgba(150,210,255,.55)}
@@ -48,7 +48,7 @@ export default [
   transform-style:preserve-3d;animation:mi2Sway 16s ease-in-out infinite}
 .mi2-face{position:absolute;left:-170px;top:-240px;width:340px;height:480px;border-radius:22px;padding:26px;
   display:flex;flex-direction:column;gap:10px;
-  background:linear-gradient(180deg,rgba(46,96,170,.52),rgba(8,16,38,.9));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 28%,rgba(10,20,44,.9)),rgba(8,16,38,.92));
   border:1px solid rgba(110,215,255,.32);
   box-shadow:0 44px 90px -44px rgba(0,0,0,.92),inset 0 1px 0 rgba(200,240,255,.22);
   transform:rotateY(calc(var(--i) * 60deg)) translateZ(340px);backface-visibility:hidden}
@@ -58,12 +58,12 @@ export default [
 .mi2-face em{font-style:normal;margin-top:auto;font-size:12px;letter-spacing:.2em;color:rgba(150,210,255,.62)}
 .mi2-mock{display:block;flex:1;margin:6px 0 4px;border-radius:12px;border:1px solid rgba(110,215,255,.14);background-color:rgba(10,24,52,.45);background-image:repeating-linear-gradient(180deg,rgba(150,225,255,.20) 0 5px,transparent 5px 26px),repeating-linear-gradient(180deg,rgba(255,110,220,.14) 0 3px,transparent 3px 44px);background-size:100% 100%,62% 100%;background-repeat:no-repeat,no-repeat}
 .mi2-bar{display:block;height:34px;border-radius:8px;
-  background:linear-gradient(90deg,rgba(70,220,255,.7),rgba(255,90,210,.55));
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 75%,transparent),color-mix(in srgb,var(--accent2) 60%,transparent));
   -webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 12px);
   mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 12px);opacity:.75}
 .mi2-counter{position:absolute;left:120px;top:172px}
 .mi2-counter b{display:block;font-size:100px;font-weight:900;line-height:.92;letter-spacing:-.02em;
-  background:linear-gradient(120deg,#9BF6FF,#3B7BFF 52%,#FF62DC);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 52%,var(--accent2));
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 26px rgba(70,200,255,.45))}
 .mi2-counter span{font-size:15px;letter-spacing:.24em;color:var(--mute)}
@@ -464,5 +464,7 @@ for(let i=0;i<96;i++) s+='<i></i>';d.innerHTML=s;
 `
   }
 ];
+
+
 
 
