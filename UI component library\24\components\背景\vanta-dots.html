@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta 点阵</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #050506; overflow: hidden; }
+  #v { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="v"></div>
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/vanta.dots.min.js"></script>
+<script>
+  VANTA.DOTS({
+    el: '#v',
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 120,
+    minWidth: 120,
+    scale: 1,
+    scaleMobile: 1,
+    color: 3092271,
+    color2: 1118481,
+    backgroundColor: 16448250,
+    size: 3.2,
+    spacing: 32,
+    showLines: true
+  });
+</script>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

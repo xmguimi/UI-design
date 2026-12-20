@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极坐标图 · Tabler</title>
+<link rel="stylesheet" href="../vendor/tabler.min.css">
+<style>
+  html,body{margin:0;height:100%;background:#f6f8fb}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .demo-wrap{min-height:100vh;display:grid;place-items:center;padding:26px;box-sizing:border-box}
+  .demo-wrap > *{max-width:100%}
+</style>
+</head>
+<body>
+<div class="demo-wrap"><div class="p-6 w-full"><div class="card"><div class="card-body"><div id="chart-polar-area" class="position-relative" role="img" aria-label="Polar area chart example"></div><style>
+  :root {
+    --chart-polar-area-color-0: color-mix(in srgb, transparent, var(--tblr-primary) 100%);
+    --chart-polar-area-color-1: color-mix(in srgb, transparent, var(--tblr-primary) 80%);
+    --chart-polar-area-color-2: color-mix(in srgb, transparent, var(--tblr-primary) 60%);
+    --chart-polar-area-color-3: color-mix(in srgb, transparent, var(--tblr-primary) 40%);
+    --chart-polar-area-color-4: color-mix(in srgb, transparent, var(--tblr-primary) 20%);
+  }
+</style></div></div></div></div>
+<script src="../vendor/libs/apexcharts.min.js"></script>
+<script>(function(){const chartKey = "chart-polar-area";
+const elementId = "chart-polar-area";
+const config = {"chart":{"id":"polar-area","type":"polarArea","fontFamily":"inherit","height":240,"parentHeightOffset":0,"toolbar":{"show":false},"animations":{"enabled":false}},"plotOptions":{"polarArea":{"rings":{"strokeColor":"var(--apx-grid)"},"spokes":{"connectorColors":"var(--apx-grid)"}}},"series":[42,33,21,14,9],"labels":["North America","Europe","Asia","South America","Africa"],"grid":{"strokeDashArray":4},"colors":["var(--chart-polar-area-color-0)","var(--chart-polar-area-color-1)","var(--chart-polar-area-color-2)","var(--chart-polar-area-color-3)","var(--chart-polar-area-color-4)"],"legend":{"show":true,"position":"bottom","offsetY":12,"markers":{"size":5,"strokeWidth":0,"shape":"circle"},"itemMargin":{"horizontal":8,"vertical":8}}};
+const xFormatter = undefined;
+const yFormatter = undefined;
+
+					window.tabler_chart ??= {};
+
+					const isEmpty = (val) => val == null || Number.isNaN(val);
+
+					const formatters = {
+						thousands: (val) => (isEmpty(val) ? '' : val.toLocaleString('en-US')),
+						'suffix-k': (val) => (isEmpty(val) ? '' : val + 'K'),
+					};
+
+					// Heatmap and treemap shade each cell by computing off the literal base color in JS
+					// (light -> full color-mix by value), unlike other chart types where the
+					// SVG `fill` attribute just holds `var(--chart-...)` and the browser paints
+					// it directly. A raw var()/color-mix() string can't be parsed by that color
+					// math, so it falls back to gray — and ApexCharts' heatmap parser only
+					// accepts hex, not rgb()/rgba() either. Probing a real element's computed
+					// `color` resolves var()/color-mix() (Chromium serializes it as a CSS Color 4
+					// `color(srgb ...)` string), then a 1x1 canvas round-trip converts that to hex.
+					function resolveCssVar(value) {
+						if (typeof value !== 'string' || !value.includes('var(')) return value;
+						const probe = document.createElement('span');
+						probe.style.cssText = 'position:absolute;visibility:hidden';
+						probe.style.color = value;
+						document.body.appendChild(probe);
+						const resolved = getComputedStyle(probe).color;
+						probe.remove();
+						if (!resolved) return value;
+
+						const canvas = document.createElement('canvas');
+						canvas.width = canvas.height = 1;
+						const ctx = canvas.getContext('2d');
+						ctx.fillStyle = resolved;
+						ctx.fillRect(0, 0, 1, 1);
+						const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+						return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+					}
+
+					function initChart() {
+						if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+							config.chart = { ...config.chart, animations: { enabled: false } };
+						}
+
+						if (Object.hasOwn(formatters, xFormatter) && config.xaxis?.labels) {
+							config.xaxis.labels.formatter = formatters[xFormatter];
+						}
+
+						if (Object.hasOwn(formatters, yFormatter) && config.yaxis?.labels) {
+							config.yaxis.labels.formatter = formatters[yFormatter];
+						}
+
+						if ((config.chart?.type === 'heatmap' || config.chart?.type === 'treemap') && Array.isArray(config.colors)) {
+							config.colors = config.colors.map(resolveCssVar);
+						}
+
+						window.ApexCharts &&
+							(window.tabler_chart[chartKey] = new ApexCharts(document.getElementById(elementId), config)).render();
+					}
+
+					document.readyState !== 'loading' ? initChart() : document.addEventListener('DOMContentLoaded', initChart, { once: true });
+				})();</script>
+<script src="../vendor/tabler.min.js"></script>
+<script src="../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

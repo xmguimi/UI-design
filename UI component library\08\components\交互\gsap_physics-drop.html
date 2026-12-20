@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重力下落 · physics-drop</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:flex-end;justify-content:center;background:#fff;overflow:hidden}
+.pit{position:relative;width:170px;height:150px;border-bottom:2px solid #111;display:flex;justify-content:center}
+.ball{position:absolute;top:0;width:22px;height:22px;border-radius:50%;background:#111}
+</style>
+</head>
+<body>
+<div class="pit"><div class="ball" style="left:44px"></div></div>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+  document.write('<script src="' + V + 'Physics2DPlugin.min.js"><\/script>');
+</script>
+<script>
+gsap.registerPlugin(Physics2DPlugin);
+gsap.registerPlugin(Physics2DPlugin);
+gsap.to('.ball', {
+  duration: 1.5,
+  physics2D: { velocity: 460, angle: -72, gravity: 700 },
+  repeat: -1, repeatDelay: .3
+});
+</script>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字距收拢 · tracking-in-expand</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .t{display:block;font:600 15px/1.2 system-ui;letter-spacing:.05em;color:#111;letter-spacing:.05em;}
+  @keyframes tracking-in-expand { 0% { letter-spacing: -.5em; opacity: 0; } 40% { opacity: .6; } 100% { letter-spacing: .05em; opacity: 1; } }
+  .t { animation: tracking-in-expand 1.6s cubic-bezier(.25,.8,.25,1) infinite both; }
+</style>
+</head>
+<body>
+<span class="t">EXPAND</span>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

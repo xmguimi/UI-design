@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React Bits · 组件预览</title>
+<link rel="stylesheet" href="./dist/tailwind.css">
+<link rel="stylesheet" href="./dist/app.css">
+<style>
+  html, body { margin: 0; min-height: 100%; background: #ffffff; color: #111111; }
+  body { font: 14px/1.5 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #root { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  #root > * { max-width: 100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="./dist/app.js"></script>
+<script>
+  // ScrollTrigger 在 iframe 里首帧测不到布局，补两次刷新，让「进入视口才播」的动画真正跑起来
+  [200, 700, 1600].forEach(function (t) {
+    setTimeout(function () {
+      try {
+        if (window.__ST && window.__ST.refresh) window.__ST.refresh(true);
+        window.scrollTo(0, 1);
+        window.scrollTo(0, 0);
+        window.dispatchEvent(new Event('scroll'));
+      } catch (e) {}
+    }, t);
+  });
+
+  // 兜底：个别示例的「进入视口才播放」动画在 iframe 里不触发，2.2 秒后仍未显示的直接放出来
+  setTimeout(function () {
+    document.querySelectorAll('#root [style*="opacity"]').forEach(function (el) {
+      if (getComputedStyle(el).opacity === '0') {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      }
+    });
+  }, 2200);
+</script>
+<script src="../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

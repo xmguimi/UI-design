@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图片缓推 · kenburns-top</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; background: #fbfbfb; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  .pic{width:80px;height:56px;border-radius:10px;background:linear-gradient(140deg,#111,#888);}
+  @keyframes kenburns-top { 0% { transform: scale(1) translateY(0); transform-origin: 50% 16%; } 100% { transform: scale(1.25) translateY(-12px); transform-origin: top; } }
+  .pic { animation: kenburns-top 6s cubic-bezier(.25,.8,.25,1) infinite both; }
+</style>
+</head>
+<body>
+<div class="pic"></div>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

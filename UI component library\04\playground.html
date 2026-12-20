@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aceternity UI · 组件预览</title>
+<link rel="stylesheet" href="./dist/tailwind.css">
+<link rel="stylesheet" href="./dist/app.css">
+<style>
+  html, body { margin: 0; min-height: 100%; background: #ffffff; color: #0a0a0a; }
+  body { font: 14px/1.5 -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; overflow-x: hidden; }
+  #root { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  #root > * { max-width: 100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="./dist/app.js"></script>
+<script>
+  [150, 600, 1400].forEach(function (t) {
+    setTimeout(function () {
+      try { window.scrollTo(0, 1); window.scrollTo(0, 0); window.dispatchEvent(new Event('scroll')); } catch (e) {}
+    }, t);
+  });
+  setTimeout(function () {
+    document.querySelectorAll('#root [style*="opacity"]').forEach(function (el) {
+      if (getComputedStyle(el).opacity === '0') { el.style.opacity = '1'; }
+    });
+  }, 2200);
+</script>
+<script src="../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

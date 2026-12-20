@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拖拽惯性 · drag-inertia</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+.pad{width:150px;height:130px;border:1px dashed #d8d8d8;border-radius:14px;position:relative}
+.chip{width:56px;height:56px;border-radius:16px;background:#111;position:absolute;left:14px;top:14px;cursor:grab}
+.chip:active{cursor:grabbing}
+</style>
+</head>
+<body>
+<div class="pad"><div class="chip"></div></div>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+  document.write('<script src="' + V + 'Draggable.min.js"><\/script>');
+  document.write('<script src="' + V + 'InertiaPlugin.min.js"><\/script>');
+</script>
+<script>
+gsap.registerPlugin(Draggable, InertiaPlugin);
+gsap.registerPlugin(Draggable, InertiaPlugin);
+Draggable.create('.chip', { type: 'x,y', bounds: '.pad', inertia: true, edgeResistance: .55 });
+</script>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>

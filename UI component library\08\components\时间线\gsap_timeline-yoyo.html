@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无限往返 · timeline-yoyo</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;align-items:center;justify-content:center;background:#fff}
+.dot{width:26px;height:26px;border-radius:50%;background:#111}
+</style>
+</head>
+<body>
+<div class="dot"></div>
+<script>
+  /* 同一份文件要能两处运行：画廊里 iframe 预览（站点根）与直接打开（components/<分类>/ 下） */
+  var V = location.pathname.indexOf('/components/') > -1 ? '../../vendor/' : './vendor/';
+  document.write('<script src="' + V + 'gsap.min.js"><\/script>');
+</script>
+<script>
+gsap.to('.dot', { x: 120, y: 60, rotation: 360, duration: 1.2, ease: 'power1.inOut', yoyo: true, repeat: -1, repeatDelay: .2 });
+</script>
+<script src="../../../_shared/palette.js" data-om-pal-global></script>
+</body>
+</html>
