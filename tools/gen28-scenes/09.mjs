@@ -9,40 +9,78 @@ export default [
     catCn: '语义与结构',
     desc: '六件事看着各说各的。让它们转成一圈、最后收进一个核心，观众才看到原来是同一件事的六面。',
     html: `
-<div class="mi-scene">
-  <div class="mi-ring"></div>
-  <div class="mi-face" style="left:860px;top:80px;--d:0">选题</div>
-  <div class="mi-face" style="left:1206px;top:280px;--d:1">结构</div>
-  <div class="mi-face" style="left:1206px;top:680px;--d:2">画面</div>
-  <div class="mi-face" style="left:860px;top:880px;--d:3">节奏</div>
-  <div class="mi-face" style="left:514px;top:680px;--d:4">声音</div>
-  <div class="mi-face" style="left:514px;top:280px;--d:5">收尾</div>
-  <div class="mi-core"><span>其实是一件事</span><b>一条片子讲清楚</b></div>
+<div class="mi2-scene">
+  <div class="mi2-dome"></div>
+  <div class="mi2-ring"></div>
+  <div class="mi2-ticks"></div>
+  <div class="mi2-lab l0">0°</div>
+  <div class="mi2-lab l45">45°</div>
+  <div class="mi2-lab l90">90°</div>
+  <div class="mi2-carousel">
+    <div class="mi2-face" style="--i:0"><span class="mi2-idx">01 / TOPIC</span><b>选题</b><s>一句话先说结论，再展开为什么</s><span class="mi2-mock"></span><em>面 01 · 切入点</em><span class="mi2-bar"></span></div>
+    <div class="mi2-face" style="--i:1"><span class="mi2-idx">02 / STRUCT</span><b>结构</b><s>三条主干立起来，别让观众自己找路</s><span class="mi2-mock"></span><em>面 02 · 骨架</em><span class="mi2-bar"></span></div>
+    <div class="mi2-face" style="--i:2"><span class="mi2-idx">03 / VISUAL</span><b>画面</b><s>每讲一句配一张图，抽象的都变成看得见</s><span class="mi2-mock"></span><em>面 03 · 证据</em><span class="mi2-bar"></span></div>
+    <div class="mi2-face" style="--i:3"><span class="mi2-idx">04 / BEAT</span><b>节奏</b><s>八拍一换，留白比堆满更有劲</s><span class="mi2-mock"></span><em>面 04 · 呼吸</em><span class="mi2-bar"></span></div>
+    <div class="mi2-face" style="--i:4"><span class="mi2-idx">05 / AUDIO</span><b>声音</b><s>低频垫住底噪，人声永远在最前面</s><span class="mi2-mock"></span><em>面 05 · 声场</em><span class="mi2-bar"></span></div>
+    <div class="mi2-face" style="--i:5"><span class="mi2-idx">06 / OUTRO</span><b>收尾</b><s>最后一句留钩子，让人有下一条可看</s><span class="mi2-mock"></span><em>面 06 · 落点</em><span class="mi2-bar"></span></div>
+  </div>
+  <div class="mi2-counter"><b>06</b><span>面 / 一圈</span></div>
+  <div class="mi2-dial"><i></i><span>BEAT</span></div>
+  <div class="mi2-cap">六个面转成一圈，<b>其实是同一件事</b></div>
 </div>`,
     css: `
-.mi-scene{position:absolute;inset:0}
-.mi-ring{position:absolute;left:540px;top:120px;width:840px;height:840px;border-radius:50%;
-  border:2px dashed color-mix(in srgb,var(--accent) 40%,transparent);
-  animation:miSpin 24s linear infinite}
-.mi-ring:after{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;
-  border-radius:50%;background:var(--accent);box-shadow:0 0 24px var(--glow)}
-.mi-face{position:absolute;width:200px;height:120px;border-radius:22px;display:grid;place-items:center;
-  font-size:32px;font-weight:800;letter-spacing:.06em;background:var(--card);border:1px solid var(--line);
-  animation:miPulse 9s ease infinite;animation-delay:calc(var(--d) * .9s)}
-.mi-face:nth-child(2n){background:linear-gradient(150deg,#3A2517,var(--accent));color:#14100a;border-color:transparent}
-.mi-core{position:absolute;left:660px;top:410px;width:600px;padding:52px 46px;border-radius:30px;text-align:center;
-  background:var(--deep);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
-  box-shadow:0 0 0 26px color-mix(in srgb,var(--deep) 72%,transparent),0 80px 160px -60px var(--glow);
-  animation:miCore 9s ease infinite}
-.mi-core span{font-size:24px;letter-spacing:.24em;color:var(--accent)}
-.mi-core b{display:block;font-size:60px;font-weight:900;margin-top:14px;line-height:1.16;letter-spacing:-.02em}
-@keyframes miSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes miPulse{
-  0%,100%{transform:scale(1);border-color:var(--line);box-shadow:none}
-  8%,20%{transform:scale(1.06);border-color:var(--accent);box-shadow:0 0 50px var(--glow)}
-  30%{transform:scale(1);box-shadow:none}
-}
-@keyframes miCore{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.mi2-scene{position:absolute;inset:0;overflow:hidden;perspective:1800px}
+.mi2-dome{position:absolute;left:50%;top:44%;width:1600px;height:1000px;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at 50% 58%,rgba(126,96,255,.44),rgba(70,40,160,.16) 44%,transparent 70%);
+  filter:blur(6px)}
+.mi2-ring{position:absolute;left:430px;top:762px;width:1060px;height:200px;
+  background:conic-gradient(from 200deg,rgba(120,240,255,.95),rgba(200,120,255,.92),rgba(255,90,210,.95),rgba(120,240,255,.95));
+  -webkit-mask:radial-gradient(ellipse at center,transparent 61%,#000 63%,#000 68%,transparent 70%);
+  mask:radial-gradient(ellipse at center,transparent 61%,#000 63%,#000 68%,transparent 70%);
+  filter:drop-shadow(0 0 30px rgba(70,200,255,.6)) drop-shadow(0 -10px 40px rgba(220,90,255,.35))}
+.mi2-ticks{position:absolute;left:406px;top:748px;width:1108px;height:228px;border-radius:50%;
+  border:1px dashed rgba(140,220,255,.26)}
+.mi2-lab{position:absolute;font-size:12px;letter-spacing:.18em;color:rgba(150,210,255,.55)}
+.l0{left:938px;top:730px}
+.l45{left:1396px;top:840px}
+.l90{left:946px;top:962px}
+.mi2-carousel{position:absolute;left:960px;top:590px;width:0;height:0;
+  transform-style:preserve-3d;animation:mi2Sway 16s ease-in-out infinite}
+.mi2-face{position:absolute;left:-170px;top:-240px;width:340px;height:480px;border-radius:22px;padding:26px;
+  display:flex;flex-direction:column;gap:10px;
+  background:linear-gradient(180deg,rgba(46,96,170,.52),rgba(8,16,38,.9));
+  border:1px solid rgba(110,215,255,.32);
+  box-shadow:0 44px 90px -44px rgba(0,0,0,.92),inset 0 1px 0 rgba(200,240,255,.22);
+  transform:rotateY(calc(var(--i) * 60deg)) translateZ(340px);backface-visibility:hidden}
+.mi2-idx{font-size:13px;letter-spacing:.22em;color:var(--accent)}
+.mi2-face b{font-size:42px;font-weight:900;letter-spacing:.02em;line-height:1.1;margin-top:4px}
+.mi2-face s{text-decoration:none;font-size:17px;line-height:1.55;color:var(--mute)}
+.mi2-face em{font-style:normal;margin-top:auto;font-size:12px;letter-spacing:.2em;color:rgba(150,210,255,.62)}
+.mi2-mock{display:block;flex:1;margin:6px 0 4px;border-radius:12px;border:1px solid rgba(110,215,255,.14);background-color:rgba(10,24,52,.45);background-image:repeating-linear-gradient(180deg,rgba(150,225,255,.20) 0 5px,transparent 5px 26px),repeating-linear-gradient(180deg,rgba(255,110,220,.14) 0 3px,transparent 3px 44px);background-size:100% 100%,62% 100%;background-repeat:no-repeat,no-repeat}
+.mi2-bar{display:block;height:34px;border-radius:8px;
+  background:linear-gradient(90deg,rgba(70,220,255,.7),rgba(255,90,210,.55));
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 12px);
+  mask:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 12px);opacity:.75}
+.mi2-counter{position:absolute;left:120px;top:172px}
+.mi2-counter b{display:block;font-size:100px;font-weight:900;line-height:.92;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#9BF6FF,#3B7BFF 52%,#FF62DC);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(70,200,255,.45))}
+.mi2-counter span{font-size:15px;letter-spacing:.24em;color:var(--mute)}
+.mi2-dial{position:absolute;right:122px;top:166px;width:104px;height:104px;border-radius:50%;
+  border:1px solid rgba(120,220,255,.38);display:grid;place-items:center;
+  font-size:11px;letter-spacing:.2em;color:rgba(170,215,255,.7)}
+.mi2-dial i{position:absolute;left:50%;top:50%;width:2px;height:36px;margin-left:-1px;margin-top:-36px;
+  background:linear-gradient(180deg,var(--accent2),rgba(255,79,216,0));
+  transform-origin:bottom center;animation:mi2Needle 4s linear infinite}
+.mi2-dial:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--glow)}
+.mi2-cap{position:absolute;left:0;right:0;top:96px;text-align:center;
+  font-size:24px;letter-spacing:.18em;color:var(--mute)}
+.mi2-cap b{color:var(--ink);font-weight:800}
+@keyframes mi2Sway{0%,100%{transform:rotateY(-17deg)}50%{transform:rotateY(17deg)}}
+@keyframes mi2Ticks{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes mi2Needle{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 `
   },
   {
@@ -426,3 +464,5 @@ for(let i=0;i<96;i++) s+='<i></i>';d.innerHTML=s;
 `
   }
 ];
+
+
